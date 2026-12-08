@@ -1,0 +1,5 @@
+name: google-business-profile
+title: Hồ sơ Google và hệ thống review địa phương
+description: "Audit hồ sơ Google Business Profile (hồ sơ doanh nghiệp trên Google Maps/Tìm kiếm) đối chiếu top 3 trong map pack theo 5 pha, xếp khoảng cách theo Rủi ro → Mức liên quan → Độ nổi bật, viết 4 tuần bài đăng Google từ việc thật, và vận hành hệ review địa phương: scoreboard review, chẩn đoán điểm nghẽn theo thứ tự cố định, công thức biến khoảng cách nhịp review thành số lần phải xin, playbook xin review và trả lời review đúng chính sách Google, xử lý review giả/spam, và nhất quán thông tin giữa Google, Facebook Page và Zalo OA. Dùng khi doanh nghiệp có địa điểm hoặc khu vực phục vụ thật ở Việt Nam không hiện trên Google Maps, thua đối thủ về review, review chững lại hoặc chưa được trả lời, hoặc cần dựng vòng xin review sau mỗi việc mà không phạm luật"
+category: business-marketing
+include_in_prompt: false

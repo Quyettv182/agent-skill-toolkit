@@ -1,0 +1,5 @@
+name: niche-to-offer
+title: Nghiên cứu ngách ra offer — một lệnh chạy liền mạch 5 pha
+description: "Chạy liền mạch một chuỗi nghiên cứu ngách ăn tiền đến đóng gói offer trong 5 pha có cổng quyết: mở brief file, nghiên cứu và chấm ngách bằng scorecard VN 100 điểm (có chặn trần test clone 72 giờ và người trả tiền), kiểm chứng hành vi bằng Mom Test và pretotype, soi đối thủ gồm cả giải pháp thay thế kiểu Dunford và định vị 5 thành phần, đóng gói offer theo quy trình 5 bước của Hormozi kèm định giá đo lường Van Westendorp. Dùng khi người dùng muốn tìm/chấm một ngách, kiểm chứng một ý tưởng kinh doanh, soi đối thủ trong một ngách, hoặc dựng offer cho một sản phẩm/dịch vụ. Không dùng cho việc chỉ viết nội dung marketing cho sản phẩm đã có (đi các skill marketing lá), hay định giá một sản phẩm lẻ không qua nghiên cứu ngách."
+category: business-marketing
+include_in_prompt: false

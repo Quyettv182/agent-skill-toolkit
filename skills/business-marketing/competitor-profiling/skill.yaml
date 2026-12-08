@@ -1,0 +1,5 @@
+name: competitor-profiling
+title: Hồ sơ đối thủ
+description: "Xây và duy trì hồ sơ đối thủ có kỷ luật bằng chứng: phân loại đối thủ 3 tầng (trực tiếp, thay thế, kề phân khúc giá), mẫu hồ sơ thống nhất để so sánh được giữa các đối thủ, kỷ luật tách ba lớp Quan sát – Suy luận – Hàm ý trong từng nhận định, cấm gán động cơ cho đối thủ, lưu ảnh chụp dữ liệu gốc theo ngày và chu kỳ cập nhật định kỳ. Dùng khi cần biết đối thủ đang bán gì, giá bao nhiêu, mạnh ở đâu, khi phân tích một đối thủ cụ thể của doanh nghiệp mình, khi tìm khoảng trống thị trường chưa ai chiếm, hoặc khi một kết luận về đối thủ sắp được dùng công khai và cần kiểm tra có công bằng, có căn cứ không"
+category: business-marketing
+include_in_prompt: false

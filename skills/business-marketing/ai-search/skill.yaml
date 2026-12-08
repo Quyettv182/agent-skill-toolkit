@@ -1,0 +1,5 @@
+name: ai-search
+title: Được AI tìm kiếm nhắc tên và trích dẫn (GEO/AEO)
+description: "Đo và sửa việc doanh nghiệp có được các công cụ tìm kiếm AI (ChatGPT, Perplexity, Gemini, Google AI Overviews) nhắc tên và trích dẫn khi khách hỏi câu hỏi mua hàng hay không: chấm 4 trạng thái CITED/MENTIONED/ABSENT/NOT OBSERVED trên các câu trả lời thật sự quan sát được, chẩn đoán 3 lớp (được tìm thấy / đáng trích / được trích ở nguồn ngoài), 6 nước đi sửa xếp theo đòn bẩy, và chế độ MONITOR chạy lại nguyên văn bộ câu hỏi để theo dõi thay đổi. Dùng khi cần biết AI có giới thiệu mình không, vì sao đối thủ được giới thiệu thay mình, làm sao để được AI trích dẫn, hoặc theo dõi trích dẫn AI theo tháng cho một doanh nghiệp, thương hiệu hay kênh nội dung"
+category: business-marketing
+include_in_prompt: false

@@ -2,18 +2,18 @@
 
 **Language:** English · [Tiếng Việt](README.vi.md)
 
-A curated library of **79 skills** for AI coding and agent tools — Claude Code, Google Antigravity, and Codex — packaged as self-contained Agent Skills (the open `SKILL.md` format): each skill is a folder an agent loads on demand, with a decision workflow, domain references, templates, and — where relevant — behavioral evals.
+A curated library of **73 skills** for AI coding and agent tools — Claude Code, Google Antigravity, and Codex — packaged as self-contained Agent Skills (the open `SKILL.md` format): each skill is a folder an agent loads on demand, with a decision workflow, domain references, templates, and — where relevant — behavioral evals.
 
 Skills are organised in six categories:
 
 | Category | Skills | What it covers |
 |---|---:|---|
-| software-engineering | 15 | Architecture standards and decision discipline for coding agents, code review, codebase design, TDD, technical-debt cleanup, reverse engineering |
-| quality-verification | 6 | Defect discovery, bug diagnosis, claim verification, property-based verification, dual-grader checking |
+| software-engineering | 13 | Architecture standards and decision discipline for coding agents, code review, codebase design, TDD, technical-debt cleanup, reverse engineering |
+| quality-verification | 8 | Defect discovery, bug diagnosis, claim verification, property-based verification, dual-grader checking |
 | security-governance | 10 | Security scanning and code security review, agent hardening, dependency review, skill governance |
-| video-media | 18 | AI video direction, code-rendered film, product ad automation, Vietnamese voice and pronunciation, media pipelines |
-| design-ui | 4 | UI/UX design intelligence, UI quality scoring, color design |
-| business-marketing | 26 | Niche research to offer packaging, customer research, positioning, pricing, content and growth |
+| video-media | 12 | AI video direction, code-rendered film, product ad automation, Vietnamese voice and pronunciation, media pipelines |
+| design-ui | 5 | UI/UX design intelligence, UI quality scoring, color design |
+| business-marketing | 25 | Niche research to offer packaging, customer research, positioning, pricing, content and growth |
 
 > This public repository is a **filtered export** of a larger working library. Only skills cleared for publication appear here; the export is one-way and every exported skill passes an automated scrub for internal content before it lands.
 
@@ -46,4 +46,4 @@ MIT — see [LICENSE](LICENSE). Individual skills adapted from upstream open-sou
 
 ## Tóm tắt tiếng Việt
 
-Đây là bản xuất công khai đã kiểm lọc của một thư viện 79 skill cho các công cụ agent (Claude Code, Antigravity, Codex), chia 6 nhóm: kỹ thuật phần mềm, chất lượng & kiểm chứng, bảo mật & quản trị, video & media, thiết kế UI, kinh doanh & marketing. Cài bằng `./install.sh` (chọn đích agent và phạm vi: tất cả / một nhóm / một skill), không cần mạng. Bản đầy đủ phục vụ công việc nội bộ không công khai; bản này chỉ chứa các skill đã được duyệt xuất và đã qua quét lọc nội dung nội bộ.
+Đây là bản xuất công khai đã kiểm lọc của một thư viện làm việc 83 skill cho các công cụ agent — repo này chứa 73 skill đã được duyệt công khai (Claude Code, Antigravity, Codex), chia 6 nhóm: kỹ thuật phần mềm, chất lượng & kiểm chứng, bảo mật & quản trị, video & media, thiết kế UI, kinh doanh & marketing. Cài bằng `./install.sh` (chọn đích agent và phạm vi: tất cả / một nhóm / một skill), không cần mạng. Bản đầy đủ phục vụ công việc nội bộ không công khai; bản này chỉ chứa các skill đã được duyệt xuất và đã qua quét lọc nội dung nội bộ.

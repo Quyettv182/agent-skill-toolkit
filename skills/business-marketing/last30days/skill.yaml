@@ -1,0 +1,5 @@
+name: last30days
+title: Xung nhịp 30 ngày
+description: "Đo xung nhịp cộng đồng về một chủ đề trong đúng 30 ngày qua bằng bằng chứng công khai: phân tích ý định và né bẫy từ khoá trước khi tìm, phân giải đúng thực thể, lập kế hoạch truy vấn rồi quạt nguồn bằng social.search, browser.search, browser.deep_research và Hyperbrowser (chỉ nguồn không cần đăng nhập), chấm bằng chứng theo tín hiệu tương tác đọc được và tự khai phần không đọc được, khử trùng và gom cụm theo câu chuyện, tổng hợp có trích dẫn kèm mục khai phần thiếu; kèm chế độ so sánh đối xứng nhiều thực thể, chế độ gợi ý chấm theo chất lượng tín hiệu thay vì số lần nhắc, và hai chế độ tín hiệu của đối thủ là tuyển dụng và bằng sáng chế đọc từ nguồn công khai. Dùng khi cần biết cộng đồng đang nói gì về một sản phẩm, công nghệ, thương hiệu hay đối thủ trong tháng qua, khi cần so sánh nhanh hai ba lựa chọn theo tiếng nói cộng đồng gần đây, hoặc khi muốn đọc ý đồ chiến lược của một công ty qua tin tuyển dụng và hồ sơ sáng chế mới công bố"
+category: business-marketing
+include_in_prompt: false
