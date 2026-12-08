@@ -1,0 +1,5 @@
+name: ui-scoring
+title: Chấm điểm UI — thang 100 cho độ "nhìn AI" của trang web/giao diện
+description: 'Chấm điểm một trang web hoặc giao diện đã dựng xong trên thang 100 theo 5 cột (chữ, màu, bố cục, nội dung, hoàn thiện): đo các dấu hiệu "AI slop" trên bản render thật ở bề rộng desktop và mobile, cộng lượt nhìn ảnh chụp để bắt lỗi mắt thường và phán quyết "giữ" cho dấu hiệu thuộc về thương hiệu, ra điểm + dải xếp hạng + cổng PASS/HOLD kèm danh sách sửa xếp theo chi phí. Khi project có mã nguồn đi kèm, rà mã theo đặc tả 36 quy tắc bộ dò để lấy manh mối (hit chỉ thành tell sau khi xác minh trên bản render; bộ dò gốc là tài sản đóng băng, cấm chạy). Vòng sửa khi người dùng gọi có phân ca và cổng duyệt hướng cho ca nặng. App mobile/native có tell riêng ở chế độ không-điểm (chỉ ra finding, không ra số). Dùng khi cần chấm điểm, audit hoặc review một trang/giao diện/app có sẵn ("trang này nhìn AI đến mức nào", "chấm thử trang này", "audit landing page", "app này nhìn AI không"), và chấm lại sau khi sửa để thấy điểm di chuyển. Thiết kế mới và trí tuệ thiết kế thuộc skill ui-ux-pro-max; màu chi tiết thuộc color-design.'
+category: design-ui
+include_in_prompt: false

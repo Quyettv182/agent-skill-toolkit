@@ -1,0 +1,5 @@
+name: "hallmark"
+title: "Hallmark: dựng trang landing/marketing theo theme và macrostructure"
+description: "Dựng mới hoặc dựng lại một trang landing/marketing độc lập theo hệ Hallmark: 16 luật sàn cứng chống giao diện AI mặc định, flow 8 bước (pre-flight, hỏi một lần, định hình theo việc của khách trong anatomy, chọn theme bằng tay từ thư viện 50 theme có token OKLCH, 21 macrostructure, 4 genre), cổng gates đạt/không đạt rà bằng mắt/grep khi sinh, và cơ chế chống hội tụ bằng log các lần dựng. Dùng khi người dùng cần dựng trang giới thiệu, trang sự kiện, trang chờ hay trang bán hàng có vật liệu riêng thay vì mẫu SaaS mặc định. Không dùng cho UI sản phẩm/app hay quyết định cần tra dữ liệu ngành (thuộc ui-ux-pro-max), không dùng để chấm điểm trang (thuộc ui-scoring), và màu hệ thống thuộc color-design."
+category: "design-ui"
+include_in_prompt: false
