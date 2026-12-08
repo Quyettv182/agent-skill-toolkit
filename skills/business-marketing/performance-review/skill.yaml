@@ -1,0 +1,5 @@
+name: performance-review
+title: Đo lường marketing sau khi chi
+description: "Đo hiệu quả marketing sau khi chi bằng dữ kiện thật của chính doanh nghiệp: mẫu số độc lập ngoài nền tảng quảng cáo, kiểm tra tính tăng thêm của quảng cáo (gồm pause test — tạm dừng có kiểm soát rồi đối chiếu), kỷ luật thống kê mẫu nhỏ cho doanh nghiệp nhỏ, và hệ learnings/priors ghi bài học kèm độ tin cậy để các đợt chi sau dùng lại. Dùng khi cần phán một kênh/chiến dịch có thật sự mang khách đến không, rà soát hiệu quả theo tháng, đối chiếu số nền tảng tự báo với đơn hàng và liên hệ thật, hoặc quyết định giữ/cắt/tăng ngân sách dựa trên bằng chứng thay vì số của nền tảng"
+category: business-marketing
+include_in_prompt: false

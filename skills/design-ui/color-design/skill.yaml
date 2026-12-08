@@ -1,0 +1,5 @@
+name: "color-design"
+title: "Thiết kế màu: palette, token ngữ nghĩa và nhấn"
+description: "Thiết kế và kiểm chứng màu cho giao diện, trang web, nhận diện thương hiệu và bao bì theo hệ chắt lọc từ Meta Astryx: sinh thang màu OKLCH từ một màu hạt giống bằng script kèm theo, tổ chức màu thành token ngữ nghĩa theo vai trò (bề mặt, chữ, nhấn, trạng thái) với cặp sáng/tối, áp luật nhấn (một hành động chính mỗi nhóm, màu trạng thái chỉ dùng đúng nghĩa) và kiểm tra tương phản WCAG. Dùng khi người dùng cần chọn/phối màu, xây palette thương hiệu, định theme sáng/tối, hoặc hỏi màu này có đọc được, có hợp nhau không."
+category: "design-ui"
+include_in_prompt: false
