@@ -1,0 +1,5 @@
+name: prove-it
+title: Chứng minh trước khi nói xong (prove-it)
+description: "Kỷ luật chốt mọi tuyên bố hoàn thành: trước khi nói xong, sửa xong, chạy được hay đạt, phải nêu tuyên bố thành một câu kiểm được, chạy kiểm chứng nhỏ nhất có thể chứng minh tuyên bố sai — luôn sau lần sửa cuối cùng — trình bằng chứng thật, khai đúng phạm vi đã kiểm (nếu là kiểm chứng hình thức thì nêu mức exhaustive, bounded hay sampled) và nói rõ phần chưa kiểm chứng được cùng thứ sẽ quyết định nó. Dùng trước mọi báo cáo hoàn thành, trước khi commit hay mở PR, và bất cứ khi nào sắp khẳng định một kết quả mà chưa có bằng chứng chạy thật sau lần sửa cuối cùng"
+category: quality-verification
+include_in_prompt: false

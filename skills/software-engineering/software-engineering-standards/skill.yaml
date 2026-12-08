@@ -1,0 +1,5 @@
+name: software-engineering-standards
+title: Bộ tiêu chuẩn kỹ thuật phần mềm cho AI coding agent (software-engineering-standards)
+description: "Bộ tiêu chuẩn và quy trình ra quyết định kiến trúc cho AI coding agent: phân loại thay đổi theo mức tương xứng (đơn giản nhất trước), thứ tự ưu tiên khi chỉ dẫn mâu thuẫn, workflow cho thay đổi lớn, câu hỏi bắt buộc trước khi chọn pattern, Definition of Done và báo cáo trung thực. Kèm 15 references theo lĩnh vực (kiến trúc, resilience, messaging, nhất quán dữ liệu, API, bảo mật ở mức thiết kế, testing, observability, agentic AI), mẫu ADR/pattern/AGENTS và bộ evals hành vi làm tham chiếu thiết kế. Dùng khi chọn kiến trúc, review kiến trúc, có nên dùng microservices, có nên retry/cache/tách service, tích hợp API/payment/queue, viết ADR. Không dùng cho rà soát bảo mật sâu (đi code-security-review), gỡ nợ kỹ thuật code AI (đi ai-code-debt), săn lỗi (đi defect-discovery)"
+category: "software-engineering"
+include_in_prompt: false

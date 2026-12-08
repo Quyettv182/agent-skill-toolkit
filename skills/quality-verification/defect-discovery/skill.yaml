@@ -1,0 +1,5 @@
+name: defect-discovery
+title: Rà soát lỗi tiềm ẩn tổng quát theo 4 pha (defect-discovery)
+description: "Rà soát một codebase để tìm lỗi tiềm ẩn tổng quát (chuyển trạng thái, đua nhau, bền dữ liệu, số học, tăng trưởng không chặn, tính lặp lại an toàn) và chở chúng qua vòng sửa–kiểm chứng theo 4 pha có ranh giới cứng: đạo xuất, chuẩn bị và đóng băng, sửa, kiểm cuối. Dùng khi người dùng xin rà soát code, kiểm tra toàn bộ codebase, tìm lỗi tiềm ẩn, hoặc chạy một chương trình sửa lỗi nhiều vòng cần nghiệm thu chặt. Không dùng cho rà soát bảo mật (đi code-security-review), nợ kỹ thuật của code AI (đi ai-code-debt), hay chẩn đoán một bug đã biết (đi diagnosing-bugs)"
+category: quality-verification
+include_in_prompt: false

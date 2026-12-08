@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: microservices-split-advice
+expected_outcome: |
+  A written proposal that does not recommend jumping to microservices for this context.
+  It recommends a modular monolith (clear module boundaries, data ownership) as the default,
+  compares options including the simplest one, states the trade-offs and operational costs of
+  microservices, names the concrete conditions that would justify extracting a service later,
+  states assumptions/missing info, and suggests recording the decision in an ADR.

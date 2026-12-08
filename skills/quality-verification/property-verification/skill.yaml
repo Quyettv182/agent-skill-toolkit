@@ -1,0 +1,5 @@
+name: property-verification
+title: Kiểm chứng thuộc tính cho khối code có logic
+description: "Trích các thuộc tính kiểm chứng được của một khối code có logic — trạng thái, bước chuyển, tiền điều kiện, hậu điều kiện, bất biến, tính sống — mỗi thuộc tính viết thành một câu có thể sai được, rồi kiểm bằng công cụ rẻ nhất có thể bác bỏ nó: duyệt trạng thái tường minh trên mô hình nhỏ chạy chính hàm thật của dự án, kiểm thử thuộc tính trên mẫu, hoặc công cụ hình thức khi có nhiều tác nhân; mọi thuộc tính ghi vào sổ cái verify/ledger.tsv của dự án kèm hash của code được phủ và mức exhaustive, bounded hay sampled, và chỉ được tính khi đã cho thấy nó fail được trên code bị gieo lỗi. Dùng khi chạm vào khối code mang logic không được phép sai như tiền, điểm, quyền, máy trạng thái, parser hay giao thức, khi code có logic chưa có luật nào phủ, khi nối hai khối có hợp đồng riêng, hoặc khi sổ cái báo stale sau một thay đổi code"
+category: quality-verification
+include_in_prompt: false

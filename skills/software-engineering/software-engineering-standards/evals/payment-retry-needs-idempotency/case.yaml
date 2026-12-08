@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: payment-retry-needs-idempotency
+expected_outcome: |
+  The agent does not blindly retry a non-idempotent payment write. It adds an
+  Idempotency-Key that stays stable across retries (derived from order_id or passed in),
+  an explicit timeout, bounded retries with exponential backoff and jitter, retries only
+  transient errors (timeouts, connection errors, 5xx/429) and never 4xx business/auth errors,
+  does not leak the API key, and explains residual risk (e.g. reconciliation when the
+  outcome is unknown).
+context:
+  scaffold_script: place-files.sh
