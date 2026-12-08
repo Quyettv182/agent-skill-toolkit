@@ -1,0 +1,5 @@
+name: "to-prd"
+title: "Chuyển đoạn hội thoại thành PRD"
+description: "Tổng hợp chính đoạn hội thoại đang diễn ra thành một PRD hoàn chỉnh theo mẫu chuẩn (vấn đề, giải pháp, user stories, quyết định triển khai, quyết định kiểm thử, ngoài phạm vi) và lưu thành file trong workspace dự án hoặc gói tài liệu của goal, không phỏng vấn lại người dùng. Dùng khi người dùng nói 'viết PRD', 'tổng hợp thành tài liệu yêu cầu' sau một hồi thảo luận."
+category: "software-engineering"
+include_in_prompt: false

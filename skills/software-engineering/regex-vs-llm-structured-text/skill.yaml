@@ -1,0 +1,5 @@
+name: regex-vs-llm-structured-text
+title: Bóc dữ liệu có cấu trúc bằng luật cứng trước, model sau
+description: "Khung quyết định và đường ống lai để bóc dữ liệu từ văn bản có cấu trúc lặp như nhãn hàng, hoá đơn, biểu mẫu, đề thi; luật khớp mẫu xử lý phần lớn trường hợp một cách rẻ và xác định, bộ chấm độ tin cậy chỉ đẩy phần ít còn lại lên model"
+category: software-engineering
+include_in_prompt: false

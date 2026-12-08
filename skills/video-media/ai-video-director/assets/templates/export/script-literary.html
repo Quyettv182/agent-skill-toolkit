@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- Nguồn lát cắt: LuoJiangYong/muse-video-skill (MIT) — template xuất bản "kịch bản văn học (literary script)", thích nghi 2026-12-02 theo CHAT-LOC-lo-muse-video-2026-12-02.md.
+     Đã khử tham chiếu ngoài theo kỷ luật nhà (điều kiện 3 của bản lọc): bỏ mọi dòng import font tải ngoài, dùng font hệ thống; không nhúng URL ảnh ngoài nào, ô màu/khung ảnh dùng CSS thuần. -->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{project.title}} — Kịch bản văn học</title>
+<style>
+  /* ── Định dạng kịch bản văn học (font serif hệ thống, không tải font ngoài) ── */
+
+  :root {
+    --page-width: 8.5in;
+    --margin: 1.5in 1in 1in 1.5in; /* lề trang kịch bản chuẩn */
+    --text-color: #1a1a1a;
+    --bg-color: #faf9f5;
+    --accent: #cc785c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12pt;
+    line-height: 1.0; /* line-height kịch bản chuẩn = 1 */
+    color: var(--text-color);
+    background: var(--bg-color);
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 1.5in 1in 1in 1.5in;
+  }
+
+  /* ── Trang bìa ── */
+  .title-page {
+    text-align: center;
+    margin-top: 3in;
+    page-break-after: always;
+  }
+
+  .title-page h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1em;
+    text-decoration: underline;
+  }
+
+  .title-page .byline {
+    font-size: 14pt;
+    margin-bottom: 2em;
+  }
+
+  .title-page .meta {
+    font-size: 11pt;
+    color: #666;
+    margin-top: 3in;
+    text-align: left;
+  }
+
+  .title-page .meta p {
+    margin-bottom: 0.3em;
+  }
+
+  /* ── Tiêu đề cảnh ── */
+  .scene-header {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+
+  .scene-header .slug {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .scene-header .info {
+    font-size: 10pt;
+    color: #555;
+    margin-top: 0.3em;
+  }
+
+  /* ── Phần tử kịch bản ── */
+  .action {
+    margin: 0.7em 0;
+    text-align: justify;
+  }
+
+  .character {
+    margin: 1em 0 0 0;
+    padding-left: 2.2in;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .dialogue {
+    margin: 0 1in 0 1.5in;
+    max-width: 3.5in;
+    margin-bottom: 0.5em;
+  }
+
+  .parenthetical {
+    margin: 0 1.3in 0 1.8in;
+    font-style: italic;
+    color: #555;
+    font-size: 10pt;
+  }
+
+  .transition {
+    text-align: right;
+    margin: 1em 0;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .shot {
+    margin: 0.5em 0;
+    font-weight: 700;
+  }
+
+  /* ── Ghi chú kỹ thuật ── */
+  .tech-notes {
+    margin: 0.5em 0 1em 0;
+    padding: 0.5em 0.8em;
+    background: #f0f0f0;
+    border-left: 3px solid var(--accent);
+    font-size: 9pt;
+    color: #666;
+  }
+
+  .tech-notes dt {
+    font-weight: 700;
+    display: inline;
+    color: #444;
+  }
+
+  .tech-notes dd {
+    display: inline;
+    margin-right: 1.5em;
+  }
+
+  /* ── Chân trang ── */
+  .page-break { page-break-before: always; }
+
+  .footer {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid #ddd;
+    font-size: 9pt;
+    color: #999;
+    text-align: center;
+  }
+
+  /* ── Tối ưu in ── */
+  @media print {
+    body {
+      padding: 1.5in 1in 1in 1.5in;
+      background: white;
+    }
+    .tech-notes { background: none; border-left-color: #999; }
+    .no-print { display: none; }
+  }
+
+  /* ── Dark mode ── */
+  @media (prefers-color-scheme: dark) {
+    body { background: #141413; color: #e0e0e0; }
+    .tech-notes { background: #1e1e1e; border-left-color: var(--accent); color: #aaa; }
+    .tech-notes dt { color: #ccc; }
+    .title-page .meta { color: #888; }
+    .scene-header .info { color: #999; }
+    .parenthetical { color: #999; }
+    .footer { color: #666; border-top-color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ Trang bìa ═══ -->
+<div class="title-page">
+  <h1>{{project.title}}</h1>
+  <div class="byline">Biên kịch: (điền từ Project State)</div>
+
+  <div class="meta">
+    <p><strong>Loại cảnh</strong>: {{project.scene_type}}</p>
+    <p><strong>Thời lượng ước tính</strong>: {{project.duration_est}}</p>
+    <p><strong>Tỉ lệ khung</strong>: {{project.aspect_ratio}}</p>
+    <p><strong>Thể loại/phong cách</strong>: {{project.genre}}</p>
+    <p><strong>Nền tảng đích</strong>: {{project.platform}}</p>
+    <p><strong>Ngôn ngữ</strong>: {{project.language}}</p>
+    <p><strong>Logline</strong>: {{script.logline}}</p>
+    <p style="margin-top:1em;"><strong>Vision của đạo diễn</strong>: {{director_notes.vision}}</p>
+  </div>
+</div>
+
+<!-- ═══ Thân kịch bản ═══ -->
+<div class="page-break"></div>
+
+{{#each script.scenes}}
+
+<div class="scene-header">
+  <div class="slug">{{scene_id}}. {{scene_title}}</div>
+  <div class="info">{{location}} · {{time_of_day}} · {{duration}}</div>
+</div>
+
+{{#if action}}
+<div class="action">{{action}}</div>
+{{/if}}
+
+{{#if dialogue}}
+<div class="character">Nhân vật</div>
+<div class="dialogue">{{dialogue}}</div>
+{{/if}}
+
+{{#if camera}}
+<div class="tech-notes">
+  <dl>
+    <dt>Shot: </dt><dd>{{camera.shot_type}}</dd>
+    <dt>Chuyển động máy: </dt><dd>{{camera.movement}}</dd>
+    <dt>Tiêu cự: </dt><dd>{{camera.lens}}</dd>
+    <dt>Ánh sáng: </dt><dd>{{camera.lighting}}</dd>
+    {{#if camera.composition_notes}}<dt>Bố cục: </dt><dd>{{camera.composition_notes}}</dd>{{/if}}
+  </dl>
+</div>
+{{/if}}
+
+{{#if vfx_notes}}
+<div class="tech-notes">
+  <dl><dt>VFX: </dt><dd>{{vfx_notes}}</dd></dl>
+</div>
+{{/if}}
+
+{{#if sound_notes}}
+<div class="tech-notes">
+  <dl><dt>Âm thanh: </dt><dd>{{sound_notes}}</dd></dl>
+</div>
+{{/if}}
+
+{{/each}}
+
+<!-- ═══ Chân trang ═══ -->
+<div class="footer">
+  Xuất từ skill ai-video-director (thích nghi từ Muse Video Skill, MIT) · {{_generated_at}}<br>
+  Bản Writer {{script._meta.writer_revision}} · Bản DP {{script._meta.dp_revision}} · Director duyệt: {{script._meta.director_approved}}
+</div>
+
+</body>
+</html>

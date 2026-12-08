@@ -1,0 +1,5 @@
+name: rules-distill
+title: Chắt nguyên tắc lặp lại từ skill thành luật nhà
+description: "Quét toàn bộ bộ skill để rút các nguyên tắc xuyên suốt xuất hiện ở từ hai skill trở lên và chắt thành luật nhà, dưới dạng thêm vào, sửa lại, mở mục mới trong AGENTS.md hoặc các văn bản luật đứng; mọi ứng viên đều qua người dùng duyệt từng mục trước khi áp"
+category: security-governance
+include_in_prompt: false

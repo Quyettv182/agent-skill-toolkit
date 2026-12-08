@@ -1,0 +1,5 @@
+name: loop-design-check
+title: Rà và thiết kế vòng lặp agent
+description: "Thiết kế một vòng lặp agent tự chạy cho đúng ngay từ đầu và rà một vòng lặp sẵn có theo năm kiểu hỏng điển hình; trọng tâm là mục tiêu mà máy phán định được, điều kiện biên chống gian lận thước đo, và giữ khâu phán quyết cuối cùng ở con người"
+category: security-governance
+include_in_prompt: false

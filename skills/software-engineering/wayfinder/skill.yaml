@@ -1,0 +1,5 @@
+name: "wayfinder"
+title: "Wayfinder: bản đồ phiếu quyết định trên GitHub Issues"
+description: "Lập và đi qua một bản đồ phiếu quyết định trên GitHub Issues cho một nỗ lực lớn hơn một phiên làm việc: một issue bản đồ làm mục lục, mỗi issue con là một quyết định cần giải (không phải lát việc thực thi), giải tối đa một phiếu mỗi phiên cho tới khi đường tới đích rõ hết. Chỉ chạy khi người dùng gọi đích danh, và chỉ khi quy ước tracker đã chốt trước (với nhà này tracker là GitHub Issues của repo dự án). Không áp cho nỗ lực mà sương mù đã tan và spec đã chốt, như một dự án đã chốt spec đợt này; dành cho nỗ lực lớn tiếp theo chưa rõ đường đi."
+category: "software-engineering"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: grilling
+title: Phỏng vấn truy vấn trước khi làm (grilling)
+description: "Phỏng vấn truy vấn người dùng trước khi làm để gỡ hết các quyết định còn mơ hồ trong một kế hoạch, bản đặc tả hoặc ý tưởng: đi theo cây thiết kế, mỗi vòng chỉ hỏi những quyết định đã đủ tiền đề kèm đáp án gợi ý, việc tra sự thật giao cho agent phụ còn quyết định để người dùng chốt; có hai chế độ — không lưu vết, hoặc lưu vết vào sổ thuật ngữ và bản ghi quyết định qua skill domain-modeling. Dùng khi sắp bắt đầu xây dựng, sắp viết phiếu điều phối, hoặc sắp chốt đặc tả mà còn nhiều điểm chưa rõ hình"
+category: "software-engineering"
+include_in_prompt: false

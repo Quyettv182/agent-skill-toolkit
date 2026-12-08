@@ -1,0 +1,5 @@
+name: code-security-review
+title: Rà soát bảo mật mã nguồn ứng dụng
+description: "Rà soát bảo mật mã nguồn ứng dụng web, SaaS và hệ có AI/MCP bằng bộ rule viết cho model lý luận theo luồng dữ liệu: dùng trước khi phát hành, khi review một PR lớn, hoặc khi build xong một module chạm tiền, quyền hay dữ liệu nhiều tenant; chỉ báo cáo và đề xuất hướng sửa, không tự sửa code"
+category: security-governance
+include_in_prompt: false
