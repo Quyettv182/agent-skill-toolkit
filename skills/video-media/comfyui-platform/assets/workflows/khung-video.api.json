@@ -1,0 +1,81 @@
+{
+    "10": {
+        "class_type": "DIEN-SAU: node lay mau cua mang (skill mang dien class_type that da qua cong)",
+        "inputs": {
+            "ghi_chu": "Skill mang dien class_type that, tham so rieng cua mang, va noi latent/model vao day. Dau ra cua khoi nay noi sang VAEDecode o khoi 8.",
+            "latent_image": [
+                "5",
+                0
+            ],
+            "model": [
+                "4",
+                0
+            ],
+            "negative": [
+                "7",
+                0
+            ],
+            "positive": [
+                "6",
+                0
+            ]
+        }
+    },
+    "11": {
+        "class_type": "SaveImage",
+        "inputs": {
+            "filename_prefix": "nen-comfyui/khung-video",
+            "images": [
+                "8",
+                0
+            ]
+        }
+    },
+    "4": {
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+            "ckpt_name": "DIEN-SAU: ten-mo-hinh-nen.safetensors (phai co dong trong so giay phep)"
+        }
+    },
+    "5": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+            "batch_size": 16,
+            "height": 512,
+            "width": 512
+        }
+    },
+    "6": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "clip": [
+                "4",
+                1
+            ],
+            "text": "DIEN-SAU: mo ta duong cua canh"
+        }
+    },
+    "7": {
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "clip": [
+                "4",
+                1
+            ],
+            "text": "DIEN-SAU: mo ta am"
+        }
+    },
+    "8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+            "samples": [
+                "10",
+                0
+            ],
+            "vae": [
+                "4",
+                2
+            ]
+        }
+    }
+}

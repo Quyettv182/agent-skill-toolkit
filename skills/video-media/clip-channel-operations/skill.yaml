@@ -1,0 +1,5 @@
+name: clip-channel-operations
+title: Vận hành kênh clip ngắn bằng agent (campaign + bán hàng)
+description: "Vận hành kênh clip ngắn bằng agent, người chỉ duyệt — một skill hai chế độ. Chế độ A — cắt clip podcast, talk, stream của người khác để ăn campaign (chiến dịch trả tiền theo lượt xem) hoặc qua giấy phép, có cổng quyền bản quyền, dòng công bố tài trợ, yêu cầu clip phải có bình luận thật của mình. Chế độ B — làm video bán hàng cho shop của mình trên TikTok Shop và Shopee mà không bị phạt nội dung không nguyên bản, với kỷ luật tự quay, thư ủy quyền (LOA) khi dùng footage nhà cung cấp, theo dõi điểm sức khoẻ nội dung TikTok Shop và điểm quản lý nội dung Shopee. Dùng chung cho cả hai — tìm nguồn, chấm khoảnh khắc hay, cắt clip dọc, kiểm luật trước khi đăng, bảng điểm (scoreboard) đọc số view 12/24/72 giờ, vòng học mỗi ngày một test, báo cáo ngày 3 dòng."
+category: video-media
+include_in_prompt: false

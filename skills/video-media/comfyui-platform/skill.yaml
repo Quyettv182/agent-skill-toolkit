@@ -1,0 +1,5 @@
+name: "comfyui-platform"
+title: "Nền ComfyUI — kỷ luật vận hành và điều khiển qua API"
+description: "Kỷ luật vận hành ComfyUI (máy chủ suy luận AI local của Comfy-Org, GPL-3.0) cho cụm hoạt hình của nhà: bản ghim cố định, cài tay từ tarball đã kiểm SHA-256, hai hồ sơ chạy cứng hoá (KÍN và NODE-ĐÃ-QA-CỔNG), điều khiển qua API HTTP/WebSocket thay vì giao diện, quy tắc viết workflow JSON ở API format, sổ giấy phép mô hình với luật chỉ dùng safetensors, kỷ luật phiên GPU thuê và bảng tra lỗi vận hành. Dùng khi cần cài, chạy, điều khiển hoặc gỡ lỗi ComfyUI, hoặc khi một skill mảng (AnimateDiff, SAM 2, LivePortrait qua node) khai báo phụ thuộc nền này. Skill chỉ chứa tài liệu kỷ luật do nhà tự viết — không chứa mã hay file nào của ComfyUI, và việc có skill không đồng nghĩa được phép chạy: mọi lượt chạy thử là lượt cô lập được duyệt riêng."
+category: "video-media"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "code-filmmaking"
+title: "Làm phim bằng code (thư viện style Lemo-Opuscar)"
+description: "Đạo diễn và sản xuất một phim ngắn làm hoàn toàn bằng code (Canvas/WebGL render từng frame, TTS, nhạc sample) theo một trong 66 phong cách của thư viện Lemo-Opuscar đã có sẵn trên máy, hoặc biến đổi/tạo phong cách riêng và lưu lại dùng lâu dài. Dùng khi người dùng muốn làm video, phim ngắn, animation, explainer hoặc promo theo một phong cách cụ thể (bảng phấn, blueprint, watercolor, ukiyo-e...), muốn chọn phong cách cho một chủ đề, hoặc muốn có phong cách riêng cho kênh của mình. Không dùng để cắt/ghép/sửa file video có sẵn của người dùng — việc đó thuộc skill ffmpeg-skill."
+category: "video-media"
+include_in_prompt: false
