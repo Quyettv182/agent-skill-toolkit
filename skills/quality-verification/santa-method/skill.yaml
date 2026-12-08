@@ -1,0 +1,5 @@
+name: santa-method
+title: Kiểm chứng đối kháng hai người chấm
+description: "Kiểm chứng một đầu ra quan trọng bằng hai người chấm độc lập dùng chung một thang chấm, cả hai cùng đạt mới cho qua, không đạt thì sửa rồi chấm lại bằng người chấm mới, tối đa ba vòng rồi đưa lên người dùng quyết"
+category: quality-verification
+include_in_prompt: false

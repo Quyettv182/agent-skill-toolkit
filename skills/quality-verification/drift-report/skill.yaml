@@ -1,0 +1,5 @@
+name: drift-report
+title: Đối chiếu tài liệu thiết kế với code (drift report)
+description: "Đối chiếu từng tài liệu thiết kế/đặc tả đã check-in với trạng thái code thật và chỉ báo phần đã lệch theo đúng 4 loại: thiếu tính năng, thiếu trường dữ liệu, đường tắt logic (hardcode thay logic động đã hoạch định), lệch kiến trúc; phần khớp ghi đúng một dòng No drift detected. Đầu ra là file báo cáo theo ngày để người quyết định sửa tài liệu hay sửa code. Dùng khi cần kiểm tra tài liệu còn khớp code không, trước bàn giao/phát hành, hoặc đối chiếu gói đặc tả của một goal với code sau nhiều đợt triển khai. Không dùng để khảo sát hình dạng code (đi improve-codebase-architecture), audit chất lượng tài liệu (đi spec-review), hay rà lỗi code (đi defect-discovery)"
+category: quality-verification
+include_in_prompt: false
