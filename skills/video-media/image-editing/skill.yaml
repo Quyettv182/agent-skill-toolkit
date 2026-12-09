@@ -1,0 +1,5 @@
+name: "image-editing"
+title: "Chỉnh sửa ảnh bằng Python (không LLM tạo sinh)"
+description: "Retouch ảnh bằng code Python xác định (OpenCV/numpy) thay vì đẩy cho LLM tạo sinh: phân tích prompt retouch thành từng bước, phân loại bước nào thuần Python được, bước nào cần model phân đoạn local, bước nào thực chất là bịa nội dung. Preset có sẵn: cinematic emerald (grading xanh ngọc, sương mù thủ tục, tia nắng hình học, xoá phông bokeh theo độ sâu, bảo vệ tông da). Dùng khi người dùng đưa prompt chỉnh ảnh kiểu 'retouch / cinematic / fog / bokeh' hoặc muốn sửa ảnh mà phải giữ nguyên chủ thể, danh tính, bố cục."
+category: "video-media"
+include_in_prompt: false

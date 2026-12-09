@@ -1,0 +1,7 @@
+# Bộ phụ thuộc của skill image-editing (bản đã kiểm chứng trên VM)
+opencv-python-headless==5.0.0.93
+numpy==2.5.4
+Pillow==13.0.0
+# Tuỳ chọn — chỉ khi muốn tách chủ thể bằng model local (không sinh nội dung mới):
+# rembg==2.0.87
+# onnxruntime==1.32.0

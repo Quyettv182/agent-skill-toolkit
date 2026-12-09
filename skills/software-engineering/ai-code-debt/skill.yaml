@@ -1,0 +1,5 @@
+name: "ai-code-debt"
+title: "Gỡ nợ kỹ thuật cho code do AI sinh"
+description: "Quét, phân loại và sửa các lỗi và nợ kỹ thuật điển hình trong code do AI sinh ra trước khi dùng thật, dùng bộ khung và template đã kiểm chứng đóng gói trong skill."
+category: "software-engineering"
+include_in_prompt: true
