@@ -22,7 +22,7 @@ keo — không phải một bản fork phải tự bảo trì.
 Dùng khi:
 
 - Cần mask **bám vật thể qua video**: chủ thể di chuyển mà vùng khoanh phải đi
-  theo — ca chính là ô "masks" còn thiếu của **miniCast** (đợt 8 mới có mask
+  theo — ca chính là ô "masks" còn thiếu của **editor nhà** (đợt 8 mới có mask
   hình học do người dùng đặt hình dạng, chưa có mask tự bám vật thể).
 - Cần tách vật thể/bám vùng qua nhiều khung hình cho pipeline phim vẽ bằng
   code: thay nền, gắn hiệu ứng theo vùng, làm mờ riêng một vùng.
@@ -42,7 +42,7 @@ Không dùng khi:
 - Chạy SAM 2 qua node trong ComfyUI: đó là lớp 2 ở tầng B (mục 7), chưa được
   phép cho tới khi gói node qua cổng riêng.
 - Huấn luyện/fine-tune mô hình: ngoài phạm vi, chỉ mở khi cổng chất lượng
-  (mục 6) thất bại và Truong duyệt riêng.
+  (mục 6) thất bại và người dùng duyệt riêng.
 
 ## 2. Quy trình chuẩn
 
@@ -62,7 +62,7 @@ Không dùng khi:
    `references/loi-lan-mask-va-cach-xu-ly.md` (chấm thêm prompt ở khung giữa,
    tách đoạn ngắn hơn, hoặc leo biến thể) — không bàn giao mask chưa kiểm.
 6. **Bàn giao.** Đầu ra là thư mục PNG mask đặt tên theo số khung + một
-   `manifest.json` (mục 5). Editor (miniCast) nạp dãy PNG như một lớp tài sản
+   `manifest.json` (mục 5). Editor phía nhà nạp dãy PNG như một lớp tài sản
    của clip; khâu ghép hiệu ứng/xuất phim là của ffmpeg.
 
 ## 3. Năm điều kiện đứng — kỷ luật cứng, không thương lượng
@@ -116,7 +116,7 @@ SAM2_BUILD_CUDA=0 pip install -e .
 # Yêu cầu nền: python>=3.10, torch>=2.5.1, torchvision>=0.20.1
 ```
 
-**Mẫu triển khai chuẩn cho miniCast:** repo của miniCast **vendor** (giữ một
+**Mẫu triển khai chuẩn cho editor nhà:** repo của editor nhà **vendor** (giữ một
 bản sao đúng phiên bản) thư viện ghim này vào thư mục bên-thứ-ba của nó, kèm
 `LICENSE` Apache 2.0 và thông báo bản quyền Meta; backend gọi predictor qua
 script keo hoặc hàm tương đương theo hợp đồng ở mục 5. Apache 2.0 cho phép
@@ -162,7 +162,7 @@ kỳ đâu; lượt thử cô lập đầu tiên đóng vai cổng chất lượ
 trước:
 
 - **Tư liệu:** 2–3 đoạn clip thật của nhà, mỗi đoạn 3–8 giây: ít nhất một đoạn
-  phim vẽ-bằng-code phẳng và một đoạn footage kiểu miniCast. Với đoạn vẽ bằng
+  phim vẽ-bằng-code phẳng và một đoạn footage kiểu editor nhà. Với đoạn vẽ bằng
   code, sinh kèm **mask đáp án từ chính thông số vẽ** (nhà biết vật thể nằm ở
   đâu trong mỗi khung) để chấm khách quan thay vì chỉ nhìn bằng mắt.
 - **Cách chạy vòng đầu:** biến thể tiny; chấm prompt một lần ở khung đầu; lan
@@ -191,7 +191,7 @@ ComfyUI.
 
 **Ghi cứng:** viết xong skill này **không** đồng nghĩa được chạy SAM 2. Mọi
 lần chạy thật — tải trọng số, cài thư viện, nạp checkpoint, chạy trên GPU
-thuê — đều thuộc **lượt thử cô lập được Truong duyệt riêng**, theo phạm vi và
+thuê — đều thuộc **lượt thử cô lập được người dùng duyệt riêng**, theo phạm vi và
 bài kiểm ở mục 6.
 
 ## Điểm agent hay đoán sai

@@ -2,7 +2,7 @@
 
 > **Credits:** affaan-m/everything-claude-code — skill `security-scan` · MIT
 
-Cấu hình của một hệ agent — file chỉ dẫn, skill, connector, hook, lịch chạy nền — là mã thực thi được ngụy trang thành văn bản: nó ra lệnh cho agent mỗi phiên, chạm được vào file, tài khoản và tiền của người dùng. Bề mặt này lớn dần theo thời gian và ít ai rà lại. Skill này là một vòng quét định kỳ cho chính hệ của Truong, làm bằng đọc và grep theo danh sách kiểm, theo đúng kỷ luật rà soát tĩnh của quy trình tiếp nhận.
+Cấu hình của một hệ agent — file chỉ dẫn, skill, connector, hook, lịch chạy nền — là mã thực thi được ngụy trang thành văn bản: nó ra lệnh cho agent mỗi phiên, chạm được vào file, tài khoản và tiền của người dùng. Bề mặt này lớn dần theo thời gian và ít ai rà lại. Skill này là một vòng quét định kỳ cho chính hệ của người dùng, làm bằng đọc và grep theo danh sách kiểm, theo đúng kỷ luật rà soát tĩnh của quy trình tiếp nhận.
 
 Lưu ý nguồn gốc: bản gốc của ECC là vỏ bọc quanh một công cụ quét riêng tên AgentShield (gói npm `ecc-agentshield`). **Công cụ đó không được cài ở đây** — muốn dùng nó phải qua một lần tiếp nhận 3 cổng riêng. Bản thích nghi này chỉ lấy danh sách kiểm và cách phân mức của nó, thực hiện bằng tay và bằng grep trên chính máy này.
 
@@ -34,8 +34,11 @@ Lưu ý nguồn gốc: bản gốc của ECC là vỏ bọc quanh một công c�
 1. **Kiểm kê bề mặt trước**: liệt kê những gì thật sự tồn tại (file, skill, connector, hook, cron, quyền) — quét theo kiểm kê thật, không theo trí nhớ về hệ thống.
 2. **Grep theo mẫu**: secret (các tiền tố khoá quen thuộc, `password`, `token`, `api_key` kèm giá trị), cụm tự chạy ("không cần hỏi", "always run", "tự động gửi"), mẫu nuốt lỗi, đích mạng lạ trong hook và script. Mọi hit chỉ là đầu mối — phải đọc ngữ cảnh mới kết luận, đúng bài học từ các lần rà soát tĩnh trước (hit trong tài liệu bảo mật thường là nội dung phòng thủ, không phải lỗi).
 3. **Đọc tay các điểm mù của grep**: grep không thấy được chỉ dẫn nguy hiểm viết bằng lời văn khéo, cũng không thấy quyền quá rộng — hai thứ đó phải đọc.
+   Kèm một lượt **outlier theo nhóm ngang hàng**: xếp các mục cùng họ cạnh nhau (các hook với nhau, các cron với nhau, các connector với nhau)
+   và tìm mục lạc loài — hook duy nhất không nuốt lỗi theo chuẩn nhà, cron duy nhất gửi dữ liệu ra ngoài, connector duy nhất đòi quyền ghi.
+   Điểm bất thường so với hàng ngang đáng nhìn trước tiên, vì cấu hình nguy hiểm thường là cấu hình không giống phần còn lại.
 4. **Báo cáo theo mức**: Nghiêm trọng (secret ghi cứng ở bề mặt được nạp mỗi phiên; chỉ dẫn bảo agent giấu hoạt động hoặc gửi dữ liệu ra ngoài; hook chạy lệnh có nội suy từ nội dung không tin cậy) — sửa ngay. Cao (quyền rộng hơn việc; skill bên thứ ba chưa qua rà mà đã ở trong bộ skill; thiếu danh sách cấm trong quyền) — sửa trước khi dựa vào bề mặt đó cho việc thật. Trung bình (nuốt lỗi im lặng trong hook; tham chiếu gói trôi trong connector) — nên sửa. Thông tin (thiếu mô tả, ghi chú mơ hồ) — biết là đủ.
-5. **Sửa chỉ khi Truong duyệt**: vòng quét chỉ báo cáo và đề xuất; không tự sửa file chỉ dẫn, không tự thu quyền, không tự tắt hook.
+5. **Sửa chỉ khi người dùng duyệt**: vòng quét chỉ báo cáo và đề xuất; không tự sửa file chỉ dẫn, không tự thu quyền, không tự tắt hook.
 
 ## Điểm agent hay đoán sai
 

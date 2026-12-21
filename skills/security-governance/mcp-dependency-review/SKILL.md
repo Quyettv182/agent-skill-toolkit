@@ -8,7 +8,7 @@ Một cấu hình MCP đã được duyệt vẫn có thể chạy mã khác và
 
 ## Khi nào dùng
 
-- Trước khi duyệt một cấu hình MCP mới hoặc vừa sửa — trong hệ của Truong, đây là một mục kiểm bổ sung cho cổng 1 và cổng 3 mỗi khi tiếp nhận một gói có `.mcp.json` (bản nháp video-studio-kit từng bị gắn cờ đúng lỗi này: đăng ký `uvx mcp-for-blender` không ghim phiên bản).
+- Trước khi duyệt một cấu hình MCP mới hoặc vừa sửa — trong hệ của người dùng, đây là một mục kiểm bổ sung cho cổng 1 và cổng 3 mỗi khi tiếp nhận một gói có `.mcp.json` (bản nháp video-studio-kit từng bị gắn cờ đúng lỗi này: đăng ký `uvx mcp-for-blender` không ghim phiên bản).
 - Khi lập connector tự chế có khai báo máy chủ MCP.
 - Khi rà định kỳ các cấu hình MCP đang sống trong các dự án.
 
@@ -38,7 +38,7 @@ Hai kỷ luật đọc bảng: kết quả AN TOÀN chỉ áp cho bộ chọn tr
 
 ## Quy trình
 
-1. **Định vị cấu hình trong phạm vi được giao**: các vị trí quen thuộc như `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, thư mục connector tự chế, và mọi file cấu hình MCP trong workspace được chỉ định. Mặc định chỉ trong workspace đó; cấu hình cấp máy hay thư mục nhà chỉ rà khi Truong yêu cầu rõ.
+1. **Định vị cấu hình trong phạm vi được giao**: các vị trí quen thuộc như `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, thư mục connector tự chế, và mọi file cấu hình MCP trong workspace được chỉ định. Mặc định chỉ trong workspace đó; cấu hình cấp máy hay thư mục nhà chỉ rà khi người dùng yêu cầu rõ.
 2. **Tách bộ chọn mà không thực thi**: với các lệnh chạy gói (`npx`, `npm exec`, `bunx`, `pnpm dlx`, `yarn dlx`), tách mọi bộ chọn gói khỏi các cờ; cờ mang gói như `--package` cũng là bộ chọn. Với `docker run`, tách ảnh ra khỏi các tuỳ chọn và lệnh chạy bên trong container (ảnh là thứ đứng trước lệnh trong container, đừng nhầm giá trị của tuỳ chọn thành ảnh). Với `uvx`, bộ chọn nằm ở `--from`; với `pipx run`, ở `--spec`; không có các cờ đó thì bộ chọn là đối số công cụ đầu tiên. Cú pháp lạ hoặc mơ hồ thì ghi RÀ THÊM — không đoán, không chạy thử để hết mơ hồ.
 3. **Phân loại** theo hai bảng trên. Mọi thẻ phân phối npm đều là CAO, không riêng `latest`.
 4. **Đề xuất bản ghim đã được rà thật**: gợi ý ghim đúng phiên bản mà đội đã rà soát. Không bịa bản ghim bằng cách lấy phiên bản mới nhất trên registry hôm nay — tra registry là một thao tác mạng riêng, chỉ làm khi được yêu cầu, và "mới nhất hôm nay" không đồng nghĩa "đã rà".

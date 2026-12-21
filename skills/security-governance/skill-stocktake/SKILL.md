@@ -2,7 +2,7 @@
 
 > **Credits:** affaan-m/everything-claude-code — skill `skill-stocktake` · MIT
 
-Một bộ skill lớn dần sẽ mục từ bên trong: skill trùng nhau, tham chiếu kỹ thuật hết hạn, skill không còn việc nào gọi tới. Skill này là vòng kiểm kê định kỳ cho bộ skill tự chế của Truong ở `được lưu kèm trong thư viện cá nhân chấm mù như nhau cho mọi skill bất kể nguồn gốc. Bản gốc dùng ba script shell của nó; bản thích nghi làm bằng các lệnh kiểm kê thông thường (liệt kê thư mục, thời gian sửa, so nội dung) — không mang script của ECC sang.
+Một bộ skill lớn dần sẽ mục từ bên trong: skill trùng nhau, tham chiếu kỹ thuật hết hạn, skill không còn việc nào gọi tới. Skill này là vòng kiểm kê định kỳ cho bộ skill tự chế của người dùng ở `được lưu kèm trong thư viện cá nhân chấm mù như nhau cho mọi skill bất kể nguồn gốc. Bản gốc dùng ba script shell của nó; bản thích nghi làm bằng các lệnh kiểm kê thông thường (liệt kê thư mục, thời gian sửa, so nội dung) — không mang script của ECC sang.
 
 ## Khi nào dùng (When to Use)
 
@@ -15,7 +15,7 @@ Một bộ skill lớn dần sẽ mục từ bên trong: skill trùng nhau, tham
 | Chế độ | Khi nào | Phạm vi |
 |---|---|---|
 | Quét nhanh | Đã có kết quả kiểm kê trước | Chỉ các skill đổi nội dung kể từ lần trước (so thời gian sửa và nội dung với bản ghi cũ) |
-| Kiểm kê toàn bộ | Lần đầu, hoặc khi Truong yêu cầu, hoặc sau một đợt thêm nhiều skill | Toàn bộ bộ skill |
+| Kiểm kê toàn bộ | Lần đầu, hoặc khi người dùng yêu cầu, hoặc sau một đợt thêm nhiều skill | Toàn bộ bộ skill |
 
 ## Pha 1 — Kiểm kê
 
@@ -49,9 +49,9 @@ Chất lượng lý do là bắt buộc: "trùng với X" là lý do hỏng; lý
 | Skill | Phán quyết | Lý do |
 |---|---|---|
 
-## Pha 4 — Củng cố (chỉ khi Truong duyệt từng mục)
+## Pha 4 — Củng cố (chỉ khi người dùng duyệt từng mục)
 
-- **Cho nghỉ / Gộp**: trình bày từng mục với ba thứ — vấn đề cụ thể tìm thấy; thứ gì gánh thay nhu cầu đó (skill đích và phần nội dung chuyển sang, nếu gộp); tác động lan (skill khác, MEMORY.md hay quy trình nào đang trỏ tới skill này). Truong duyệt mới được động vào file.
+- **Cho nghỉ / Gộp**: trình bày từng mục với ba thứ — vấn đề cụ thể tìm thấy; thứ gì gánh thay nhu cầu đó (skill đích và phần nội dung chuyển sang, nếu gộp); tác động lan (skill khác, MEMORY.md hay quy trình nào đang trỏ tới skill này). Người dùng duyệt mới được động vào file.
 - **Cải thiện**: đề xuất thay đổi cụ thể kèm lý do và kích thước đích nếu liên quan (ví dụ cắt từ bao nhiêu dòng xuống bao nhiêu, xoá đúng mục nào trùng).
 - **Cập nhật**: trình bày nội dung mới kèm nguồn đã kiểm chứng.
 - Nhân tiện kiểm luôn độ dài MEMORY.md; nếu phình quá, đề xuất nén riêng — không tự nén.

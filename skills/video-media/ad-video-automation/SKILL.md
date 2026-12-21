@@ -239,7 +239,7 @@ khi báo**):
 - Ghi chú rủi ro duy nhất về đường khác: có đường Seedance qua API
   chính thức của ByteDance, nhưng rủi ro bản quyền của nó chưa ngã
   ngũ tính đến 2026-07 (áp lực từ MPA — hiệp hội điện ảnh Mỹ — lên
-  ByteDance) nên chỉ dùng khi Truong duyệt riêng từng đợt; mặc định
+  ByteDance) nên chỉ dùng khi người dùng duyệt riêng từng đợt; mặc định
   của skill này vẫn là Veo 3.1 qua Flow.
 
 ## Luật cứng (không thương lượng)

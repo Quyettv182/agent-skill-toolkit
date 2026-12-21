@@ -26,7 +26,7 @@ _Chắt lọc và thích nghi cho Muse từ ba nguồn đã kiểm chứng ngày
 
 ## Đặc tả scene: schema prompt và bộ hành động (phụ lục, thêm 2026-11-16)
 
-_Chắt từ bài hướng dẫn tự build app tạo video trong Google Flow (bản phân tích và đối chiếu nguồn chính thức: `được lưu kèm trong thư viện cá nhân); Truong duyệt ghi vào skill ngày 2026-11-16. Phần này đặc tả cấp scene — đơn vị nhỏ nhất mà người dùng nhìn, sửa và tạo lại — bổ sung cho kiến trúc màn hình ở trên. Pipeline cấp dự án mà đặc tả này phục vụ: Ý tưởng → Kịch bản → Danh sách scene → Prompt từng scene → Generate → Preview → Hoàn thiện._
+_Chắt từ bài hướng dẫn tự build app tạo video trong Google Flow (bản phân tích và đối chiếu nguồn chính thức: `được lưu kèm trong thư viện cá nhân); người dùng duyệt ghi vào skill ngày 2026-11-16. Phần này đặc tả cấp scene — đơn vị nhỏ nhất mà người dùng nhìn, sửa và tạo lại — bổ sung cho kiến trúc màn hình ở trên. Pipeline cấp dự án mà đặc tả này phục vụ: Ý tưởng → Kịch bản → Danh sách scene → Prompt từng scene → Generate → Preview → Hoàn thiện._
 
 **Một scene gồm hai lớp dữ liệu:**
 
@@ -44,7 +44,7 @@ _Chắt từ bài hướng dẫn tự build app tạo video trong Google Flow (b
 
 ## Phụ lục prompt-template (thêm 2026-11-18)
 
-_Từ bản đối chiếu prompt mẫu của bài người que Phần 2 (không-code) với spec hybrid-video (`được lưu kèm trong thư viện cá nhân); Truong duyệt ghi vào spec ngày 2026-11-18. Bản đầy đủ, dùng được ngay: `được lưu kèm trong thư viện cá nhân Phụ lục là tầng template đặt trên spec — không sửa `contracts.py`, không thay schema 9 trường và khoá nhất quán ở trên._
+_Từ bản đối chiếu prompt mẫu của bài người que Phần 2 (không-code) với spec hybrid-video (`được lưu kèm trong thư viện cá nhân); người dùng duyệt ghi vào spec ngày 2026-11-18. Bản đầy đủ, dùng được ngay: `được lưu kèm trong thư viện cá nhân Phụ lục là tầng template đặt trên spec — không sửa `contracts.py`, không thay schema 9 trường và khoá nhất quán ở trên._
 
 - **PT-1 — Script template:** luật kể chuyện cho kịch bản What If (hook ở 3 giây đầu, câu ngắn, leo thang bất ngờ, twist cuối, nhân vật không thoại/không lip-sync) gắn vào khung `Brief → ContentSection`: đầu vào có audience/objective/key_points đã kiểm chứng, đầu ra JSON từng scene (narration_text, visual_intent, estimated_duration_sec, action, fact_source), ngân sách cứng ≤18 từ/scene (Anh) / ≤25 từ (Việt) để vừa 1 clip 8 giây, khẳng định thực tế ngoài key_points phải gắn nhãn [NEEDS FACT CHECK] và bị chặn ở Gate 0; original_contribution do người chốt, model chỉ đề cử.
 - **PT-2 — Character seed:** một bản ghi consistency lock điền sẵn hoàn chỉnh (người que 3D trắng, hoodie đỏ, giày đen — kèm must_keep và reference_prompt tạo ảnh anchor) làm mẫu cho `CharacterSpec`/`CharacterLock` của profile AI; scene tham chiếu lock, không chép lại mô tả; `dialog: null` cố định. Profile code dịch cùng seed sang `props` của SceneSpec.

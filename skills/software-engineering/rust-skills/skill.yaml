@@ -1,0 +1,5 @@
+name: rust-skills
+title: Sửa và triển khai ứng dụng Rust (rust-skills)
+description: "Chẩn đoán, sửa, refactor và triển khai ứng dụng Rust: đọc lỗi borrow checker/lifetime theo câu hỏi thiết kế sở hữu dữ liệu thay vì vá clone, xử lý lỗi Result/Option/thiserror/anyhow, async/concurrency với tokio (Send/Sync, không giữ lock qua await), unsafe/FFI có kỷ luật, hiệu năng đo trước khi tối ưu, anti-pattern thường gặp, quy ước code/clippy/rustfmt, và vòng đời Cargo/workspace/release/đóng gói. Kèm references theo chủ đề chắt lọc từ actionbook/rust-skills. Dùng khi sửa bug hoặc refactor app Rust đang có, khi compiler báo E0382/E0597/E0277 và các lỗi ownership/lifetime/trait, khi thiết kế crate/workspace mới, hoặc khi chuẩn bị build release và đóng gói ứng dụng Rust. Không dùng cho rà soát bảo mật sâu (đi code-security-review), gỡ nợ code AI nói chung (đi ai-code-debt), hay quyết định kiến trúc hệ thống không riêng Rust (đi software-engineering-standards)"
+category: "software-engineering"
+include_in_prompt: false

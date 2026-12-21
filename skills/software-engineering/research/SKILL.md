@@ -33,4 +33,4 @@ _Thích nghi cho Muse từ skill `research` của Matt Pocock (repo mattpocock/s
 ## Điểm agent hay đoán sai
 
 - Dùng bản tóm tắt của nguồn thứ cấp thay cho nguồn gốc — skill này bắt buộc đọc nguồn gốc (tài liệu chính thức, repo, trang chính sách gốc).
-- Trộn ba lớp kết quả vào nhau — phải tách rõ: nguồn nói gì, đã kiểm chứng được gì, và điều đó có ý nghĩa gì với Truong.
+- Trộn ba lớp kết quả vào nhau — phải tách rõ: nguồn nói gì, đã kiểm chứng được gì, và điều đó có ý nghĩa gì với người dùng.

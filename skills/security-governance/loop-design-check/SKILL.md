@@ -41,7 +41,7 @@ Tự kiểm: đọc mục tiêu cho một người ngoài ngành — họ chạy
 | Lấy mẫu định kỳ, dừng khi một điều kiện đúng (trực một PR tới khi CI xanh) | vòng điều hoà có lối ra | dừng khi điều kiện ra đúng |
 | Phải "đảm bảo việc xảy ra đúng giờ" | bọc các kiểu trên trong lịch hẹn | lịch kích hoạt |
 
-Hệ autoloop trực trang của Truong là vòng điều hoà có lịch: không có điểm cuối, chỉ hành động khi trạng thái đổi (trang lỗi thì mở thẻ, hồi phục thì đóng thẻ).
+Hệ autoloop trực trang của người dùng là vòng điều hoà có lịch: không có điểm cuối, chỉ hành động khi trạng thái đổi (trang lỗi thì mở thẻ, hồi phục thì đóng thẻ).
 
 **Bước 3 · Chọn khung xương.**
 
@@ -80,7 +80,7 @@ Vòng lặp thiết kế đúng vẫn có thể chạy loạn khi vận hành th
 - **Vận hành bóng (shadow) trước khi trao quyền tự dừng.** Khoảng **2 tuần đầu** sau khi gắn chốt chặn, hệ chỉ phát hiện và báo cáo các lượt bất thường, không tự tạm dừng job. Chuyển sang chế độ tự dừng hay không do vòng phán quyết định kỳ quyết, dựa trên **tỉ lệ phát hiện sai** đo được trong thời kỳ bóng: phát hiện sai còn cao thì chưa được tự dừng, vì một chốt chặn hay báo nhầm sẽ tự nó thành nguồn nhiễu và bị người ta tắt hẳn.
 - **Phân biệt còn sống với đang tiến.** Khi phán một lượt chạy có treo hay không, ghi riêng hai sự thật: heartbeat (xác nhận còn sống — tiến trình/job còn đó, còn đáp) và tiến độ (lượt chạy có tạo ra tạo tác mới không — file, bản ghi, sản phẩm trung gian). Còn sống không suy ra đang tiến: một job heartbeat đều mà không sinh tạo tác mới qua mốc thời gian kỳ vọng là **treo**, phán theo tiến độ chứ không theo nhịp tim.
 
-(Gắn 2026-12-05, chắt lọc từ §7.6 của Chisiki1/muse-agent-operations-kit, MIT, theo duyệt của Truong; hồ sơ: được lưu kèm trong thư viện cá nhân)
+(Gắn 2026-12-05, chắt lọc từ §7.6 của Chisiki1/muse-agent-operations-kit, MIT, theo duyệt của người dùng; hồ sơ: được lưu kèm trong thư viện cá nhân)
 
 ## Điều kiện dừng cho vòng lặp review theo finding
 
@@ -105,7 +105,7 @@ Skill này lo thiết kế mục tiêu và chống chạy mất kiểm soát. Ng
 
 ## Điểm agent hay đoán sai
 
-- Để vòng lặp tự lật ô "xong" cho chính nó vì "nó có bài kiểm tra rồi" — bài kiểm tra là tầng thực thi; nghiệm thu cuối vẫn là người, trừ khi Truong đã duyệt khác cho đúng vòng đó.
+- Để vòng lặp tự lật ô "xong" cho chính nó vì "nó có bài kiểm tra rồi" — bài kiểm tra là tầng thực thi; nghiệm thu cuối vẫn là người, trừ khi người dùng đã duyệt khác cho đúng vòng đó.
 - Viết mục tiêu kiểu "tối ưu cho tốt" rồi tin vòng lặp sẽ hội tụ — không phán định được thì nó hoặc kẹt hoặc đoán; lỗi nằm ở mục tiêu, không ở model.
 - Tin "mọi test đều đạt" là đủ — thiếu điều kiện biên, agent có đường thắng bằng cách xoá hoặc nới test; luôn kiểm cặp đích + biên.
 - Kỳ vọng agent sẽ dừng lại hỏi khi gặp chỗ mơ hồ giữa đêm — nó sẽ không; mọi mơ hồ phải được chốt trước khi phóng, phần không chốt được thì để lại cho người theo luật định sẵn.

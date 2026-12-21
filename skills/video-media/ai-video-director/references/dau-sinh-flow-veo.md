@@ -24,7 +24,7 @@ hiện hành của Google trước khi lập ngân sách cho một dự án.
 Phần vận hành trình duyệt ở bản nhà **không chép nguyên văn upstream**
 mà viết lại theo kỷ luật sau:
 
-- **Phiên của chính Truong, credit của chính Truong.** Mọi lượt sinh
+- **Phiên của chính người dùng, credit của chính người dùng.** Mọi lượt sinh
   chạy trong phiên trình duyệt đã đăng nhập của anh ấy và trừ vào pool
   credit Flow của anh ấy. Trần tham chiếu của nhà cho tuyến này là
   **250 credits/tháng** (theo gói video tham chiếu của nhà) — lập danh

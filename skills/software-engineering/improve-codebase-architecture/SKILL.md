@@ -4,9 +4,9 @@
 
 Skill này chạy một vòng *khảo sát* kiến trúc cho một codebase đang sống: tìm những chỗ hình dạng code đang gây ma sát — module nông, chi tiết rò qua điểm nối, logic bị rải khắp nơi gọi — và trình chúng thành danh sách ứng viên tái cấu trúc có xếp hạng, để người dùng chọn. Đầu ra là đề xuất, không phải thay đổi.
 
-**Tính chất gọi:** đây là skill chỉ-người-gọi. Chỉ chạy khi Truong gọi đích danh (nêu tên skill hoặc yêu cầu rõ một vòng khảo sát kiến trúc); không tự kích hoạt trong lúc làm việc khác, vì một vòng khảo sát tử tế tốn một phiên thực địa riêng.
+**Tính chất gọi:** đây là skill chỉ-người-gọi. Chỉ chạy khi người dùng gọi đích danh (nêu tên skill hoặc yêu cầu rõ một vòng khảo sát kiến trúc); không tự kích hoạt trong lúc làm việc khác, vì một vòng khảo sát tử tế tốn một phiên thực địa riêng.
 
-**Ranh giới cứng:** skill này *chỉ khảo sát và đề xuất*. Nó không tự sửa code, không tự mở phiếu tái cấu trúc, không tự commit gì. Mọi quyết định làm hay không, làm ứng viên nào, thuộc về Truong. Ứng viên được chọn đi tiếp vào vòng `grilling` để chốt hình dạng trước khi bất kỳ dòng code nào bị đụng vào.
+**Ranh giới cứng:** skill này *chỉ khảo sát và đề xuất*. Nó không tự sửa code, không tự mở phiếu tái cấu trúc, không tự commit gì. Mọi quyết định làm hay không, làm ứng viên nào, thuộc về người dùng. Ứng viên được chọn đi tiếp vào vòng `grilling` để chốt hình dạng trước khi bất kỳ dòng code nào bị đụng vào.
 
 ## Phụ thuộc
 
@@ -32,7 +32,7 @@ Không dùng khi:
 
 **Khoanh vùng trước khi nhìn (nguyên tắc YAGNI — đừng xây cho nhu cầu chưa có).** Làm sâu một module chỉ trả lãi bằng cách làm các thay đổi *sau này* vào nó dễ hơn; vì vậy trọng số lớn nhất thuộc về những phần code đang được thay đổi thật. Quyết định xem ở đâu trước khi xem:
 
-- Nếu Truong đã nêu hướng (một module, một hệ con, một điểm đau cụ thể), lấy hướng đó, bỏ qua suy luận bên dưới.
+- Nếu người dùng đã nêu hướng (một module, một hệ con, một điểm đau cụ thể), lấy hướng đó, bỏ qua suy luận bên dưới.
 - Nếu không, đi ngược lịch sử commit một đoạn đủ dài để tìm **vùng nóng**: các file và thư mục cứ xuất hiện lặp lại trong các commit gần đây. Cách làm thực tế: đếm tần suất file trong lịch sử (`git log --name-only` trong một cửa sổ thời gian, cộng dồn theo file/thư mục), kết hợp độ gần đây (sửa nhiều *và* mới sửa gần đây mới là nóng; sửa nhiều nhưng lần cuối cách đây hai năm là vùng đã nguội). Nếu thay đổi rải đều không có vùng nóng rõ, mở rộng lưới ra toàn repo nhưng ghi rõ độ tin của khảo sát giảm.
 - Nếu repo không có lịch sử git tử tế (mới chép về, lịch sử bị nén), nói thẳng giới hạn đó và dựa vào thực địa thuần tuý.
 
@@ -100,11 +100,11 @@ Vấn đề: <...> · Đề xuất: <...> · Lợi ích: <...> · Rủi ro: <...
 
 ## Pha 3 — Chốt ứng viên được chọn bằng grilling
 
-Khi Truong chọn một ứng viên, chuyển sang skill `grilling` để đi cây quyết định với anh ấy: ràng buộc, phụ thuộc, hình dạng của module sau khi làm sâu, cái gì nằm sau seam, test nào sống sót. Trong lúc quyết định kết tinh, cập nhật qua `domain-modeling` ngay tại chỗ:
+Khi người dùng chọn một ứng viên, chuyển sang skill `grilling` để đi cây quyết định với anh ấy: ràng buộc, phụ thuộc, hình dạng của module sau khi làm sâu, cái gì nằm sau seam, test nào sống sót. Trong lúc quyết định kết tinh, cập nhật qua `domain-modeling` ngay tại chỗ:
 
 - Module sau làm sâu được đặt tên theo một khái niệm chưa có trong GLOSSARY? Thêm thuật ngữ vào GLOSSARY (tạo file lười biếng nếu chưa có).
 - Một thuật ngữ mờ được mài sắc trong lúc bàn? Cập nhật GLOSSARY ngay lúc đó.
-- Truong bác ứng viên với một lý do có sức nặng (lý do mà một người khảo sát tương lai cần biết để khỏi đề xuất lại đúng thứ đó)? Đề xuất ghi một ADR: "Em ghi quyết định này thành ADR để các vòng khảo sát sau không đề xuất lại nhé?" Chỉ đề xuất khi lý do thật sự cần cho người sau; bỏ qua lý do nhất thời ("giờ chưa đáng làm") và lý do hiển nhiên.
+- người dùng bác ứng viên với một lý do có sức nặng (lý do mà một người khảo sát tương lai cần biết để khỏi đề xuất lại đúng thứ đó)? Đề xuất ghi một ADR: "Em ghi quyết định này thành ADR để các vòng khảo sát sau không đề xuất lại nhé?" Chỉ đề xuất khi lý do thật sự cần cho người sau; bỏ qua lý do nhất thời ("giờ chưa đáng làm") và lý do hiển nhiên.
 - Muốn thử nhiều phương án giao diện cho module sau làm sâu? Dùng mẫu "thiết kế hai lần" của `codebase-design`: nhiều agent phụ thiết kế giao diện theo các hướng cực đoan khác nhau rồi so sánh.
 
 Sau khi chốt xong ở pha 3, việc tái cấu trúc tự nó đi theo đường bình thường của nhà: thành phiếu/spec rồi giao qua `coding-agent-orchestrator` hoặc làm trực tiếp tuỳ quy mô — skill này không quản khâu đó.

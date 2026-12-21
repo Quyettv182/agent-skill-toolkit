@@ -20,6 +20,8 @@ _Bản thích nghi mỏng cho Muse từ skill `lemo-opuscar` của LemoLab/Lemom
 
 - Dùng khi người dùng muốn **tạo mới** một phim/video ngắn bằng code theo một phong cách: kể chuyện, explainer, promo, phim từ dữ liệu thật (vệ tinh, LiDAR, CAD, tư liệu scan), hoặc phim cắt từ tư liệu lưu trữ theo nhóm Edit & Documentary.
 - Dùng khi người dùng muốn **chọn phong cách** cho một chủ đề, **biến đổi một style thư viện thành style riêng**, hoặc **tạo style riêng từ trang trắng** và lưu lại (luồng MY-STYLES).
+- Dùng khi cảnh cần **minh hoạ 3D phong cách hoá bằng code** với kiểm soát hình học/vật lý chính xác, 0 credit — đọc `references/canh-3d-procedural-cpp.md` (tuyến C++ CPU procedural, shot 6–12 giây; không thay nhân vật dẫn chuyện lip-sync, không hợp sản xuất hàng loạt).
+- Dùng khi phim có **nhạc nền và điểm cắt/hiệu ứng cần neo phách**, hoặc cần **từ vựng shot đơn lẻ có tham số** để phối cảnh: đọc `references/beat-sync-va-the-shot.md`, đo lưới phách bằng `scripts/beat_sync.py` (nghiệm thu bằng số trước khi storyboard, đo lại sau render), tra thẻ trong `references/chi-muc-the-shot-video-shotcraft.md`.
 - Không dùng để cắt, ghép, đổi khung, gắn phụ đề lên **file video có sẵn** của người dùng — đó là việc của skill `ffmpeg-skill`.
 
 ## Quy trình: theo AGENTS.md của thư viện, với 4 điểm thay thế cho Muse

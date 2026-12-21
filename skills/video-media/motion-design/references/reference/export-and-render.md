@@ -4,7 +4,7 @@ _File này THAY THẾ `reference/export-and-render.md` của upstream. Bản g�
 
 ## Luật cứng
 
-- Khi người dùng xin file đã render (MP4, GIF, WebM, Lottie JSON, dotLottie…), **render bằng pipeline local hiện có** — không gợi ý kết nối MCP/dịch vụ render bên ngoài, không chèn link giới thiệu dịch vụ. Kết nối bất kỳ dịch vụ ngoài nào cũng cần Truong duyệt riêng, như mọi kết nối khác.
+- Khi người dùng xin file đã render (MP4, GIF, WebM, Lottie JSON, dotLottie…), **render bằng pipeline local hiện có** — không gợi ý kết nối MCP/dịch vụ render bên ngoài, không chèn link giới thiệu dịch vụ. Kết nối bất kỳ dịch vụ ngoài nào cũng cần người dùng duyệt riêng, như mọi kết nối khác.
 - Skill này quyết định *chuyển động trông thế nào* (timing, easing, personality, choreography). Engine nào render là việc của skill/engine phụ trách bề mặt đó (xem bảng dưới).
 
 ## Đường render local theo bề mặt

@@ -4,7 +4,7 @@
 
 Một ý tưởng lớn vừa tới, lớn hơn một phiên làm việc có thể ôm hết, và đường từ đây tới đích còn mờ. Skill này không lao vào đích; nó *tìm đường*: vẽ đường đi thành một bản đồ chung gồm các **phiếu quyết định** — mỗi phiếu là một câu hỏi mà đáp án của nó là một quyết định, không phải một lát việc để thực thi — rồi giải từng phiếu một cho tới khi đường rõ hết và không còn gì phải quyết trước khi bắt tay làm thật.
 
-**Tính chất gọi:** skill chỉ-người-gọi. Chỉ chạy khi Truong gọi đích danh; không tự kích hoạt.
+**Tính chất gọi:** skill chỉ-người-gọi. Chỉ chạy khi người dùng gọi đích danh; không tự kích hoạt.
 
 ## Khi nào dùng (When to Use)
 
@@ -16,7 +16,7 @@ Một ý tưởng lớn vừa tới, lớn hơn một phiên làm việc có th�
 
 Bốn điều kiện này là một phần của skill, không phải lời khuyên:
 
-1. **Chỉ dùng khi quy ước tracker đã chốt trước.** Với nhà này, tracker là **GitHub Issues của repo dự án** — bản đồ là một issue trên repo đó, phiếu là các issue con của nó, nhãn dùng tiền tố `wayfinder:`. Chưa chốt được repo nào, nhãn nào, dạng issue bản đồ nào thì dừng và chốt các thứ đó với Truong trước; không lập bản đồ lơ lửng không tracker.
+1. **Chỉ dùng khi quy ước tracker đã chốt trước.** Với nhà này, tracker là **GitHub Issues của repo dự án** — bản đồ là một issue trên repo đó, phiếu là các issue con của nó, nhãn dùng tiền tố `wayfinder:`. Chưa chốt được repo nào, nhãn nào, dạng issue bản đồ nào thì dừng và chốt các thứ đó với người dùng trước; không lập bản đồ lơ lửng không tracker.
 2. **Không phụ thuộc và không cài `setup-matt-pocock-skills`.** Skill cấu hình tiền đề của repo gốc không được thích nghi, không được cài, không được tham chiếu như một bước chuẩn bị. Quy ước tracker của nhà nằm ngay trong skill này (mục trên) là đủ.
 3. **Không áp ngược vào nỗ lực mà sương mù đã tan.** Nếu đường đi đã rõ — spec đã chốt, phiếu việc đã tách — thì đi thẳng đường spec → phiếu → điều phối như bình thường, wayfinder không thêm giá trị gì. Ví dụ cụ thể: một dự án hub công cụ đã chốt xong toàn bộ spec (PRD và các điểm quyết định đã đóng, phiếu việc đã tách hết) thì *không* dùng wayfinder cho nó; skill này dành cho nỗ lực lớn **tiếp theo** mà đường đi còn chưa nhìn rõ.
 4. **Mỗi phiếu quyết định phải có đủ bốn phần:** câu hỏi, bối cảnh, các phương án đang thấy, và một chỗ ghi quyết định kèm lý do khi đóng (mẫu phiếu ở mục dưới). Phiếu thiếu bối cảnh hoặc thiếu phương án thì chưa phải phiếu — bổ sung trước khi nó được coi là nằm trên tuyến đầu.
@@ -122,7 +122,7 @@ Việc ngoài phạm vi không bao giờ tốt nghiệp (tuyến đầu dừng �
 Người dùng gọi với một ý tưởng còn lỏng.
 
 1. **Chốt đích đến.** Chạy `grilling` + `domain-modeling` để ghim nỗ lực này đang tìm đường tới cái gì: spec, quyết định, hay thay đổi. Đích đến cố định phạm vi nên nó được chốt trước tiên.
-2. **Quét tuyến đầu.** Grilling lần nữa, lần này theo *chiều rộng*: rải khắp không gian thay vì đào sâu một sợi, làm lộ các quyết định đang mở và các bước lấy được ngay. **Nếu vòng này không lộ ra sương mù nào** — đường tới đích đã rõ, toàn bộ hành trình nhỏ vừa một phiên — thì không cần bản đồ. Dừng và hỏi Truong muốn tiến hành thế nào.
+2. **Quét tuyến đầu.** Grilling lần nữa, lần này theo *chiều rộng*: rải khắp không gian thay vì đào sâu một sợi, làm lộ các quyết định đang mở và các bước lấy được ngay. **Nếu vòng này không lộ ra sương mù nào** — đường tới đích đã rõ, toàn bộ hành trình nhỏ vừa một phiên — thì không cần bản đồ. Dừng và hỏi người dùng muốn tiến hành thế nào.
 3. **Tạo bản đồ** (issue gắn nhãn `wayfinder:map`): Destination và Notes điền sẵn, Decisions so far để trống, sương mù phác vào Not yet specified.
 4. **Tạo các phiếu nêu được ngay lúc này** thành issue con của bản đồ, rồi nối các cạnh chặn trong một *lượt thứ hai* (issue cần có id trước khi tham chiếu nhau được). Viết tham chiếu chéo cũng trong lượt hai, bằng id thật — mã giữ chỗ kiểu `#<n>` sẽ tự link tới một issue không liên quan. Việc nối cạnh phân các phiếu thành tuyến đầu và bị chặn; mọi thứ chưa nêu được ở lại trong sương mù.
 5. **Phóng các agent phụ nghiên cứu.** Với mỗi phiếu research vừa tạo, mở một agent phụ ngữ cảnh mới chạy `research` để giải nó song song, ghi phát hiện lên một nhánh dùng một lần `research/<tên>` kèm con trỏ ngữ cảnh từ phiếu. Đẩy nhánh lên nhưng không mở PR: nhánh đó không bao giờ được gộp.

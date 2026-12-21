@@ -150,6 +150,7 @@ Chỉ đọc file liên quan đến task — không cần đọc toàn bộ thư
 | Cache, idempotency, CQRS, event sourcing, locking, sharding/replica, data ownership | `references/data-consistency.md` |
 | Saga, compensation, workflow engine, checkpoint, human approval | `references/distributed-workflows.md` |
 | REST, OpenAPI, AsyncAPI, GraphQL, gRPC, webhook | `references/api-integration.md` |
+| Hợp đồng lệnh CLI cho agent: doctor --json, discovery/resolve, write hẹp, raw escape hatch, companion skill | `references/hop-dong-lenh-cli.md` |
 | Security by design, khu vực cần kiểm soát, quy tắc bảo mật cho AI agent | `references/security.md` |
 | Testing pyramid, architecture fitness functions, công cụ | `references/testing-quality.md` |
 | Twelve-Factor, observability, SLI/SLO, CI/CD, IaC | `references/devops-observability.md` |

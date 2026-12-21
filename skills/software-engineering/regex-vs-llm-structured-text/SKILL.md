@@ -33,9 +33,9 @@ Văn bản nguồn
 
 **Chặng 3 là chặng hay bị bỏ nhất và quan trọng nhất.** Chấm độ tin cậy bằng luật rẻ: mỗi dấu hiệu xấu trừ điểm và ghi lý do — thiếu trường bắt buộc (trừ nặng nhất), số lựa chọn ít bất thường, trường quá ngắn, giá trị mâu thuẫn nhau, ký tự lạ của OCR. Ngưỡng mặc định 0,95: dưới ngưỡng thì đi tiếp lên chặng 4. Ngưỡng là quyết định của từng dự án, ghi vào hồ sơ dự án chứ không để mặc định trôi.
 
-**Chặng 4 dùng tuyến model rẻ nhất đủ sức** — với hệ của Truong là model lá trong vòng xoay Gemini miễn phí — và chỉ đưa cho nó đúng mục bị gắn cờ kèm đoạn văn gốc của mục đó, yêu cầu trả về bản trích đã sửa dạng có cấu trúc hoặc xác nhận "đúng" nếu bản trích đã đúng. Không đưa cả tài liệu, không đưa các mục đã tin cậy cao.
+**Chặng 4 dùng tuyến model rẻ nhất đủ sức** — với hệ của người dùng là model lá trong vòng xoay Gemini miễn phí — và chỉ đưa cho nó đúng mục bị gắn cờ kèm đoạn văn gốc của mục đó, yêu cầu trả về bản trích đã sửa dạng có cấu trúc hoặc xác nhận "đúng" nếu bản trích đã đúng. Không đưa cả tài liệu, không đưa các mục đã tin cậy cao.
 
-## Áp vào việc của Truong
+## Áp vào việc của người dùng
 
 - **App mua sắm thông minh (đọc nhãn thực phẩm):** bộ máy luật v1.3 hiện có chính là chặng 1–2. Skill này bổ sung chặng 3–4 còn thiếu: gắn cờ các nhãn mà luật không chắc (thiếu hạn sử dụng, thành phần đọc không hết, hai trường mâu thuẫn) và chỉ đẩy đúng các nhãn đó lên model, kèm sổ đo tỉ lệ luật xử lý được để biết bộ luật đang mạnh lên hay yếu đi theo từng đợt dữ liệu thật.
 - **Đề luyện TOEIC:** câu hỏi trắc nghiệm là văn bản mẫu lặp điển hình — số câu, các lựa chọn A–D, đáp án — bóc bằng luật gần như trọn vẹn; model chỉ xử câu bị lỗi định dạng.

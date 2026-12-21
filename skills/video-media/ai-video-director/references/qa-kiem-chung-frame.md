@@ -319,7 +319,7 @@ Lý do cụ thể, đã đọc từ mã nguồn ở cổng 3:
   có sẵn — một chồng phụ thuộc nặng, không dựng lên cho một việc nhanh.
 
 Vì vậy: không chạy, không cài, không chép mã script này vào nhà. Khi nào
-Truong duyệt lượt thử cô lập riêng, lượt đó phải chốt trước ba việc: nơi
+người dùng duyệt lượt thử cô lập riêng, lượt đó phải chốt trước ba việc: nơi
 tải trọng số, cách kiểm toàn vẹn thay cho hash bị thiếu, và môi trường
 cài phụ thuộc tách khỏi môi trường làm việc chính. Tới lúc đó, QA danh
 tính trong nhà đi bằng mắt qua frame (mục 5–7) — chậm hơn, nhưng là

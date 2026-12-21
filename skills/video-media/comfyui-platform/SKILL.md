@@ -15,7 +15,7 @@ ComfyUI là một máy chủ suy luận AI chạy local của tổ chức Comfy-
 
 Skill này **không chứa mã, file JSON hay tài sản nào của ComfyUI** — mọi nội dung là văn bản kỷ luật do nhà tự viết, hai workflow mẫu trong `assets/workflows/` cũng viết từ trang trắng. ComfyUI là phần mềm GPL-3.0, bản quyền thuộc Comfy-Org; skill này chỉ là tài liệu vận hành của nhà về một công cụ ngoài.
 
-**Ghi cứng: viết xong skill này KHÔNG đồng nghĩa được chạy ComfyUI.** Mọi lượt chạy — kể cả lượt thử đầu tiên — là một **lượt thử cô lập được Truong duyệt riêng**: thư mục riêng, không credential (thông tin đăng nhập/khoá bí mật), không dịch vụ thường trú (không để máy chủ chạy nền lâu dài trên máy nhà). Skill này tồn tại để khi lượt thử được duyệt thì việc cài và chạy đi đúng kỷ luật ngay từ đầu, không phải để agent tự ý khởi động ComfyUI khi thấy có việc hợp.
+**Ghi cứng: viết xong skill này KHÔNG đồng nghĩa được chạy ComfyUI.** Mọi lượt chạy — kể cả lượt thử đầu tiên — là một **lượt thử cô lập được người dùng duyệt riêng**: thư mục riêng, không credential (thông tin đăng nhập/khoá bí mật), không dịch vụ thường trú (không để máy chủ chạy nền lâu dài trên máy nhà). Skill này tồn tại để khi lượt thử được duyệt thì việc cài và chạy đi đúng kỷ luật ngay từ đầu, không phải để agent tự ý khởi động ComfyUI khi thấy có việc hợp.
 
 ## Điều kiện đứng — luật cứng, không thương lượng
 
@@ -25,7 +25,7 @@ Năm điều kiện từ cổng phân tích 1–3 của nhà, áp nguyên vẹn 
 2. **Không cài Manager.** Manager là trình quản lý cài thêm khối tuỳ biến (custom node — khối do cộng đồng viết thêm ngoài bộ tích hợp sẵn; về mặt kỹ thuật là mã Python được nạp và chạy trong tiến trình ComfyUI ngay khi khởi động) ngay trong giao diện. Nó là kênh cài node tuỳ ý, phá vỡ nguyên tắc "mọi node đều qua cổng phân tích của nhà". Thiếu Manager thì ComfyUI chỉ in cảnh báo rồi tự tắt cờ — lõi không hề hấn gì.
 3. **Chỉ chạy theo một trong hai hồ sơ chạy đặt tên** ở mục dưới. Ngoài hai hồ sơ đó không chạy cấu hình nào khác, dù chỉ "thử một lát".
 4. **Trọng số mô hình chỉ ở định dạng safetensors** — định dạng file trọng số chỉ chứa số liệu, nạp vào không thể thực thi mã. Định dạng pickle (đuôi `.ckpt`, `.pkl`, `.pth`) thì quá trình nạp có thể chạy mã nhúng trong file, nên bị cấm nạp trong mọi hồ sơ của nhà, không có ngoại lệ. Từng mô hình phải kiểm giấy phép cho mục đích thương mại dự kiến **trước khi tải** và ghi vào sổ giấy phép (mục riêng dưới đây).
-5. **Không nhúng, không đóng gói.** ComfyUI luôn là công cụ ngoài được gọi qua API trên máy thuê hoặc máy riêng của lượt thử. Không đóng gói nó (hay bản sửa của nó) vào sản phẩm đem phân phối — ví dụ gói kèm miniCast — vì đó là hành vi phân phối phần mềm GPL, kích hoạt nghĩa vụ copyleft (phải mở mã nguồn phần phái sinh theo cùng điều kiện); muốn đi đường đó phải có quyết định giấy phép riêng của Truong với tư vấn pháp lý thật. Phân tích đầy đủ ở mục GPL gần cuối văn bản này.
+5. **Không nhúng, không đóng gói.** ComfyUI luôn là công cụ ngoài được gọi qua API trên máy thuê hoặc máy riêng của lượt thử. Không đóng gói nó (hay bản sửa của nó) vào sản phẩm đem phân phối — ví dụ gói kèm một sản phẩm của nhà — vì đó là hành vi phân phối phần mềm GPL, kích hoạt nghĩa vụ copyleft (phải mở mã nguồn phần phái sinh theo cùng điều kiện); muốn đi đường đó phải có quyết định giấy phép riêng của người dùng với tư vấn pháp lý thật. Phân tích đầy đủ ở mục GPL gần cuối văn bản này.
 
 ## Các kênh bị cấm tuyệt đối
 
@@ -151,7 +151,7 @@ Tôn chỉ kỹ thuật của nhà: không sáng tạo lại bánh xe, nhưng h�
 
 ## Trình tự làm việc khi có một ca dùng mới
 
-Khi một việc mới cần tới nền này (một loại cảnh Flow làm không được, một mảng mới của miniCast, một ca của kênh clip), đi theo đúng thứ tự này — không nhảy bước:
+Khi một việc mới cần tới nền này (một loại cảnh Flow làm không được, một mảng mới của editor nhà, một ca của kênh clip), đi theo đúng thứ tự này — không nhảy bước:
 
 1. **Xác định ca dùng thuộc đường nào**: cần chữ/số liệu chính xác trong khung → `code-filmmaking`; cần cảnh sinh bằng mô hình → nền này hoặc Flow. Chỉ khi đã rõ là việc của nền mới đi tiếp.
 2. **Chọn hồ sơ chạy**: chỉ khối lõi → Hồ sơ KÍN; cần node của một mảng → Hồ sơ NODE-ĐÃ-QA-CỔNG và kiểm tra node đó đã qua cổng chưa. Chưa qua cổng thì dừng ở đây — đó là một tiếp nhận mới.
