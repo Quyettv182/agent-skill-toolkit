@@ -1,6 +1,6 @@
 # Phương pháp rà soát — phân tầng dữ liệu, kỷ luật finding, file luật dự án, mẫu báo cáo
 
-> Tài liệu phương pháp của skill `code-security-review`, viết lại từ vbsec (biến thể canonical): phân tầng tin cậy L1–L4 + kỷ luật trace luồng dữ liệu, cơ chế file luật dự án, mẫu báo cáo rút gọn và tóm tắt JSON rút gọn, nguyên tắc của rule 20 và bản rút gọn của rule 22 cho mục tra CVE.
+> Tài liệu phương pháp của skill `code-security-review`, viết lại từ vbsec (biến thể canonical): phân tầng tin cậy L1–L4 + kỷ luật trace luồng dữ liệu, cơ chế file luật dự án, mẫu báo cáo rút gọn và tóm tắt JSON rút gọn, nguyên tắc của rule 20 và bản rút gọn của rule 22 cho mục tra CVE. Bổ sung 2026-12-11: §3.5–3.7 (primitive, chuỗi tấn công, finding có điều kiện) và các mục báo cáo/JSON tương ứng ở §7–8 thích nghi từ cloudflare/security-audit-skill (Cloudflare, Inc., MIT) — xem dấu nguồn trong SKILL.md.
 
 ## 1. Phân tầng tin cậy dữ liệu L1–L4
 
@@ -190,6 +190,63 @@ Ba lỗi hay gặp làm báo cáo nhiễu — đều không phải finding:
 - Lỗi có đường khai thác mà không rule nào khớp (open redirect, XXE, SSTI, chèn CRLF, dùng crypto sai mục đích…) → finding `OTHER-CWE-<n>`, kèm trường `cwe`, trần HIGH, tính vào kết luận như thường. **Không ép vào rule gần nhất.**
 - Mỗi finding đúng **một** rule. Một dòng code chạm nhiều rule → nhiều finding riêng.
 - Tổng kết theo mức = số entry finding ở mức đó; tổng bốn mức phải bằng tổng số finding. Kiểm tra lại phép cộng này trước khi chốt báo cáo.
+  Primitive không nằm trong phép cộng này (mục 3.5); chuỗi tấn công là một finding nên nằm trong phép cộng (mục 3.6).
+
+### 3.5. Primitive — điểm yếu chưa khai thác được một mình
+
+Primitive là điểm yếu **thật** mà kẻ tấn công chưa khai thác được một mình: nó cần thêm một lỗi khác, hoặc một điều kiện mà code
+không cho sẵn, mới gây hại. Ví dụ: một route trả về định danh nội bộ mà tự nó chưa mở được gì, nhưng là đúng mảnh còn thiếu
+để một lỗi phân quyền ở nơi khác thành đường chiếm tài khoản; một hàm kiểm tra viết sai (mục 3.2) mà hiện chưa có đường nào
+đưa dữ liệu L1 tới nó.
+
+Kỷ luật ghi primitive:
+
+- **Không chôn vào hardening note, không bỏ đi.** Primitive có mục riêng trong báo cáo. Lý do: điểm yếu mức thấp đứng một mình
+  thường là "bước hai của kẻ tấn công" — lỗi thứ hai xuất hiện sau này sẽ nối vào đúng chỗ này.
+- Mỗi primitive ghi đủ hai trường: **cần thêm gì** (lỗi/điều kiện còn thiếu, nêu cụ thể) và **cho được gì**
+  (kẻ tấn công nhận được gì khi có đủ mảnh còn thiếu). Thiếu một trong hai trường thì chưa phải primitive — hoặc là finding
+  (đủ đường khai thác), hoặc là hardening note (chưa chỉ ra được nó nối vào đâu).
+- Mức của primitive là mức của điểm yếu **đứng một mình**, không phải mức của kịch bản đã nối chuỗi.
+- Primitive **không tính vào kết luận** FAIL/WARN/PASS và không nằm trong tổng kết theo mức — nó chưa phải lỗi khai thác được.
+  Nhưng nó cũng không được biến mất: báo cáo phải đếm và liệt kê nó ở mục riêng.
+- Phân biệt với finding có điều kiện (mục 3.7): primitive cần thêm **một lỗi khác**; finding có điều kiện cần **một sự thật
+  ngoài repo** (cấu hình triển khai, dịch vụ phía sau). Đừng gán primitive chỉ vì sự thật quyết định nằm ngoài repo.
+
+### 3.6. Chuỗi tấn công — nối primitive thành một finding
+
+Khi một lần rà soát có **từ hai primitive trở lên** (kể cả primitive cộng finding đã xác nhận), chạy một lượt nối chuỗi riêng
+trước khi chốt báo cáo: tìm đường tấn công trong đó một điểm yếu cho đúng thứ điểm yếu kia cần, để cả chuỗi cho kẻ tấn công
+kết quả mà từng mắt xích đứng riêng không cho được.
+
+- Đọc lại code của từng primitive trước khi nối — primitive và finding là tuyên bố của lượt soát trước, không phải sự thật mặc định.
+  Primitive nào đọc lại thấy không thật thì ghi rõ và loại khỏi lượt nối.
+- Một mắt xích hợp lệ phải đọc được tại **file:dòng** cụ thể; đầu ra của mắt xích trước là đầu vào của mắt xích sau;
+  **cùng một kẻ tấn công** thực hiện được mọi mắt xích theo đúng thứ tự code cho phép. Một bước mà thiết kế vốn cho sẵn
+  kẻ tấn công (ví dụ một route công khai hiện đúng định danh mà primitive kia cần) cũng là mắt xích hợp lệ.
+- Chuỗi báo cáo như **một finding duy nhất**: mức chấm theo **đích cuối chuỗi chạm tới**, vị trí chính đặt ở mắt xích
+  **dễ phá nhất** (nơi sửa nhỏ nhất cắt được cả chuỗi), và liệt kê các mắt xích theo thứ tự kèm file:dòng từng mắt xích.
+  Chuỗi phải cho nhiều hơn từng mắt xích đứng riêng; không hơn thì không phải chuỗi.
+- Không nối được là kết quả đúng — đa số primitive không nối với nhau. Ghi một dòng trong báo cáo là đã thử nối và không thành,
+  kèm cặp nào đã xét, thay vì im lặng bỏ qua lượt này.
+- Chuỗi là finding nên tính vào tổng kết và kết luận như thường; các primitive thành mắt xích vẫn ở mục Primitive,
+  ghi chú "đã vào chuỗi \<số finding\>".
+
+### 3.7. Finding có điều kiện — sự thật quyết định nằm ngoài repo
+
+Khi **kiểm soát thiếu nằm trong repo** nhưng **sự thật quyết định nằm ngoài repo** — một dịch vụ khác, gateway, nhà cung cấp
+định danh, phía tiêu thụ đầu ra, hay một giá trị cấu hình lúc triển khai — thì đó vẫn là **finding**, không phải ghi chú
+"chưa chắc chắn" và không phải primitive. Cách ghi:
+
+- Thêm trường **"Đứng vững nếu: …"** (`holds_if`) — một câu nêu đúng sự thật ngoài repo đó.
+- Mức chấm như khi sự thật nghiêng về phía kẻ tấn công. Riêng trường hợp thành phần phía sau **có thể** cũng làm kiểm tra còn thiếu:
+  hạ một mức và nêu tên thành phần đó trong dòng "Đứng vững nếu".
+- Trong báo cáo, finding có điều kiện xếp chung với các finding khác theo mức, đánh dấu rõ là có điều kiện;
+  sự thật của nó đồng thời vào mục **Sự thật chờ chủ repo** kèm số finding, để chủ repo trả lời một lần là đóng được.
+- Checker (bước 6 của SKILL.md) phán thêm sự thật đó có **khả thi** với một cách triển khai thật của code này không:
+  mọi bước trong repo đứng vững và sự thật khả thi → confirmed, vẫn giữ dấu có điều kiện; một bước trong repo gãy,
+  hoặc sự thật bị chứng minh là sai/không thể xảy ra → refuted.
+- Sự thật quyết định nằm **trong repo** mà mình chưa đọc tới thì **không** phải finding có điều kiện — đọc thêm cho xong;
+  vẫn không kết luận được thì theo quy tắc "không rõ" ở mục 2 (finding hạ một mức kèm ghi chú, hoặc hardening note).
 
 ## 4. File luật dự án
 
@@ -277,13 +334,20 @@ Cấu trúc báo cáo:
 2. **Kết luận**: FAIL / WARN / PASS + một dòng diễn giải. Nhớ: WARN không phải duyệt — HIGH phải xử lý trước phát hành.
 3. **CRITICAL** (bỏ mục này nếu không có).
 4. **HIGH** (bỏ nếu không có).
-5. **MEDIUM**, **LOW** dạng bảng (bỏ nếu không có).
-6. **Đã đạt**: mỗi rule đã soát mà không phát hiện vấn đề, một dòng giải thích đã kiểm gì. Rule không áp dụng cho repo này thì không liệt kê.
-7. **Hardening notes** (nếu có): gợi ý phòng thủ, tách riêng, không tính vào kết luận.
-8. **Độ phủ** (bắt buộc): số file đọc kỹ / chỉ grep / bỏ qua; rule không nạp và lý do; file luật dự án. Đây là chỗ người đọc biết phần nào chưa soát kỹ.
-9. **Bước tiếp theo**: 1–2 dòng.
-10. **Chân báo cáo**: tạo bởi skill nào, dòng tuyên bố giới hạn (báo cáo tham khảo — không thay thế audit chuyên nghiệp; xem mục Giới hạn trung thực trong SKILL.md).
-11. **Tóm tắt JSON** rút gọn (mục 8) ở cuối.
+5. **MEDIUM**, **LOW** dạng bảng (bỏ nếu không có). Finding có điều kiện xếp theo mức trong các mục trên, đánh dấu "có điều kiện"
+   kèm dòng "Đứng vững nếu: …"; chuỗi tấn công trình bày như một finding với các mắt xích theo thứ tự.
+6. **Primitive** (bỏ nếu không có): bảng vị trí | rule | mức đứng một mình | cần thêm gì | cho được gì.
+   Ghi một dòng đã thử nối chuỗi hay chưa và kết quả (mục 3.6). Primitive không tính vào kết luận.
+7. **Sự thật chờ chủ repo** (bỏ nếu không có): mỗi câu hỏi một dòng — sự thật ngoài repo của finding có điều kiện (kèm số finding),
+   và mọi câu hỏi chỉ chủ repo trả lời được mà lượt soát để lại.
+8. **Bị bác / không phải lỗi bảo mật** (chỉ khi có checker; bỏ nếu không có mục nào): mỗi finding một dòng — vị trí, rule,
+   lý do bác, bằng chứng `file:dòng`. Mục này tồn tại để người đọc kiểm tra chính checker: một lần bác sai giấu mất lỗi thật.
+9. **Đã đạt**: mỗi rule đã soát mà không phát hiện vấn đề, một dòng giải thích đã kiểm gì. Rule không áp dụng cho repo này thì không liệt kê.
+10. **Hardening notes** (nếu có): gợi ý phòng thủ, tách riêng, không tính vào kết luận.
+11. **Độ phủ** (bắt buộc): số file đọc kỹ / chỉ grep / bỏ qua; rule không nạp và lý do; file luật dự án. Đây là chỗ người đọc biết phần nào chưa soát kỹ.
+12. **Bước tiếp theo**: 1–2 dòng.
+13. **Chân báo cáo**: tạo bởi skill nào, dòng tuyên bố giới hạn (báo cáo tham khảo — không thay thế audit chuyên nghiệp; xem mục Giới hạn trung thực trong SKILL.md).
+14. **Tóm tắt JSON** rút gọn (mục 8) ở cuối.
 
 Quy tắc trình bày:
 
@@ -388,13 +452,16 @@ Sửa finding CRITICAL trước, rà lại đúng phạm vi này để xác nh�
 | `mode` | `"small" \| "large"` | Trực tiếp hay qua agent phụ |
 | `date` | ngày ISO | |
 | `findings[]` | mảng | Mỗi phần tử: `file`, `line`, `rule_id`, `severity`, `issue_summary`, `fix_summary` |
+| `primitives[]` | mảng (tuỳ chọn) | Mỗi phần tử: `file`, `line`, `rule_id`, `severity` (mức đứng một mình), `would_need`, `would_give`. **Không** tính vào `summary` và `verdict` |
+| `owner_facts[]` | mảng (tuỳ chọn) | Chuỗi câu hỏi chờ chủ repo; sự thật của finding có điều kiện ghi kèm số thứ tự finding |
+| `refuted[]` | mảng (tuỳ chọn, khi có checker) | Mỗi phần tử: `file`, `line`, `rule_id`, `verdict` (`"refuted" \| "not-security"`), `reason`, `evidence` (`file:dòng`) |
 | `hardening_notes[]` | mảng (tuỳ chọn) | `{file, line, note}` — không tính vào `summary` |
 | `coverage` | object (tuỳ chọn, nên có) | `{files_read, files_grep_only, files_skipped, rules_skipped: [...], context_file}` |
 | `dependencies_scanned` | object (chỉ khi đã tra CVE) | `{total, ecosystems: [...], vulnerable_count, scan_source: "osv.dev live" \| "static list (offline)"}` |
 
-Trường riêng theo finding (chỉ có khi liên quan): `cwe` — **bắt buộc** khi `rule_id` là `OTHER-CWE-<n>`; với finding tra CVE: `cve_id`, `osv_id`, `package`, `ecosystem`, `installed_version`, `fixed_version`, `severity_source`, `cvss_vector` (chỉ tham khảo).
+Trường riêng theo finding (chỉ có khi liên quan): `cwe` — **bắt buộc** khi `rule_id` là `OTHER-CWE-<n>`; `holds_if` — **bắt buộc** khi finding có điều kiện (mục 3.7), một câu sự thật ngoài repo; `chain_sources` — khi finding là chuỗi tấn công (mục 3.6), mảng vị trí các mắt xích theo thứ tự, dạng `"file:dòng"`; `checker_verdict` — khi đã qua checker độc lập: `"confirmed" \| "unclear"` (primitive và refuted rời khỏi `findings[]` sang mảng riêng của chúng); với finding tra CVE: `cve_id`, `osv_id`, `package`, `ecosystem`, `installed_version`, `fixed_version`, `severity_source`, `cvss_vector` (chỉ tham khảo).
 
-Tên khóa phải đúng chính tả: dùng `rule_id` (không dùng `id`/`rule`), `issue_summary`, `fix_summary`. Trước khi chốt, tự kiểm: tổng finding theo mức khớp thân báo cáo; verdict khớp findings; không finding nào tự ghi "không khai thác được" (những mục đó phải nằm ở `hardening_notes`).
+Tên khóa phải đúng chính tả: dùng `rule_id` (không dùng `id`/`rule`), `issue_summary`, `fix_summary`. Trước khi chốt, tự kiểm: tổng finding theo mức khớp thân báo cáo; verdict khớp findings; không finding nào tự ghi "không khai thác được" (những mục đó phải nằm ở `primitives` nếu là điểm yếu thật cần thêm lỗi khác, hoặc `hardening_notes` nếu code đã an toàn).
 
 Ví dụ rút gọn:
 

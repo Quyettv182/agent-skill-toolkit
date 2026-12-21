@@ -1,6 +1,6 @@
 # Playbook xin review
 
-**Nạp khi** thiết lập vòng xin review (Pha R5). Các mẫu kịch bản dùng doanh nghiệp hư cấu **Điện Lạnh An Phát, Hà Đông** để minh hoạ hình dạng; thay tên, người và link bằng của doanh nghiệp thật khi dùng. `[link]` là link xin review lấy từ mục "Xin đánh giá" trong chính hồ sơ Google của doanh nghiệp.
+**Nạp khi** thiết lập vòng xin review (Pha R5). Các mẫu kịch bản dùng doanh nghiệp hư cấu **Điện Lạnh An Phát, Long Biên** để minh hoạ hình dạng; thay tên, người và link bằng của doanh nghiệp thật khi dùng. `[link]` là link xin review lấy từ mục "Xin đánh giá" trong chính hồ sơ Google của doanh nghiệp.
 
 ## Mọi kịch bản đều theo cùng một bộ luật
 
@@ -23,7 +23,7 @@ Nói xong thì đi. Không đứng cạnh chờ khách gõ, và tuyệt đối k
 
 Gửi trong vòng vài giờ sau khi việc đóng, từ Zalo OA của doanh nghiệp (hoặc tài khoản Zalo làm việc mà khách đã trao đổi từ đầu) hay hộp thư của Facebook Page — kênh nào khách đã dùng để liên hệ thì xin bằng kênh đó:
 
-> Chào chị Mai, em là An Phát — Hà Đông ạ. Cảm ơn anh/chị đã để bạn Tuấn qua sửa điều hoà hôm nay. Nếu có một phút, anh/chị để lại giúp tiệm một đánh giá trên Google ở link này: [link] — đánh giá của khách quanh khu là cách khách mới tìm thấy tiệm ạ.
+> Chào chị Mai, em là An Phát — Long Biên ạ. Cảm ơn anh/chị đã để bạn Tuấn qua sửa điều hoà hôm nay. Nếu có một phút, anh/chị để lại giúp tiệm một đánh giá trên Google ở link này: [link] — đánh giá của khách quanh khu là cách khách mới tìm thấy tiệm ạ.
 
 Lưu ý kênh: tin nhắn từ Zalo OA tới người chưa theo dõi OA bị giới hạn theo chính sách của Zalo — kiểm tra điều kiện gửi của OA tại thời điểm thiết lập; nếu khách đã nhắn Zalo cá nhân làm việc từ trước thì cuộc trò chuyện sẵn có là đường tự nhiên nhất. Không mua gói nhắn tin hàng loạt không rõ nguồn để "bắn" link xin review.
 
@@ -43,7 +43,7 @@ Tin nhắn SMS thương hiệu (brandname) và tin nhắn quảng cáo/chăm só
 
 Tiêu đề: Cảm ơn anh/chị — từ Điện Lạnh An Phát
 
-> Chào anh Hùng, cảm ơn anh đã để tiệm lắp điều hoà cho văn phòng hôm nay. Nếu có một phút, một đánh giá ngắn trên Google giúp các khách doanh nghiệp khác quanh Hà Đông tìm thấy tiệm: [link]
+> Chào anh Hùng, cảm ơn anh đã để tiệm lắp điều hoà cho văn phòng hôm nay. Nếu có một phút, một đánh giá ngắn trên Google giúp các khách doanh nghiệp khác quanh Long Biên tìm thấy tiệm: [link]
 > Phần nào chưa ổn, anh cứ trả lời email này, em xử lý trực tiếp. — Sơn, chủ tiệm
 
 ## Doanh nghiệp có khách đến tận nơi (quán ăn, salon, phòng khám, shop bán lẻ)

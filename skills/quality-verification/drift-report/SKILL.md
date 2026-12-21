@@ -20,7 +20,7 @@ Không dùng khi:
 
 ## Phạm vi đích
 
-- Chỉ đối chiếu đúng thư mục/tập tài liệu Truong chỉ định trong lượt gọi. Tài liệu đích có thể gồm cả file đặc tả trong `được lưu kèm trong thư viện cá nhân<slug>/` khi được chỉ định đích danh — **không tự quét diện rộng** sang các goal hay repo khác không được gọi.
+- Chỉ đối chiếu đúng thư mục/tập tài liệu người dùng chỉ định trong lượt gọi. Tài liệu đích có thể gồm cả file đặc tả trong `được lưu kèm trong thư viện cá nhân<slug>/` khi được chỉ định đích danh — **không tự quét diện rộng** sang các goal hay repo khác không được gọi.
 - Thiếu thư mục đích thì hỏi lại đúng một câu rồi dừng; không tự đoán thư mục.
 
 ## Quy trình
@@ -53,7 +53,7 @@ Ngoài ra: logic tồn tại trong code mà **không tài liệu nào nhắc t�
 
 ## Định dạng báo cáo
 
-Nối kết quả vào file `{YYYY-MM-DD}_DRIFT_REPORT.md` đặt cạnh thư mục tài liệu đích (hoặc nơi Truong chỉ định), đúng khuôn:
+Nối kết quả vào file `{YYYY-MM-DD}_DRIFT_REPORT.md` đặt cạnh thư mục tài liệu đích (hoặc nơi người dùng chỉ định), đúng khuôn:
 
 ```markdown
 ## <TÊN TÀI LIỆU>

@@ -24,7 +24,7 @@ Mỗi người chấm trả về kết quả có cấu trúc, không trả văn 
 
 **Pha 3 — Cổng kết luận.** Cả hai ĐẠT mới qua. Chỉ một người ĐẠT vẫn là không qua. Gộp lỗi chặn của cả hai, khử trùng lặp, giữ nguyên văn bằng chứng.
 
-**Pha 4 — Vòng sửa.** Sửa đúng các lỗi chặn đã nêu, không sửa lan sang phần không bị nêu. Chấm lại bằng hai người chấm MỚI hoàn toàn (người cũ mang neo thiên kiến từ vòng trước). Tối đa 3 vòng; hết 3 vòng mà chưa qua thì dừng và đưa lên Truong kèm danh sách lỗi còn tồn — không tự nới thang, không tự tuyên bố đạt.
+**Pha 4 — Vòng sửa.** Sửa đúng các lỗi chặn đã nêu, không sửa lan sang phần không bị nêu. Chấm lại bằng hai người chấm MỚI hoàn toàn (người cũ mang neo thiên kiến từ vòng trước). Tối đa 3 vòng; hết 3 vòng mà chưa qua thì dừng và đưa lên người dùng kèm danh sách lỗi còn tồn — không tự nới thang, không tự tuyên bố đạt.
 
 ## Thang chấm là đầu vào quan trọng nhất
 

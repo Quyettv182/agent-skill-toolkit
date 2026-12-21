@@ -59,7 +59,7 @@ Theo hành vi liên hệ của khách VN: **nhắn Zalo và nhắn Messenger nga
 
 Một trang, mọi khu vực phục vụ, mỗi khu vực một dòng thật, và liên kết tới từng trang khu vực đã tồn tại:
 
-> **Thanh Xuân.** Khu vực bận thứ hai sau Hà Đông, chủ yếu sửa và vệ sinh điều hoà cho chung cư quanh Thanh Xuân Bắc và Khương Đình. [Trang Thanh Xuân]
+> **Thanh Xuân.** Khu vực bận thứ hai sau Long Biên, chủ yếu sửa và vệ sinh điều hoà cho chung cư quanh Thanh Xuân Bắc và Khương Đình. [Trang Thanh Xuân]
 > **Cầu Giấy.** Nhận ca sửa và vệ sinh điều hoà ở phía nam Cầu Giấy. Dự kiến khoảng 40 phút di chuyển.
 
 Khu vực chưa đạt chuẩn sống ở đây một cách trung thực thay vì trên một trang mỏng của riêng chúng.

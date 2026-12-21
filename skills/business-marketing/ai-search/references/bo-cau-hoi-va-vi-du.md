@@ -1,6 +1,6 @@
 # Bộ câu hỏi, khung báo cáo và ví dụ hiệu chuẩn
 
-Đọc file này khi dựng bộ câu hỏi (AUDIT Pha 1), khi viết báo cáo, và khi viết bản cập nhật MONITOR. Hai doanh nghiệp mẫu dưới đây — **Điện lạnh An Phát** (dịch vụ điện lạnh ở Hà Đông, Hà Nội) và **XepCa** (phần mềm xếp ca cho chuỗi nhiều chi nhánh) — là mẫu hư cấu; mọi con số, vị trí đối thủ và phát hiện trong ví dụ đều là minh hoạ. Hình dạng ví dụ rút từ các bản kiểm tra mà chủ doanh nghiệp đã hành động theo; bản yếu rút từ các bản họ không hành động.
+Đọc file này khi dựng bộ câu hỏi (AUDIT Pha 1), khi viết báo cáo, và khi viết bản cập nhật MONITOR. Hai doanh nghiệp mẫu dưới đây — **Điện lạnh An Phát** (dịch vụ điện lạnh ở Long Biên, Hà Nội) và **XepCa** (phần mềm xếp ca cho chuỗi nhiều chi nhánh) — là mẫu hư cấu; mọi con số, vị trí đối thủ và phát hiện trong ví dụ đều là minh hoạ. Hình dạng ví dụ rút từ các bản kiểm tra mà chủ doanh nghiệp đã hành động theo; bản yếu rút từ các bản họ không hành động.
 
 ## Mẫu bộ câu hỏi — doanh nghiệp không địa phương
 
@@ -19,14 +19,14 @@ Chạy phép thử thực thể trước bộ câu hỏi: "<thương hiệu> là
 
 Luật: **mọi câu hỏi ghi rõ nơi chốn** (thành phố, hoặc quận/khu vực trong đô thị lớn); một thành phố cho một bộ; 10–15 câu đóng băng nguyên văn; lời khách trước — lấy cách diễn đạt từ ghi chép cuộc gọi, tin nhắn, review trước khi tự bịa.
 
-| Loại | Mẫu câu | Ví dụ (Điện lạnh An Phát, Hà Đông) |
+| Loại | Mẫu câu | Ví dụ (Điện lạnh An Phát, Long Biên) |
 |---|---|---|
-| Ngành hàng | "… nào tốt ở <nơi>" | "đơn vị sửa điều hoà nào uy tín ở Hà Đông", "thợ lắp điều hoà nào tốt ở Hà Nội" |
-| Khẩn cấp | "<dịch vụ> <nơi> còn làm bây giờ không" | "điều hoà hỏng giữa đêm ở Hà Đông gọi ai", "ai sửa điều hoà ngay hôm nay ở Hà Đông" |
-| Vấn đề | "<triệu chứng>, ai sửa được ở <nơi>" | "điều hoà chảy nước trong nhà, ai sửa được ở Hà Đông" |
-| Chi phí | "<việc> ở <nơi> giá bao nhiêu" | "thay gas điều hoà ở Hà Đông hết bao nhiêu tiền", "lắp một bộ điều hoà 9000 ở Hà Nội trọn gói bao nhiêu" |
-| So sánh | "<doanh nghiệp> vs <đối thủ>", "đơn vị như <đối thủ> ở <nơi>" | "Điện lạnh An Phát vs <đối thủ>", "đơn vị sửa điều hoà như <đối thủ> ở Hà Đông" |
-| Thương hiệu | "<doanh nghiệp> có tốt không / review" | "Điện lạnh An Phát Hà Đông có uy tín không", "review Điện lạnh An Phát" |
+| Ngành hàng | "… nào tốt ở <nơi>" | "đơn vị sửa điều hoà nào uy tín ở Long Biên", "thợ lắp điều hoà nào tốt ở Hà Nội" |
+| Khẩn cấp | "<dịch vụ> <nơi> còn làm bây giờ không" | "điều hoà hỏng giữa đêm ở Long Biên gọi ai", "ai sửa điều hoà ngay hôm nay ở Long Biên" |
+| Vấn đề | "<triệu chứng>, ai sửa được ở <nơi>" | "điều hoà chảy nước trong nhà, ai sửa được ở Long Biên" |
+| Chi phí | "<việc> ở <nơi> giá bao nhiêu" | "thay gas điều hoà ở Long Biên hết bao nhiêu tiền", "lắp một bộ điều hoà 9000 ở Hà Nội trọn gói bao nhiêu" |
+| So sánh | "<doanh nghiệp> vs <đối thủ>", "đơn vị như <đối thủ> ở <nơi>" | "Điện lạnh An Phát vs <đối thủ>", "đơn vị sửa điều hoà như <đối thủ> ở Long Biên" |
+| Thương hiệu | "<doanh nghiệp> có tốt không / review" | "Điện lạnh An Phát Long Biên có uy tín không", "review Điện lạnh An Phát" |
 
 Tỉ lệ mặc định: 3 ngành hàng, 2 khẩn cấp, 3 vấn đề, 2 chi phí, 1–2 so sánh, 2 thương hiệu.
 
@@ -114,7 +114,7 @@ Hàng từ lớp đại diện truy hồi là mặc định và không cần g�
 
 **Đoạn đọc mạnh.**
 
-> **Đã thấy gì:** Khi người ở Hà Đông hỏi ChatGPT hay Perplexity về đơn vị sửa điều hoà, chúng nêu <đối thủ A> và <đối thủ B>, không nêu An Phát. Điều đó đúng trong 0 trên 6 câu trả lời đã quan sát. Gemini nêu An Phát một lần, nhưng đưa số Zalo cũ của nó.
+> **Đã thấy gì:** Khi người ở Long Biên hỏi ChatGPT hay Perplexity về đơn vị sửa điều hoà, chúng nêu <đối thủ A> và <đối thủ B>, không nêu An Phát. Điều đó đúng trong 0 trên 6 câu trả lời đã quan sát. Gemini nêu An Phát một lần, nhưng đưa số Zalo cũ của nó.
 > **Vì sao quan trọng:** đây là những người điều hoà đang hỏng hôm nay. Một trợ lý gửi họ tới hai đơn vị khác, hoặc tới một số đã chết, là một ca việc mất mỗi lần.
 > **Vì sao là bây giờ:** hai câu hỏi tiền cho thấy cùng một khoảng trống, và số sai tốn cuộc liên hệ mỗi ngày nó còn nằm đó.
 > **Đề xuất:** sửa số Zalo cũ tại nguồn của nó (một danh bạ cũ và phần mô tả hồ sơ), rồi đề nghị hai list "sửa điều hoà tốt nhất ở Hà Nội" mà các engine trích vào xem xét An Phát. Phần việc của chủ doanh nghiệp khoảng 30 phút. Sẽ biết nó hiệu quả khi lần kiểm tra tháng sau cho thấy số đúng và An Phát được nêu trong ít nhất một câu trả lời do list dẫn. Chen vào các câu trả lời do list dẫn có thể mất vài tháng; số sai có thể biến mất trong vài tuần.
@@ -129,9 +129,9 @@ Vì sao nó hỏng: một điểm số thay vì những người đang thắng, 
 
 | Loại | Câu hỏi | Đã thấy gì | Sửa |
 |---|---|---|---|
-| Sự kiện sai hoặc bị gộp | "điều hoà chảy nước trong nhà, ai sửa được ở Hà Đông" | Gemini nêu An Phát kèm một số đã ngừng dùng từ năm ngoái | L1: sửa danh bạ cũ và phần mô tả hồ sơ |
-| Khoảng trống nguồn ngoài | "đơn vị sửa điều hoà nào uy tín ở Hà Đông" | 5 trên 6 câu trả lời đã quan sát trích cùng hai list tổng hợp; An Phát không có trong list nào | L3: kế hoạch chen vào hai list đó |
-| Mở phạm vi | "sửa điều hoà nào tốt ở Thanh Xuân" | Được nêu trong câu trả lời Hà Đông, vắng ở Thanh Xuân, nơi một đối thủ khu vực được nêu | Bài khoan phạm vi, rồi việc trang khu vực nếu bằng chứng có thật |
+| Sự kiện sai hoặc bị gộp | "điều hoà chảy nước trong nhà, ai sửa được ở Long Biên" | Gemini nêu An Phát kèm một số đã ngừng dùng từ năm ngoái | L1: sửa danh bạ cũ và phần mô tả hồ sơ |
+| Khoảng trống nguồn ngoài | "đơn vị sửa điều hoà nào uy tín ở Long Biên" | 5 trên 6 câu trả lời đã quan sát trích cùng hai list tổng hợp; An Phát không có trong list nào | L3: kế hoạch chen vào hai list đó |
+| Mở phạm vi | "sửa điều hoà nào tốt ở Thanh Xuân" | Được nêu trong câu trả lời Long Biên, vắng ở Thanh Xuân, nơi một đối thủ khu vực được nêu | Bài khoan phạm vi, rồi việc trang khu vực nếu bằng chứng có thật |
 | Chưa đo được | Câu hỏi khẩn cấp buổi tối | Không thu được | Chủ doanh nghiệp thu 2 câu hỏi vào khung giờ tối |
 
 ## Ví dụ phần mềm: XepCa (mẫu)
@@ -148,16 +148,16 @@ Vì sao nó hỏng: một điểm số thay vì những người đang thắng, 
 ## Bản cập nhật MONITOR (mẫu)
 
 > **Quyết định trước:** sửa số Zalo cũ (đã đưa lên 5 tuần trước) và chào hai list (một list đã trả lời, một chưa).
-> **Cần anh quyết định:** thêm "đơn vị sửa điều hoà như <đối thủ C> ở Hà Đông" vào bộ câu hỏi? <Đối thủ C> mới được nêu trong hai lượt liên tiếp. Một cái gật đầu bắt đầu một mốc nền mới từ lượt này.
-> **Đã thay đổi gì:** Gemini nay đưa số đúng (2 trên 2 đã quan sát). Được nêu trong 1 trên 6 câu trả lời "sửa điều hoà uy tín ở Hà Đông", tăng từ 0, sau khi bản cập nhật list được đưa lên; một lượt lặp cùng ngày không-đụng-gì cho kết quả khớp, nên đây không phải nhiễu trong ngày. Không có gì khác chuyển động; 9 trên 12 câu hỏi giữ nguyên, nằm trong dao động thường.
-> **Ghi chú:** cùng 12 câu hỏi, cùng các engine, Hà Đông, 34 trên 36 đã quan sát; Perplexity lỗi hai lần và 2 câu đó là không xác định, không phải mất mát.
+> **Cần anh quyết định:** thêm "đơn vị sửa điều hoà như <đối thủ C> ở Long Biên" vào bộ câu hỏi? <Đối thủ C> mới được nêu trong hai lượt liên tiếp. Một cái gật đầu bắt đầu một mốc nền mới từ lượt này.
+> **Đã thay đổi gì:** Gemini nay đưa số đúng (2 trên 2 đã quan sát). Được nêu trong 1 trên 6 câu trả lời "sửa điều hoà uy tín ở Long Biên", tăng từ 0, sau khi bản cập nhật list được đưa lên; một lượt lặp cùng ngày không-đụng-gì cho kết quả khớp, nên đây không phải nhiễu trong ngày. Không có gì khác chuyển động; 9 trên 12 câu hỏi giữ nguyên, nằm trong dao động thường.
+> **Ghi chú:** cùng 12 câu hỏi, cùng các engine, Long Biên, 34 trên 36 đã quan sát; Perplexity lỗi hai lần và 2 câu đó là không xác định, không phải mất mát.
 
 Bản yếu: một bảng mọi câu hỏi với mọi trạng thái, không quyết định trước, không một yêu cầu duy nhất, và hai lần thu thập thất bại bị báo thành "mất hiện diện".
 
 ## Ghi chú Nguồn và giả định (mẫu)
 
 > **Nguồn và giả định:**
-> - 12 câu hỏi trên ChatGPT, Perplexity và Gemini, không đăng nhập, vị trí đặt ở Hà Đông, trong hai ngày; 30 trên 36 câu trả lời đã quan sát. Các trang được trích đã fetch toàn văn cho 5 kẻ thắng.
+> - 12 câu hỏi trên ChatGPT, Perplexity và Gemini, không đăng nhập, vị trí đặt ở Long Biên, trong hai ngày; 30 trên 36 câu trả lời đã quan sát. Các trang được trích đã fetch toàn văn cho 5 kẻ thắng.
 > - Google AI Overviews chỉ nhìn được qua kết quả organic, nên bức tranh Google là đại diện. Muốn em đặt một trình duyệt ở Hà Nội và thu 5 câu hỏi tiền không? Khoảng 15 phút, không công cụ trả phí.
 > - Trích dẫn AI dao động theo tháng; đây là ảnh chụp.
 

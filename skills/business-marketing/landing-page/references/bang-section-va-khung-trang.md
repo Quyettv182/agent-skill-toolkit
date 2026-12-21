@@ -58,12 +58,12 @@ Sau khi gửi form, khách tự hỏi việc có thành công không và vẫn �
 
 ## 5. Ví dụ hoàn chỉnh (doanh nghiệp mẫu, số liệu minh hoạ)
 
-Một tiệm sửa điện lạnh tại Hà Đông (doanh nghiệp mẫu, không phải doanh nghiệp thật) chạy quảng cáo tìm kiếm với ba nhóm quảng cáo. Trước khi sửa, cả ba nhóm cùng đổ về trang chủ, mà màn hình đầu của trang chủ viết "Điện lạnh uy tín từ 2015" — không lời hứa nào trong ba lời hứa xuất hiện trên đó.
+Một tiệm sửa điện lạnh tại Long Biên (doanh nghiệp mẫu, không phải doanh nghiệp thật) chạy quảng cáo tìm kiếm với ba nhóm quảng cáo. Trước khi sửa, cả ba nhóm cùng đổ về trang chủ, mà màn hình đầu của trang chủ viết "Điện lạnh uy tín từ 2015" — không lời hứa nào trong ba lời hứa xuất hiện trên đó.
 
 | Nhóm quảng cáo | Lời hứa nguyên văn của quảng cáo | Loại trang | Headline sau khi sửa |
 |---|---|---|---|
-| Khẩn cấp | "Sửa điều hoà tại nhà Hà Đông. Có mặt trong 60 phút." | Gọi/nhắn trước | "Sửa điều hoà tại nhà Hà Đông. Có mặt trong 60 phút." |
-| Vệ sinh định kỳ | "Vệ sinh điều hoà $25. Đặt lịch hôm nay." | Đặt lịch | "Vệ sinh điều hoà tại Hà Đông, $25. Đặt lịch hôm nay." |
+| Khẩn cấp | "Sửa điều hoà tại nhà Long Biên. Có mặt trong 60 phút." | Gọi/nhắn trước | "Sửa điều hoà tại nhà Long Biên. Có mặt trong 60 phút." |
+| Vệ sinh định kỳ | "Vệ sinh điều hoà $25. Đặt lịch hôm nay." | Đặt lịch | "Vệ sinh điều hoà tại Long Biên, $25. Đặt lịch hôm nay." |
 | Lắp mới | "Tư vấn lắp điều hoà miễn phí. Báo giá trọn gói trước khi làm." | Báo giá | "Tư vấn lắp điều hoà miễn phí. Báo giá trọn gói trước khi làm." |
 
 Sau khi sửa, mỗi nhóm quảng cáo mở trang riêng, mỗi headline lặp lại nguyên văn lời hứa của quảng cáo đó, và dòng bằng chứng dưới cả ba headline là cùng một câu thật: "4,8 sao từ 214 đánh giá Google. Bảo hành 6 tháng cho mọi việc đã sửa." Hàng nút liên hệ ở màn hình đầu của cả ba trang: Gọi — Zalo — Messenger, cùng một hàng, và thanh liên hệ dính giữ Gọi + Zalo khi cuộn.

@@ -51,11 +51,11 @@ Không chặn việc vì thiếu bản xuất. Không có bản xuất nào thì
 Viết câu hỏi và các đáp án được phép ra trước. Việc này ngăn lượng tìm kiếm lặng lẽ biến thành một khẳng định doanh nghiệp không đỡ nổi.
 
 ```
-Doanh nghiệp: Điện Lạnh An Phát (doanh nghiệp mẫu hư cấu), Hà Đông, Hà Nội. Dịch vụ tại nhà, một đội thợ, không cửa hàng đón khách.
-Phạm vi đi được: Hà Đông (trụ sở) và các quận đội đi trong khoảng 30–45 phút: Thanh Xuân, Nam Từ Liêm, Cầu Giấy, Hoàng Mai.
+Doanh nghiệp: Điện Lạnh An Phát (doanh nghiệp mẫu hư cấu), Long Biên, Hà Nội. Dịch vụ tại nhà, một đội thợ, không cửa hàng đón khách.
+Phạm vi đi được: Long Biên (trụ sở) và các quận đội đi trong khoảng 30–45 phút: Thanh Xuân, Nam Từ Liêm, Cầu Giấy, Hoàng Mai.
 Quyết định: dịch vụ nào và khu vực nào được trang riêng, mục trong trang cha, câu chuyện ca việc, bài viết, hay chưa gì.
 Kết cục được phép: trang dịch vụ mới, cải thiện trang sẵn có, một mục trong trang sẵn có, câu chuyện ca việc, bài viết, hoãn.
-Không được khẳng định khi chủ chưa ký: nhận việc ngoài giờ hành chính ở ngoài Hà Đông; bảo hành 12 tháng cho mọi hạng mục.
+Không được khẳng định khi chủ chưa ký: nhận việc ngoài giờ hành chính ở ngoài Long Biên; bảo hành 12 tháng cho mọi hạng mục.
 ```
 
 Dòng cuối là dòng quan trọng nhất. Mọi thứ nằm trên đó đứng ngoài mọi trang cho tới khi chủ doanh nghiệp xác nhận bằng văn bản.
@@ -105,7 +105,7 @@ Liệt kê một danh sách từ khoá phẳng sẽ sinh các cụm chồng nhau
 
 `họ dịch vụ × dạng ý định × loại/thiết bị × vấn đề × hãng × khu vực`
 
-Với doanh nghiệp mẫu: họ dịch vụ (điều hoà, tủ lạnh, máy giặt), dạng ý định (gần đây, khẩn cấp, giá, sửa hay thay mới, lắp mới), loại (treo tường, âm trần, tủ đứng; side-by-side, inverter), vấn đề (không mát, chảy nước, kêu to, báo lỗi), hãng (Daikin, Panasonic, LG…), khu vực (Hà Đông, Thanh Xuân, Nam Từ Liêm…).
+Với doanh nghiệp mẫu: họ dịch vụ (điều hoà, tủ lạnh, máy giặt), dạng ý định (gần đây, khẩn cấp, giá, sửa hay thay mới, lắp mới), loại (treo tường, âm trần, tủ đứng; side-by-side, inverter), vấn đề (không mát, chảy nước, kêu to, báo lỗi), hãng (Daikin, Panasonic, LG…), khu vực (Long Biên, Thanh Xuân, Nam Từ Liêm…).
 
 Mỗi cụm biến thể gần nhau nhận **một mã nhóm**. "sửa điều hoà", "sửa điều hòa gần đây" và "thợ sửa điều hoà" là một ý định, bày cạnh nhau, không bao giờ cộng tổng. Tách các cụm trông giống nhau nhưng thuộc việc khác nhau: từ khoá theo hãng thường là ý định bảo hành/đại lý, và "cách vệ sinh điều hoà tại nhà" là người đọc tự làm, không phải người mua dịch vụ.
 
@@ -131,7 +131,7 @@ Mỗi cụm biến thể gần nhau nhận **một mã nhóm**. "sửa điều h
 
 Dựng bản đồ thị trường: dịch vụ xuống một phía, khu vực lên phía trên. Giới hạn ở 3–5 dịch vụ quan trọng và 5–8 khu vực doanh nghiệp thật sự phục vụ. Kiểm tra mọi tổ hợp là cách một kế hoạch biến thành bảng tính không ai đọc. Gắn mỗi hàng dịch vụ một nhãn: **khẩn cấp** (khách cần ngay: điều hoà hỏng giữa đợt nóng, tủ lạnh chết), **có cân nhắc** (khách so sánh rồi mới đặt: lắp mới, thay mới), hay **nghiên cứu** (khách đọc trước: giá, triệu chứng). Nhãn quyết định cái được xây: hàng khẩn cấp sống chết ở map pack, hàng cân nhắc cần trang dịch vụ có bằng chứng, hàng nghiên cứu nuôi bài viết.
 
-**Một ô đo gì.** Phần lớn khách địa phương gõ "[dịch vụ] gần đây" và để vị trí điện thoại làm phần còn lại, nên kiểm tra chính là vị trí map pack cho "[dịch vụ] gần đây" tìm từ trung tâm khu vực. Nhu cầu là lượng tìm "gần đây" cộng "[dịch vụ] [khu vực]" (lượng "gần đây" là của cả vùng đô thị, thuộc về hàng, không thuộc về ô). Kiểm tra thứ hai là vị trí tự nhiên cho "[dịch vụ] [khu vực]". Kiểm tra AI là **một câu hỏi cho mỗi dịch vụ ở mỗi khu vực, có ghi tên khu vực trong câu hỏi** ("thợ sửa điều hoà nào tốt ở Hà Đông?") — vì trợ lý AI không nhận vị trí theo cách điện thoại nhận; đây là quan sát ghi vào ô, chẩn đoán và sửa thuộc `ai-search`. Bằng chứng là số ca và review nêu tên khu vực.
+**Một ô đo gì.** Phần lớn khách địa phương gõ "[dịch vụ] gần đây" và để vị trí điện thoại làm phần còn lại, nên kiểm tra chính là vị trí map pack cho "[dịch vụ] gần đây" tìm từ trung tâm khu vực. Nhu cầu là lượng tìm "gần đây" cộng "[dịch vụ] [khu vực]" (lượng "gần đây" là của cả vùng đô thị, thuộc về hàng, không thuộc về ô). Kiểm tra thứ hai là vị trí tự nhiên cho "[dịch vụ] [khu vực]". Kiểm tra AI là **một câu hỏi cho mỗi dịch vụ ở mỗi khu vực, có ghi tên khu vực trong câu hỏi** ("thợ sửa điều hoà nào tốt ở Long Biên?") — vì trợ lý AI không nhận vị trí theo cách điện thoại nhận; đây là quan sát ghi vào ô, chẩn đoán và sửa thuộc `ai-search`. Bằng chứng là số ca và review nêu tên khu vực.
 
 **Ba độ sâu, người dùng chọn:** **Nhanh** (nhìn lần đầu): 1–2 dịch vụ chính kiểm tra từ trung tâm khu vực chính, cộng một câu hỏi AI. **Chuẩn** (một kế hoạch): tối đa 5 dịch vụ × 5 khu vực, câu hỏi AI trên 2–3 công cụ, nhu cầu theo hàng. **Đầy đủ** (mốc nền hoặc lần đọc lại tháng): mọi ô, cộng lưới điểm nhỏ (3 × 3 điểm) quanh khu vực chính cho 2 dịch vụ đầu. Nói rõ trong kế hoạch đã chạy độ sâu nào. Kiểm tra mọi dịch vụ ở mọi khu vực ở mọi độ sâu là cái bẫy: nó mua một bảng tính, không mua một quyết định.
 

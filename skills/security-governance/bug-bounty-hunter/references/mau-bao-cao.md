@@ -4,7 +4,7 @@
 > Claude-BugHunter (nền phương pháp vendor từ shuvonsec/claude-bug-bounty, MIT — xem
 > `NOTICE.md`). Chỉ dùng ở Cổng nộp của SKILL.md, sau khi finding đã qua cổng xác thực
 > 7 câu hỏi và lớp kiểm chứng độc lập. Agent chỉ soạn nháp theo mẫu này — việc nộp do
-> Truong duyệt từng lần.
+> người dùng duyệt từng lần.
 
 ## Luật viết chung (áp cho mọi nền tảng)
 

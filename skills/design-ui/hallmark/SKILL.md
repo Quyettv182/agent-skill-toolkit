@@ -43,7 +43,7 @@ Trên sàn Floor: cổng **Reflex** là mặc định mà model hay rơi vào, �
 
 ## Script đã kích hoạt có điều kiện (kích hoạt 2026-12-08)
 
-Ba script của upstream đã chép nguyên byte vào `scripts/` của skill này và được Truong duyệt kích hoạt ngày 2026-12-08, sau lượt thử cô lập đạt cả ba (hồ sơ: `được lưu kèm trong thư viện cá nhân). Kích hoạt là **có điều kiện** — chạy ngoài các điều kiện dưới đây vẫn là vi phạm như chạy script chưa duyệt:
+Ba script của upstream đã chép nguyên byte vào `scripts/` của skill này và được người dùng duyệt kích hoạt ngày 2026-12-08, sau lượt thử cô lập đạt cả ba (hồ sơ: `được lưu kèm trong thư viện cá nhân). Kích hoạt là **có điều kiện** — chạy ngoài các điều kiện dưới đây vẫn là vi phạm như chạy script chưa duyệt:
 
 - **Kiểm băm trước mỗi lần chạy.** SHA-256 của file sẽ chạy phải khớp bản ghim: `sloplint.mjs` = `23fb94903ae0e3b709019380443163bdc50390a246911e3423b83695e4bc8037` · `theme.mjs` = `7c5cd6ea080e47b663967f2cce5c806e38acbc33eb77b6dce7585a9f2ea1a1a6` · `refcheck.mjs` = `1cc43275139c4d2856ed43b04269b3f94252c298b5deb103aa862ed0d98e6017`. Lệch băm là **không chạy** và báo lại — không tự chép lại bản khác, không tự cập nhật script từ upstream.
 - **Chỉ chạy trên mã/dự án của nhà**, trong thư mục của chính dự án đó. Không chạy lên mã tải về, mã của người khác, hay thư mục hệ thống.

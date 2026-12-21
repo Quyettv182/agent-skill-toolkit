@@ -15,7 +15,7 @@ Có bốn cách thường gặp để hỏi "bao nhiêu người tìm cái này 
 | Một tập hợp khu vực không chồng lấp | Tổng hành lang thật | Chỉ khi thật sự cần một con số gộp |
 | Cụm chứa tên khu vực, tìm trên cả nước | Tần suất bất cứ ai ở bất cứ đâu gõ "sửa điều hoà hà đông" | Xem người ta có gõ tên khu vực vào câu tìm không |
 
-Phường nằm trong quận, quận nằm trong thành phố: cộng ba con số là đếm cùng một lượt tìm ba lần. Panel cuối là panel bị đọc sai nhiều nhất: lượng tìm toàn quốc cho "sửa điều hoà hà đông" nói rằng người ta gõ cách diễn đạt đó, không nói có bao nhiêu người ở Hà Đông cần thợ. Phần lớn người tìm dịch vụ địa phương gõ "[dịch vụ] gần đây" và để vị trí điện thoại làm phần còn lại.
+Phường nằm trong quận, quận nằm trong thành phố: cộng ba con số là đếm cùng một lượt tìm ba lần. Panel cuối là panel bị đọc sai nhiều nhất: lượng tìm toàn quốc cho "sửa điều hoà hà đông" nói rằng người ta gõ cách diễn đạt đó, không nói có bao nhiêu người ở Long Biên cần thợ. Phần lớn người tìm dịch vụ địa phương gõ "[dịch vụ] gần đây" và để vị trí điện thoại làm phần còn lại.
 
 ### Không cộng các biến thể gần nhau
 
@@ -61,7 +61,7 @@ Giá mỗi lượt bấm (CPC) và trường "mức cạnh tranh" mô tả sàn 
 
 ## Review
 
-Review là bằng chứng kết quả mạnh nhất khi chúng nêu được việc, vấn đề, nơi chốn và kết quả ("thay điều hoà ở Hà Đông ngay chiều hôm đó"). Trích nguyên văn kèm ngày tháng. Chúng không bao giờ liệt kê mọi ca đã làm, nên thiếu một review không phải bằng chứng việc không xảy ra. (Vận hành hệ review — xin, trả lời, chẩn đoán nghẽn — thuộc `google-business-profile`; ở đây review chỉ đóng vai bằng chứng.)
+Review là bằng chứng kết quả mạnh nhất khi chúng nêu được việc, vấn đề, nơi chốn và kết quả ("thay điều hoà ở Long Biên ngay chiều hôm đó"). Trích nguyên văn kèm ngày tháng. Chúng không bao giờ liệt kê mọi ca đã làm, nên thiếu một review không phải bằng chứng việc không xảy ra. (Vận hành hệ review — xin, trả lời, chẩn đoán nghẽn — thuộc `google-business-profile`; ở đây review chỉ đóng vai bằng chứng.)
 
 ## Nhật ký liên hệ (tin nhắn Page/Zalo, cuộc gọi)
 

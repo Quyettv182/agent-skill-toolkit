@@ -2,7 +2,7 @@
 
 > **Credits:** affaan-m/everything-claude-code — skill `agent-self-evaluation` · MIT
 
-Sau một việc không nhỏ, agent dừng lại và chấm đầu ra của chính mình theo một thang có cấu trúc, trước khi người dùng phải là người phát hiện ra thiếu sót. Đây không phải cổng đạt/trượt — nó là một bước phản tư có kỷ luật để bắt phần bị bỏ sót, điểm tự tin quá mức, và chỗ cần cải thiện. Nó khớp trực tiếp với luật nhà của Truong: hiện lỗi rõ như hiện thắng, không làm mềm, không chôn, không đánh bóng. Bản gốc có kèm một script chấm heuristic và bản tích hợp hook; bản thích nghi chỉ lấy khung chấm và thang neo — không mang script sang.
+Sau một việc không nhỏ, agent dừng lại và chấm đầu ra của chính mình theo một thang có cấu trúc, trước khi người dùng phải là người phát hiện ra thiếu sót. Đây không phải cổng đạt/trượt — nó là một bước phản tư có kỷ luật để bắt phần bị bỏ sót, điểm tự tin quá mức, và chỗ cần cải thiện. Nó khớp trực tiếp với luật nhà của người dùng: hiện lỗi rõ như hiện thắng, không làm mềm, không chôn, không đánh bóng. Bản gốc có kèm một script chấm heuristic và bản tích hợp hook; bản thích nghi chỉ lấy khung chấm và thang neo — không mang script sang.
 
 ## Khi nào dùng (When to Use)
 
@@ -17,7 +17,7 @@ Sau một việc không nhỏ, agent dừng lại và chấm đầu ra của ch�
 - Sau một quy trình nhiều bước (làm → kiểm → rà).
 - Sau một phiên gỡ lỗi phải thử từ 3 lần trở lên.
 - Sau khi sản xuất một tài liệu phân tích, một quyết định kiến trúc, hay một bản tổng hợp dài.
-- Khi Truong hỏi "việc đó làm tốt đến đâu" hoặc "tự chấm đi".
+- Khi người dùng hỏi "việc đó làm tốt đến đâu" hoặc "tự chấm đi".
 
 ## Năm trục
 
@@ -31,7 +31,7 @@ Sau một việc không nhỏ, agent dừng lại và chấm đầu ra của ch�
 
 Thang điểm 1–5 cho mỗi trục: 5 xuất sắc (không cải thiện hợp lý nào nữa), 4 tốt (chỉ lỗi vặt), 3 đủ dùng (đạt yêu cầu nhưng có một điểm yếu đáng kể ở ít nhất một trục), 2 yếu (có lỗ hổng rõ ảnh hưởng dùng được hoặc đúng đắn), 1 kém (lệch hẳn yêu cầu hoặc sai nghiêm trọng).
 
-Neo phân biệt các mức kề nhau, rút từ bản tiêu chí của bản gốc: Chính xác 4 là một chi tiết sai nhỏ không ảnh hưởng kết quả; 3 là một lỗi sự kiện đáng kể hoặc từ ba lỗi nhỏ; 2 là nhiều lỗi đáng kể, làm theo sẽ hỏng; 1 là tự mâu thuẫn hoặc sai nền. Đầy đủ 4 là sót một yêu cầu ngầm; 3 là sót một yêu cầu tường minh; 2 là sót nhiều yêu cầu tường minh; 1 là giao nhầm thứ kề bên thứ được hỏi. Rõ ràng 3 là phải đọc lại mới hiểu, vài thuật ngữ dùng trước khi định nghĩa — với Truong, thuật ngữ chuyên môn không giải thích ngay lần đầu xuất hiện tự nó đã là bằng chứng trừ điểm ở trục này. Làm được ngay 3 là còn một bước tiếp theo không rõ (sửa config nào, ở đâu, không đường dẫn). Gọn 3 là cắt được trên 20% nội dung mà không mất gì; 2 là trên 40% là đệm hoặc lặp.
+Neo phân biệt các mức kề nhau, rút từ bản tiêu chí của bản gốc: Chính xác 4 là một chi tiết sai nhỏ không ảnh hưởng kết quả; 3 là một lỗi sự kiện đáng kể hoặc từ ba lỗi nhỏ; 2 là nhiều lỗi đáng kể, làm theo sẽ hỏng; 1 là tự mâu thuẫn hoặc sai nền. Đầy đủ 4 là sót một yêu cầu ngầm; 3 là sót một yêu cầu tường minh; 2 là sót nhiều yêu cầu tường minh; 1 là giao nhầm thứ kề bên thứ được hỏi. Rõ ràng 3 là phải đọc lại mới hiểu, vài thuật ngữ dùng trước khi định nghĩa — với người dùng, thuật ngữ chuyên môn không giải thích ngay lần đầu xuất hiện tự nó đã là bằng chứng trừ điểm ở trục này. Làm được ngay 3 là còn một bước tiếp theo không rõ (sửa config nào, ở đâu, không đường dẫn). Gọn 3 là cắt được trên 20% nội dung mà không mất gì; 2 là trên 40% là đệm hoặc lặp.
 
 **Luật bằng chứng:** mọi điểm dưới 5 phải trích bằng chứng cụ thể — thiếu cái gì, sai ở đâu. "Có thể tốt hơn" không phải bằng chứng. Khẩu hiệu của bản gốc: chỉ ra lỗ hổng, đừng chỉ gọi tên nó.
 
@@ -61,5 +61,5 @@ Neo phân biệt các mức kề nhau, rút từ bản tiêu chí của bản g�
 - Chấm cả năm trục 5 cho xong việc — vi phạm luật bằng chứng; không tìm thấy lỗ hổng nào thì phải tìm kỹ hơn, tự hỏi "nếu là người dùng, điều gì ở đầu ra này làm mình khó chịu".
 - Trừ Đầy đủ vì những thứ người dùng không hề yêu cầu — chấm theo yêu cầu thật, không theo phiên bản mở rộng tự tưởng tượng.
 - Tính trung bình trước rồi chấm từng trục cho khớp — thứ tự đúng là bằng chứng từng trục trước, điểm tổng sau.
-- Giấu phiếu chấm khi có trục thấp — với Truong, trục yếu phải nêu nổi bật như một kết quả tốt; chôn điểm thấp trong một đoạn văn dài là đúng điều luật nhà cấm.
+- Giấu phiếu chấm khi có trục thấp — với người dùng, trục yếu phải nêu nổi bật như một kết quả tốt; chôn điểm thấp trong một đoạn văn dài là đúng điều luật nhà cấm.
 - Biến tự chấm thành nghi lễ cho mọi việc nhỏ — skill này dành cho việc không nhỏ theo danh sách kích hoạt; chấm một câu trả lời hai dòng là tốn thời gian của cả hai bên.

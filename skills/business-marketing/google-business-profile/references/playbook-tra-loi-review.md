@@ -1,6 +1,6 @@
 # Playbook trả lời review
 
-**Nạp khi** viết câu trả lời của chủ doanh nghiệp (Pha R3). Mẫu theo từng trường hợp, dùng doanh nghiệp hư cấu **Điện Lạnh An Phát, Hà Đông** để minh hoạ hình dạng — bắt theo giọng của chủ doanh nghiệp thật, các mẫu này cho khung, không cho câu chữ chép nguyên. Mọi câu trả lời đều là **bản nháp** để chủ duyệt và tự đăng.
+**Nạp khi** viết câu trả lời của chủ doanh nghiệp (Pha R3). Mẫu theo từng trường hợp, dùng doanh nghiệp hư cấu **Điện Lạnh An Phát, Long Biên** để minh hoạ hình dạng — bắt theo giọng của chủ doanh nghiệp thật, các mẫu này cho khung, không cho câu chữ chép nguyên. Mọi câu trả lời đều là **bản nháp** để chủ duyệt và tự đăng.
 
 ## Ai đọc câu trả lời
 
@@ -67,7 +67,7 @@ Trả lời bằng ngôn ngữ của review khi chủ hoặc nhân viên viết 
 
 ## Các câu không giúp ích
 
-- Nhồi dịch vụ và khu vực vào mọi câu trả lời ("Cảm ơn anh đã chọn An Phát, tiệm sửa điều hoà uy tín nhất Hà Đông"). Người đọc thấy là spam, và không có bằng chứng nó giúp xếp hạng đủ đáng để trả cái giá đó.
+- Nhồi dịch vụ và khu vực vào mọi câu trả lời ("Cảm ơn anh đã chọn An Phát, tiệm sửa điều hoà uy tín nhất Long Biên"). Người đọc thấy là spam, và không có bằng chứng nó giúp xếp hạng đủ đáng để trả cái giá đó.
 - Cùng một câu mở đầu cho mọi câu trả lời. Lướt hồ sơ của một đối thủ làm vậy là hiểu ngay vì sao.
 - Xin khách sửa review ngay trong câu trả lời công khai. Nếu có xin, xin riêng sau khi đã sửa xong vấn đề, và không bao giờ kèm điều kiện hay ưu đãi.
 - Ký bằng số điện thoại cá nhân của chủ ở mọi câu trả lời. Dùng số chính của doanh nghiệp hoặc một cái tên để khách hỏi gặp.

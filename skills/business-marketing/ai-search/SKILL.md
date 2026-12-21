@@ -65,7 +65,7 @@ Việc hẹp ("mình có được trích cho câu hỏi này không?") thì thu 
 
 ### AUDIT — Pha 1: dựng bộ câu hỏi
 
-Bộ câu hỏi phải là **câu hỏi mua hàng tiếng Việt** — cách khách Việt thật sự gõ vào trợ lý AI — và với doanh nghiệp địa phương thì mọi câu hỏi ghi rõ thành phố/khu vực của Việt Nam (vd "ở Hà Nội", "quận Hà Đông"). Câu hỏi không ghi nơi chốn sẽ được trả lời cho bất cứ nơi nào engine đoán người dùng đang ở, và kết quả đó là bằng chứng dán nhãn sai.
+Bộ câu hỏi phải là **câu hỏi mua hàng tiếng Việt** — cách khách Việt thật sự gõ vào trợ lý AI — và với doanh nghiệp địa phương thì mọi câu hỏi ghi rõ thành phố/khu vực của Việt Nam (vd "ở Hà Nội", "quận Long Biên"). Câu hỏi không ghi nơi chốn sẽ được trả lời cho bất cứ nơi nào engine đoán người dùng đang ở, và kết quả đó là bằng chứng dán nhãn sai.
 
 Nếu đã có bản đồ chủ đề/từ khoá (đầu ra của `seo-content` hoặc `growth-hub`): bắt đầu từ họ thương mại và họ so sánh trong đó, viết lại mỗi từ khoá thành câu hỏi khách sẽ gõ vào trợ lý — cách diễn đạt thay đổi tập nguồn được truy hồi, nên giữ cả hai dạng khi chúng có khả năng cho kết quả khác nhau. Nếu chưa có, suy ra từ định vị theo bốn loại, lệch về phía tiền:
 
@@ -94,7 +94,7 @@ Ghi một dòng bằng chứng cho mỗi câu hỏi vào file ghi chép (mẫu �
 
 Trước khi chấm một khoảng trống, kiểm tra xem engine đã hiểu câu hỏi thành gì. Một thương hiệu vắng mặt trong "… tốt nhất" có thể vắng vì engine đọc thuật ngữ đó thành một ngành hàng khác — đó là phát hiện về nghĩa câu hỏi (query-sense), không phải khoảng trống hiện diện. Một câu trả lời không nêu tên doanh nghiệp nào cả là **ô trống**: không ai để đánh bật, và thường là thắng lợi rẻ nhất trong bộ.
 
-Chấm theo bốn trạng thái cho từng câu hỏi × từng thực thể. Tính một doanh nghiệp là "được nhắc" chỉ khi các từ tên riêng đặc trưng của nó xuất hiện (bỏ từ địa danh và từ ngành: "An Phát" tính, "điện lạnh ở Hà Đông" không tính), và khớp site của nó bất kể đuôi tên miền. Các doanh nghiệp câu trả lời thật sự nêu tên, trong từ hai câu trả lời trở lên, là tập đối thủ thật: thêm vào bảng kể cả khi không ai liệt kê trước. Báo share of model tổng và theo từng loại câu hỏi — thương hiệu thường được trích ở câu hỏi thương hiệu của chính mình và vắng ở câu hỏi ngành hàng, và con số ngành hàng mới định giá được cơ hội. Mỗi chỗ thương hiệu vắng mặt, nêu tên ai đang được giới thiệu thay.
+Chấm theo bốn trạng thái cho từng câu hỏi × từng thực thể. Tính một doanh nghiệp là "được nhắc" chỉ khi các từ tên riêng đặc trưng của nó xuất hiện (bỏ từ địa danh và từ ngành: "An Phát" tính, "điện lạnh ở Long Biên" không tính), và khớp site của nó bất kể đuôi tên miền. Các doanh nghiệp câu trả lời thật sự nêu tên, trong từ hai câu trả lời trở lên, là tập đối thủ thật: thêm vào bảng kể cả khi không ai liệt kê trước. Báo share of model tổng và theo từng loại câu hỏi — thương hiệu thường được trích ở câu hỏi thương hiệu của chính mình và vắng ở câu hỏi ngành hàng, và con số ngành hàng mới định giá được cơ hội. Mỗi chỗ thương hiệu vắng mặt, nêu tên ai đang được giới thiệu thay.
 
 Nhánh địa phương: báo theo engine và theo thành phố. Các engine bất đồng nhau và cách sửa khác nhau theo engine — một doanh nghiệp có thể là câu trả lời trong Perplexity và vô hình trong ChatGPT.
 

@@ -28,7 +28,7 @@
 
 - **Khách hỏi:** "Đây có đúng loại dịch vụ tôi cần, ở gần tôi không?"
 - **Cách kiểm:** đọc headline và dòng chữ lớn nhất trên màn hình đầu — hai thứ này thường khác nhau, khách đọc dòng lớn nhất.
-- **Đạt:** gọi tên dịch vụ bằng đúng lời khách dùng và gọi tên khu vực phục vụ. "Sửa điều hoà tại Hà Đông" đạt; "Sự thoải mái của bạn là sứ mệnh của chúng tôi" trượt. Tên doanh nghiệp đứng một mình cũng trượt, trừ khi cái tên tự nó nói lên ngành nghề.
+- **Đạt:** gọi tên dịch vụ bằng đúng lời khách dùng và gọi tên khu vực phục vụ. "Sửa điều hoà tại Long Biên" đạt; "Sự thoải mái của bạn là sứ mệnh của chúng tôi" trượt. Tên doanh nghiệp đứng một mình cũng trượt, trừ khi cái tên tự nó nói lên ngành nghề.
 - **Trường hợp biên:** doanh nghiệp đa ngành (điện nước, điện lạnh, điện dân dụng) nên dẫn bằng ngành mà quảng cáo/từ khoá tìm kiếm đang nói tới — thêm một lý do quảng cáo cần trang riêng.
 - **Vì sao tốn khách:** người lướt từ Google không phân biệt được ngay là mình tới đúng chỗ, và họ không ở lại để tìm hiểu.
 

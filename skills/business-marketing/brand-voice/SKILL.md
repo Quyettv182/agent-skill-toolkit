@@ -24,7 +24,7 @@ Thuật ngữ dùng trong skill, giải thích lần đầu:
 - Hồ sơ giọng sống cùng sản phẩm: đặt trong thư mục tài liệu của dự án/goal, cạnh file bối cảnh sản phẩm của `product-marketing` (ví dụ `files/ho-so-giong.md` trong thư mục goal của sản phẩm) — một file cho một sản phẩm/thương hiệu, không gộp chung. Định vị (`product-marketing`) quyết *đứng ở đâu và nói điều gì*; skill này quyết *nói bằng giọng nào*. Định vị là tiền lệ: giọng nổi loạn và giọng cố vấn đáng tin hạ cánh khác nhau trên mọi phổ.
 - Các skill sản xuất nội dung đọc hồ sơ này trước khi viết: `direct-response-copy`, `landing-page`, `content-atomizer`, `creative`, và phần viết bài của `seo-content`.
 - Danh sách dấu hiệu văn AI tiếng Việt là tài sản dùng chung, đặt tại `references/dau-hieu-van-ai-tieng-viet.md` của skill này. Đường trỏ chuẩn cho mọi skill khác: **"danh sách dấu hiệu văn AI tiếng Việt của `brand-voice`"** — `content-atomizer` (lint nội dung) và `seo-content` (khâu làm-người cho bài SEO) trỏ sang file này, không chép bản riêng.
-- Khi Truong sửa đầu ra viết theo hồ sơ giọng: áp dụng sửa, rồi biến nó thành bền theo vòng "gu" của `product-marketing` — lưu một gold case (bản mẫu đã duyệt) và 1–3 câu kiểm tra có/không vào cạnh file bối cảnh/hồ sơ giọng, lần viết sau tự đối chiếu trước khi bàn giao.
+- Khi người dùng sửa đầu ra viết theo hồ sơ giọng: áp dụng sửa, rồi biến nó thành bền theo vòng "gu" của `product-marketing` — lưu một gold case (bản mẫu đã duyệt) và 1–3 câu kiểm tra có/không vào cạnh file bối cảnh/hồ sơ giọng, lần viết sau tự đối chiếu trước khi bàn giao.
 
 ## Bốn chế độ
 

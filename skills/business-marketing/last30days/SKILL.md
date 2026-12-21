@@ -73,7 +73,7 @@ Xác định bốn thứ trước khi chạy, hỏi tối đa 2 câu nếu thi�
    có giá trị trong cửa sổ đó.
 3. **Loại truy vấn**: suy ra từ cách hỏi (năm loại ở Bước 1); loại này
    quyết định chế độ và hình dạng đầu ra, nên ghi lại trong kế hoạch.
-4. **Đối tượng đọc**: ai sẽ đọc báo cáo (chính Truong, đối tác, đội nội
+4. **Đối tượng đọc**: ai sẽ đọc báo cáo (chính người dùng, đối tác, đội nội
    bộ) — chỉ ảnh hưởng độ dài và mức giải thích thuật ngữ, không ảnh
    hưởng kỷ luật bằng chứng.
 

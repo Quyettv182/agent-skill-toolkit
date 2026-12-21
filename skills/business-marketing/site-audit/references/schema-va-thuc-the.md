@@ -47,7 +47,7 @@ Doanh nghiệp phục vụ theo khu vực mà không tiếp khách tại địa 
 
 Công cụ tìm kiếm và câu trả lời AI quyết định một cái tên chỉ doanh nghiệp nào từ những nơi nó xuất hiện. Audit chỉ gắn cờ được những lệch lạc nhìn thấy trên site; danh sách sửa nên yêu cầu chủ site kiểm tra phần còn lại.
 
-- **Một tên.** Cùng một cách viết trong thẻ title, markup doanh nghiệp, footer, Google Business Profile và các danh bạ. "Sổ Tay Hoa Giấy" ở nơi này và "Sổ Tay Hoa Giấy Hà Đông" ở nơi khác, nếu không phải chủ đích phân biệt cơ sở, sẽ đọc thành hai doanh nghiệp khác nhau với máy.
+- **Một tên.** Cùng một cách viết trong thẻ title, markup doanh nghiệp, footer, Google Business Profile và các danh bạ. "Sổ Tay Hoa Giấy" ở nơi này và "Sổ Tay Hoa Giấy Long Biên" ở nơi khác, nếu không phải chủ đích phân biệt cơ sở, sẽ đọc thành hai doanh nghiệp khác nhau với máy.
 - **Một số điện thoại chính.** Audit liệt kê mọi số tìm thấy trong liên kết chạm-để-gọi và trong markup. Nhiều số có thể là cố ý (số theo dõi cuộc gọi, các cơ sở khác nhau) — hỏi trước khi gọi là lỗi. Số trong markup phải khớp Google Business Profile.
 - **sameAs chỉ trỏ hồ sơ thật.** Liệt kê Google Business Profile, các trang mạng xã hội và danh bạ của chính doanh nghiệp đang tồn tại hôm nay. Một sameAs trỏ tới hồ sơ không tồn tại, hoặc của người khác, là cách duy nhất markup này gây hại thật.
 - **Trùng tên.** Khi doanh nghiệp trùng tên với một công ty khác hoặc một từ thông dụng, markup nhất quán và một trang Giới thiệu nói rõ doanh nghiệp làm gì, ở đâu, từ bao giờ, quan trọng hơn bình thường. Việc kiểm tra câu trả lời AI phân giải cái tên đó thế nào là việc của `ai-search`.

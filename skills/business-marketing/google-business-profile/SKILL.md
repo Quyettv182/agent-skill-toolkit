@@ -56,9 +56,9 @@ Nạp `references/su-kien-ho-so-google.md` ở đầu Phần A: đó là bản c
 
 ## Pha 1 — Chốt lượt tìm như khách tìm
 
-- **Dịch vụ chính:** dịch vụ mang lại liên hệ giá trị nhất, không phải từ rộng nhất. Ví dụ tiệm điện lạnh ở Hà Đông: dịch vụ chính là "sửa điều hoà", và "điện lạnh" là lượt kiểm thứ hai. Hạng mục và mọi đối chiếu sau đó bám theo dịch vụ này.
+- **Dịch vụ chính:** dịch vụ mang lại liên hệ giá trị nhất, không phải từ rộng nhất. Ví dụ tiệm điện lạnh ở Long Biên: dịch vụ chính là "sửa điều hoà", và "điện lạnh" là lượt kiểm thứ hai. Hạng mục và mọi đối chiếu sau đó bám theo dịch vụ này.
 - **Thành phố chính và 2–3 điểm tìm:** trung tâm khu vực, điểm quanh trụ sở doanh nghiệp, và một khu dân cư giá trị cao doanh nghiệp muốn thêm việc. Map pack **thay đổi theo vị trí người tìm** — top 3 nhìn từ shop không phải top 3 khách cách 8 km nhìn thấy.
-- **Ba dạng truy vấn:** chỉ từ dịch vụ ("sửa điều hoà"), dịch vụ + "gần đây", dịch vụ + tên khu vực/thành phố ("sửa điều hoà Hà Đông").
+- **Ba dạng truy vấn:** chỉ từ dịch vụ ("sửa điều hoà"), dịch vụ + "gần đây", dịch vụ + tên khu vực/thành phố ("sửa điều hoà Long Biên").
 - **Chụp map pack theo đường miễn phí:** (1) chủ doanh nghiệp hoặc nhân viên tìm trên điện thoại tại hoặc gần từng điểm, trong thẻ riêng tư, chụp ảnh top 3; (2) trình duyệt máy tính có đặt vị trí tại điểm (công cụ nhà phát triển của trình duyệt cho phép đặt vị trí cảm biến) — kiểm tra tên thành phố hiện ở cuối trang kết quả vì Google vẫn có thể dùng vị trí mạng. Ghi lại **truy vấn, điểm, ngày, thiết bị** cho mỗi lần chụp — đó là dòng kiểm lại của tháng sau. Điểm nào không chụp được thì ghi chưa quan sát.
 - Các công cụ quét lưới map pack trả phí tồn tại và quét được hàng chục điểm cùng lúc; chúng là tuỳ chọn, không phải mặc định — nếu đề xuất dùng thì nói rõ chi phí trước, và lượt audit vẫn phải hoàn thành được bằng đường miễn phí.
 
@@ -143,7 +143,7 @@ Google làm tròn mốc thời gian nên số đếm 90 ngày luôn chạy dài 
 
 **Biến khoảng cách nhịp thành số lần phải xin.** Mục tiêu review mỗi tháng = trung vị số review 90 ngày của top 3 chia 3. Số lần xin cần mỗi tháng = mục tiêu đó chia cho tỉ lệ khách được xin thật sự viết review. Các khảo sát (của Mỹ) nói phần lớn người được xin sẽ viết; chương trình xin thật tế đạt thấp hơn nhiều — **kế hoạch dùng một tỉ lệ thận trọng, đo tỉ lệ thật trong tháng đầu, rồi tính lại**. Nếu số lần xin cần vượt quá số việc doanh nghiệp làm xong mỗi tháng, nói thẳng điều đó: khoảng cách khi đó đóng lại trong hai đến ba quý, và kế hoạch ghi rõ như vậy thay vì hứa hẹn tháng sau bắt kịp.
 
-Viết điểm nghẽn thành **một câu thường** trước mọi thứ khác. Mẫu (số minh hoạ, cho một tiệm điện lạnh giả định ở Hà Đông):
+Viết điểm nghẽn thành **một câu thường** trước mọi thứ khác. Mẫu (số minh hoạ, cho một tiệm điện lạnh giả định ở Long Biên):
 
 > Tiệm nhận khoảng 6 review Google mới trong 90 ngày qua. Ba tiệm đứng trên trong map pack nhận khoảng 28, 35 và 41. Review mới nhất của tiệm đã cách 4 tuần, và 7 trong 20 review gần nhất chưa có trả lời.
 

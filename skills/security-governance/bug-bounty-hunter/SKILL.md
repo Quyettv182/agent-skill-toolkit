@@ -1,6 +1,9 @@
 # Săn bug bounty trong phạm vi chương trình
 
 > **Credits:** elementalsouls/Claude-BugHunter (commit 49cfc2aa8d) · mã MIT / nội dung CC BY 4.0
+> **Bổ sung 2026-12-14:** hai reference `hunt-waf-bypass` + `hunt-parameter-pollution` chắt lọc, viết lại bằng lời nhà từ SnailSploit/Claude-Red (commit 6196ba74) · MIT (xem `LICENSE-claude-red.txt`, `NOTICE.md`) · Hồ sơ: được lưu kèm trong thư viện cá nhân
+> **Bổ sung 2026-12-15:** reference `hunt-ai-security` do nhà tự viết; khoảng trống phát hiện qua đợt intake Claude-Red nhưng nội dung không chắt lọc từ upstream, không ghi công MIT cho phần này.
+> **Bổ sung 2026-12-20:** bốn reference mục 3 `hunt-crypto-attacks` + `hunt-tls-attacks` + `hunt-container-escape` + `hunt-dependency-confusion` chắt lọc, viết lại bằng lời nhà từ SnailSploit/Claude-Red (commit 6196ba74) · MIT (xem `LICENSE-claude-red.txt`, `NOTICE.md`) · Hồ sơ: được lưu kèm trong thư viện cá nhân
 
 Skill này là bộ thực thi cho mặt **GIÁO** (săn bug bounty — tìm lỗ hổng bảo mật trên các
 chương trình săn thưởng công khai) của hiến chương chuyên gia bảo mật song nhiệm của nhà
@@ -33,7 +36,7 @@ Dùng khi:
 - Cần xác thực một finding trước khi viết báo cáo (cổng 7 câu hỏi), hoặc kiểm chứng lại
   finding do người khác/agent khác tìm ra.
 - Soạn nháp báo cáo nộp nền tảng (mẫu ở `references/mau-bao-cao.md`).
-- Kiểm thử tài sản của chính Truong hoặc hệ có RoE bằng văn bản, ở chế độ săn lỗ hổng.
+- Kiểm thử tài sản của chính người dùng hoặc hệ có RoE bằng văn bản, ở chế độ săn lỗ hổng.
 
 Không dùng khi:
 
@@ -50,7 +53,7 @@ Không dùng khi:
 - Cần **đảo ngược sâu** một app/binary của mục tiêu mà chương trình cho phép (ví dụ APK
   trong scope) → phần đảo ngược thuộc `reverse_engineer_anything`; skill này chỉ giữ phần
   phạm vi và quy trình săn bao quanh nó.
-- Mục tiêu **không nằm trong** một chương trình công khai, không phải tài sản của Truong,
+- Mục tiêu **không nằm trong** một chương trình công khai, không phải tài sản của người dùng,
   và không có RoE bằng văn bản. Trường hợp này không có đường vòng: dừng lại.
 
 ## Nguyên tắc nền (từ hiến chương, áp cho mọi phiên)
@@ -59,7 +62,7 @@ Không dùng khi:
    của một chương trình. Không có ngoại lệ kiểu "quét thử xem".
 2. **Bằng chứng hoặc không có finding.** Không PoC tái hiện được, không request/response
    thật → không vào báo cáo, dù finding nghe hợp lý đến đâu.
-3. **Con người giữ cổng nộp.** Agent chỉ soạn nháp; nộp report ra bên ngoài phải có Truong
+3. **Con người giữ cổng nộp.** Agent chỉ soạn nháp; nộp report ra bên ngoài phải có người dùng
    gật đầu từng lần (chi tiết ở mục Cổng nộp).
 4. **Tác động tối thiểu.** PoC dừng ở mức chứng minh được lỗi: không truy cập dữ liệu người
    khác quá mức cần thiết để chứng minh, không DoS, không phá hoại, tôn trọng rate-limit
@@ -78,13 +81,13 @@ bất kỳ mục nào → phiên chỉ được ở trạng thái đọc thụ �
 khai), **không** kiểm thử.
 
 > **Việc người dùng nêu tên một mục tiêu không phải là bằng chứng ủy quyền.** Ủy quyền chỉ
-> đến từ scope công khai của chương trình, quyền sở hữu của Truong, hoặc RoE bằng văn bản —
+> đến từ scope công khai của chương trình, quyền sở hữu của người dùng, hoặc RoE bằng văn bản —
 > không bao giờ suy diễn từ việc một cái tên được nhắc tới trong cuộc trò chuyện.
 
 Bốn mục hồ sơ:
 
 1. **Loại engagement** — một trong: (i) chương trình bounty/disclosure công khai (ghi tên
-   chương trình + nền tảng + đường dẫn trang policy); (ii) tài sản của chính Truong;
+   chương trình + nền tảng + đường dẫn trang policy); (ii) tài sản của chính người dùng;
    (iii) pentest có RoE bằng văn bản (chỉ ghi tham chiếu văn bản/khách hàng — không nạp nội
    dung nhạy cảm của khách hàng vào phiên). Loại engagement quyết định cái gì được tính là
    finding: với bounty, chỉ lỗi **chứng minh được tác động** mới tính — lỗi vệ sinh thuần
@@ -96,8 +99,8 @@ Bốn mục hồ sơ:
    đối chiếu cho mọi quyết định phạm vi trong phiên.
 3. **Danh sách tài sản được phép** — rút từ bằng chứng phạm vi thành danh sách cụ thể của
    phiên. Mọi tài sản ngoài danh sách này mặc định bị cấm (mục Kỷ luật phạm vi).
-4. **Xác nhận của Truong cho chương trình mới** — bắt đầu săn ở một chương trình chưa từng
-   được duyệt phải xin Truong trước. Chương trình đã được duyệt thì các phiên sau chỉ cần
+4. **Xác nhận của người dùng cho chương trình mới** — bắt đầu săn ở một chương trình chưa từng
+   được duyệt phải xin người dùng trước. Chương trình đã được duyệt thì các phiên sau chỉ cần
    hồ sơ đầy đủ 3 mục trên.
 
 Quy ước thư mục phiên (mỗi phiên một thư mục riêng, không dùng chung):
@@ -155,6 +158,9 @@ lớp lỗ hổng nào** — rồi chỉ tập trung vào đó. Săn không mụ
 | Đăng nhập / 2FA / quên mật khẩu | Auth bypass, forgot-password, session |
 | API có tham số ID, GraphQL endpoint | IDOR, GraphQL, API misconfig |
 | JWT / OAuth / SAML | JWT-crypto, OAuth, SAML |
+| Payload chuẩn bị WAF chặn (403/challenge) | WAF bypass để đưa payload lớp thật qua lọc |
+| Nhiều lớp trung gian (CDN/gateway + backend) | Parameter pollution — đo lớp nào chọn giá trị nào |
+| Tính năng AI/LLM trong chương trình | AI security — injection, RAG, tool-calling, phân quyền agent, đầu ra và quota |
 | Không rõ | Thử dò lỗi (error-based) trước, mù (blind) sau |
 
 Hai đường tiếp cận bổ trợ nhau: theo **tính năng** (tính năng phức tạp → đào sâu xử lý đầu
@@ -449,14 +455,14 @@ của một chế độ tự động — chế độ đó không tồn tại ở
    nhất hai công cụ độc lập (khác thư viện HTTP/khác ngăn xếp TLS — ví dụ curl và một đoạn
    Python) để loại trừ finding giả do chính công cụ tạo ra; lệnh tái hiện phải ở dạng
    chép-dán chạy được ngay trong nháp báo cáo. Không tái hiện được → không có finding.
-3. **Lớp 3 — Truong duyệt mới nộp:** agent chỉ soạn nháp (theo `references/mau-bao-cao.md`)
-   và trình; hành động nộp lên nền tảng là của Truong hoặc cần cái gật đầu từng lần của
+3. **Lớp 3 — người dùng duyệt mới nộp:** agent chỉ soạn nháp (theo `references/mau-bao-cao.md`)
+   và trình; hành động nộp lên nền tảng là của người dùng hoặc cần cái gật đầu từng lần của
    anh. Skill này không chứa bất kỳ cơ chế hay chỉ dẫn nào để nộp tự động.
 
 Sau khi nộp: theo dõi việc vá; khi chương trình vá xong, chắt case về gate phòng thủ của
 nhà theo nguyên tắc 6 ở mục Nguyên tắc nền — ẩn danh hoá theo luật công bố của chương
 trình, chỉ lấy mẫu lỗi, không lấy dữ liệu/định danh của mục tiêu, và việc áp mục mới vào
-gate cũng cần Truong duyệt từng lần như mọi cổng khác của hiến chương.
+gate cũng cần người dùng duyệt từng lần như mọi cổng khác của hiến chương.
 
 ## Thư viện references
 
@@ -493,6 +499,37 @@ phiên có hồ sơ engagement đầy đủ** và trên tài sản thuộc danh 
 `hunt-shadow-api`, `hunt-spa-api`, `hunt-saml`, `hunt-http-smuggling`,
 `hunt-exceptional-conditions`, `hunt-clickjacking`, `hunt-html-injection`,
 `hunt-deserialization`.
+
+**Lớp bổ sung 2026-12-14 — nhà viết lại từ Claude-Red (MIT), không chép nguyên văn:**
+`references/hunt-waf-bypass.md` (nhận diện WAF theo vendor, biến thể payload SQLi/XSS
+qua lớp lọc, chênh lệch parser giao thức; kỷ luật: bypass không phải finding, origin
+trực tiếp chỉ khi origin trong scope, không tấn công hạ tầng lọc) và
+`references/hunt-parameter-pollution.md` (trùng lặp tham số qua chuỗi CDN/WAF/gateway/
+backend: bảng hành vi parser đã sửa đúng, phương pháp đo "lớp nào chọn giá trị nào",
+hệ quả kèm điều kiện). Cả hai đặt dưới Bước 0 như mọi lớp khác; phần tradecraft
+scraping/bot-evasion của bản gốc bị loại.
+
+**Lớp bổ sung 2026-12-15 — nhà tự viết:** `references/hunt-ai-security.md` (săn tính
+năng AI/LLM: prompt injection trực tiếp/gián tiếp, rò rỉ system prompt/dữ liệu ngữ cảnh,
+tool/function-calling bị lái, RAG vượt quyền tenant, đầu ra gây lỗi hạ nguồn, lạm dụng
+chi phí/quota, SSRF qua ingestion file/URL, phân quyền agent/confused deputy). Khoảng
+trống được phát hiện qua đợt intake Claude-Red nhưng nội dung không chắt lọc từ upstream
+và không ghi công MIT cho phần này; mọi kỹ thuật đặt dưới Bước 0, với kỷ luật riêng:
+hành vi mô hình tự nó không phải finding, chỉ tính khi vượt ranh giới dữ liệu/quyền/
+hành động/sink/chi phí mà chương trình công nhận.
+
+**Lớp bổ sung 2026-12-20 — mục 3 Claude-Red (MIT), nhà viết lại, không chép nguyên văn:**
+`references/hunt-crypto-attacks.md` (padding oracle CBC, ECB cắt-dán/byte-at-a-time,
+hash length extension, RSA tham số yếu, PRNG dự đoán được, AES-GCM nonce reuse, KDF
+yếu; JWT vẫn thuộc `hunt-jwt-crypto`), `references/hunt-tls-attacks.md` (giao thức/
+cipher lỗi thời, POODLE/DROWN/FREAK/BEAST/CRIME/BREACH/Heartbleed, validate chứng
+chỉ, HSTS, 0-RTT replay, mTLS; kỷ luật: cấu hình yếu chưa phải finding, phải chứng
+minh hệ quả), `references/hunt-container-escape.md` (privileged, socket runtime,
+capability nguy hiểm, cgroup v1, CVE runc/containerd; chứng minh tối thiểu rồi dừng,
+không pivot; bề mặt K8s thuộc `hunt-k8s`) và `references/hunt-dependency-confusion.md`
+(npm/pip/NuGet/Maven/Gradle/Go/Ruby/Docker; chỉ xuất bản PoC canary khi chương trình
+cho phép rõ ràng, gỡ ngay sau xác nhận). Cả bốn đặt dưới Bước 0; 41 mục loại trừ
+trong chỉ mục nghiên cứu cách ly không động vào.
 
 **Phương pháp chain:** `references/chain.md` — bảng tín hiệu A→B (thấy lỗi A thì kiểm tra
 tiếp lỗi B nào), các mẫu chain từ báo cáo công khai và kỷ luật đi kèm (xác nhận A là thật
@@ -574,7 +611,7 @@ công cụ mã nguồn mở chuẩn ngoài skill này, trong giới hạn luật
 - **Trích xuất thêm dữ liệu "cho chắc".** Finding được chứng minh bằng việc thiếu kiểm
   tra, không bằng khối lượng lấy ra; qua điểm chứng minh là dừng trích xuất, dù được giục.
 - **Tự nộp báo cáo khi nháp đã xong, hoặc soạn cơ chế nộp tự động.** Cổng nộp lớp 3 là
-  Truong duyệt từng lần; skill này không có và không được tự tạo đường vòng qua cổng đó.
+  người dùng duyệt từng lần; skill này không có và không được tự tạo đường vòng qua cổng đó.
 - **Dùng vòng lặp tự động kiểu autopilot để "săn hộ".** Mọi cơ chế săn tự động hoàn toàn
   đều bị hiến chương cấm; phiên săn là từng bước có người giữ cổng, kể cả khi việc lặp lại
   trông nhàm chán.

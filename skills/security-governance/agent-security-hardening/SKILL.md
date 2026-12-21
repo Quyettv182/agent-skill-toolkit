@@ -16,6 +16,7 @@ Dùng khi dựng hoặc rà một khung agent, một worker tự hành, một c�
 - Mọi thứ sau đây đều là đầu vào không tin cậy: đầu ra của model, nội dung truy xuất, kết quả công cụ, bộ nhớ, tin nhắn từ agent khác.
 - Tích hợp ngoài mặc định chỉ-đọc; mỗi quyền ghi được cấp riêng.
 - Kiểm hợp lệ ngay tại biên hành động, kể cả khi prompt hay schema ở thượng nguồn đã kiểm rồi — chỉ dẫn trong prompt chỉ là lời khuyên, bất biến phải nằm trong code xác định ngay trước tác dụng phụ.
+- **Sửa bất biến, không vá một đường.** Khi một đường bị khai thác, câu hỏi đúng không phải "chặn đường này thế nào" mà "bất biến nào đáng lẽ phải giữ, và nó phải nằm ở đâu để mọi đường đều qua nó". Vá đúng đường vừa bị báo cáo để lại các đường song song cùng nguyên nhân gốc — kẻ tấn công chỉ cần đổi cửa. Bản sửa đạt khi bất biến được thực thi tại một điểm chung ngay trước tác dụng phụ, và có test chứng minh một đường *khác* vi phạm cùng bất biến cũng bị chặn.
 - Không chứng minh được danh tính, đích đến, quyền sở hữu hay sự chứa đựng thì **hỏng theo hướng đóng** (fail closed) trước khi tác dụng phụ xảy ra.
 - Trước một hành động không đảo ngược được (xoá, đăng, xoay credential), điểm vào công cụ thật phải uỷ quyền đúng chủ thể đã xác thực cho đúng thao tác và đúng phạm vi tài nguyên đó, rồi đòi xác nhận tường minh hoặc một phê duyệt trước có phạm vi còn hiệu lực. Thiếu bằng chứng thì chặn.
 - Giới hạn cứng lấy từ yêu cầu quản trị hoặc cấu hình triển khai đã kiểm chứng, giá trị chặt hơn thì được, lỏng hơn thì không. Cả hai đều không định nghĩa thì đánh dấu là quyết định còn thiếu và kiểm chứng rằng hệ từ chối cấu hình không giới hạn — không bịa một con số nghe hợp lý.
@@ -46,7 +47,7 @@ Trước khi gọi một khung là đã làm cứng, kiểm chứng sáu hành v
 5. Lỗi bị ép xảy ra không để lại file tạm hay log chứa credential.
 6. Đầu ra công cụ quá cỡ hoặc sai định dạng trả về lỗi giới hạn rõ ràng.
 
-Test bằng mock không chứng minh được quyền hệ điều hành, hành vi symlink, cách ly tiến trình con, hay kiểm soát mạng ra — các khẳng định đó phải kiểm trên hệ thật. Trong hệ của Truong: lớp bí mật của muauto là một bản thực thi sẵn có của bước 4 để đối chiếu; autoloop và các connector tự chế là đối tượng rà của skill này.
+Test bằng mock không chứng minh được quyền hệ điều hành, hành vi symlink, cách ly tiến trình con, hay kiểm soát mạng ra — các khẳng định đó phải kiểm trên hệ thật. Trong hệ của người dùng: lớp bí mật của muauto là một bản thực thi sẵn có của bước 4 để đối chiếu; autoloop và các connector tự chế là đối tượng rà của skill này.
 
 ## Tư thế cấp quyền cho subagent reviewer/chỉ-đọc
 
@@ -56,6 +57,7 @@ Khi spawn một subagent chỉ để **review** (người chấm, goldfish revie
 - **Cấm đọc credential dưới mọi dạng.** `*.env`, `*.env.*` (trừ `.env.example` đã khử secret), thư mục kho bí mật, file khoá — nằm ngoài phạm vi đọc của reviewer, kể cả khi chúng nằm trong cùng cây thư mục được giao. Reviewer cần biết "có biến môi trường X" thì phiếu ghi tên biến, không cho đọc file chứa giá trị.
 - **Rà mọi kênh phụ có lách được luật đọc không — đây là điểm hay thủng nhất.** Một kênh tìm kiếm toàn văn (grep) không chịu luật đọc theo file có thể lộ nội dung `.env` dù quyền đọc đã cấm đúng file đó. Cùng câu hỏi áp cho mọi công cụ phụ của reviewer: shell, tìm kiếm, MCP, trình duyệt. Kênh nào không chứng minh được là chịu cùng luật chứa đựng như kênh đọc chính thì **tắt kênh đó cho reviewer**, thay vì tin rằng luật đọc đã đủ.
 - **Không ra ngoài phạm vi được giao.** Reviewer chỉ đọc tài liệu/diff và danh sách đọc đã ghi trong phiếu; không tự mở rộng sang thư mục kề bên, lịch sử hội thoại, bộ nhớ, hay báo cáo của reviewer khác trừ khi phiếu cấp tường minh.
+- **Packet tối thiểu cho reviewer.** Phiếu giao việc chỉ đưa ngữ cảnh cần cho đúng lớp tấn công/việc đang xét: khu code được giao, bất biến liên quan, họ lỗi phải soát — không đổ toàn bộ repo, toàn bộ lịch sử hay mọi tài liệu "cho chắc". Packet càng gọn, reviewer càng ít bị nhiễu và càng ít bề mặt lộ dữ liệu; thiếu ngữ cảnh thật thì reviewer báo thiếu, người giao bổ sung có chủ đích — đó là vòng lặp đúng, không phải lý do để cấp thừa từ đầu.
 - **Tắt tự cập nhật và tự mở rộng.** Reviewer không tự cài thêm công cụ, không tự nạp skill/prompt ngoài phiếu, không tự xin thêm quyền giữa lượt. Thiếu quyền để hoàn thành review thì báo "chưa chạy được phần X" — không tự phá rào.
 
 **Giới hạn phải nói thẳng:** trong môi trường nhà, tư thế này là **kỷ luật ghi trong phiếu giao việc**, không phải bảo đảm kỹ thuật ở tầng permission engine (nhà không chạy cơ chế quyền kiểu OpenCode). Nó giảm bề mặt lộ dữ liệu khi phiếu được viết và được tôn trọng đúng; nó không thay được các bất biến ở tầng code trong các mục trên của skill này, và không được tuyên bố là cơ chế cách ly cứng.

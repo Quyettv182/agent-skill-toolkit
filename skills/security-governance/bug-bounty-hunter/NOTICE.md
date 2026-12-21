@@ -55,3 +55,43 @@ Chi tiết căn cứ: `được lưu kèm trong thư viện cá nhân
 `được lưu kèm trong thư viện cá nhân
 `được lưu kèm trong thư viện cá nhân
 `được lưu kèm trong thư viện cá nhân
+
+## Phần bổ sung 2026-12-14 — Claude-Red (MIT, viết lại bằng lời nhà)
+
+Hai reference `references/hunt-waf-bypass.md` và `references/hunt-parameter-pollution.md`
+được chắt lọc và **viết lại hoàn toàn bằng lời nhà** ngày 2026-12-14 từ repo
+**Claude-Red** của **SnailSploit / Kai Aizen** (https://github.com/SnailSploit/Claude-Red,
+commit ghim `6196ba7464662de34e8744d359f175d1a7bca530`, giấy phép **MIT** — văn bản đầy đủ
+ở `LICENSE-claude-red.txt` trong thư mục này; bản ghim lưu tại
+`được lưu kèm trong thư viện cá nhân SHA-256 tarball
+`13316467697cbaf238a5c63d62db84b5664526a1694294c8093e572a87b21651`).
+
+Không chép nguyên văn đoạn nào. Nội dung gốc có phần do AI mở rộng và từng chứa ví dụ kỹ
+thuật sai (PR #62 của upstream), nên từng mục đã được kiểm chứng khi viết lại: bảng hành
+vi parser trùng lặp tham số được sửa đúng (ASP.NET nối phẩy, Flask lấy đầu, Express gom
+mảng…), hai CVE trích sai của bản gốc bị loại, vài payload/mẫu khẳng định sai bị sửa hoặc
+bỏ — chi tiết trong hồ sơ `được lưu kèm trong thư viện cá nhân
+
+Phần KHÔNG lấy từ Claude-Red: toàn bộ danh mục tradecraft vượt khung bounty (EDR
+evasion, shellcode, keylogger, C2, anti-forensics, persistence, lateral movement,
+exfiltration, phishing/social engineering, evil-twin, deauth), phần scraping/bot-evasion
+trong skill WAF gốc (IP dân cư, headless tàng hình, giải CAPTCHA, giả vân tay), mọi
+script/workflow/installer, và các mục bản đồ chưa được duyệt (wireless, AD on-prem,
+fuzzing). Reference AI/LLM (`offensive-ai-security`) chưa chắt lọc trong lượt này —
+xem ghi chú trong SKILL.md.
+
+## Phần bổ sung 2026-12-20 — Claude-Red mục 3 (MIT, viết lại bằng lời nhà)
+
+Bốn reference `references/hunt-crypto-attacks.md`, `references/hunt-tls-attacks.md`,
+`references/hunt-container-escape.md` và `references/hunt-dependency-confusion.md`
+được chắt lọc và **viết lại hoàn toàn bằng lời nhà** ngày 2026-12-20 từ cùng repo
+Claude-Red, commit ghim và giấy phép MIT như phần 2026-12-14 ở trên, sau khi người dùng
+duyệt mục 3. Không chép nguyên văn đoạn nào. Từng khẳng định kỹ thuật đã kiểm chứng
+lại khi viết: sửa độ dài payload Heartbleed (65.535 byte, không phải 16.384), hạ
+CAP_NET_ADMIN khỏi hàng vector escape, bổ sung điều kiện kép của CVE-2020-15257 và
+phạm vi cgroup v1, sửa cơ chế phân giải NuGet (phiên bản cao nhất trên mọi feed,
+không phải thứ tự feed), sửa biến Go không tồn tại `GONOSUMCHECK` thành
+`GONOSUMDB`/`GOPRIVATE`, thu hẹp điều kiện chiếm groupId Maven Central (cần xác minh
+namespace), và loại bước pivot lateral movement sau escape. Chi tiết trong hồ sơ
+`được lưu kèm trong thư viện cá nhân 41 mục loại trừ
+trong chỉ mục nghiên cứu cách ly không bị động vào.

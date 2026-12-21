@@ -1,6 +1,6 @@
 # Mẫu bài đăng Google
 
-Nạp trước Pha 5 của Phần A. Doanh nghiệp mẫu trong file này là **Điện Lạnh An Phát, Hà Đông, Hà Nội** — hư cấu, các việc dưới đây là minh hoạ cho hình dạng bài, không phải việc thật.
+Nạp trước Pha 5 của Phần A. Doanh nghiệp mẫu trong file này là **Điện Lạnh An Phát, Long Biên, Hà Nội** — hư cấu, các việc dưới đây là minh hoạ cho hình dạng bài, không phải việc thật.
 
 ## Bài đăng để làm gì
 
@@ -36,7 +36,7 @@ Bài đăng được đọc bởi người **đã đang nhìn vào hồ sơ** v�
 
 > Giảm 20% phí bảo dưỡng điều hoà đến hết 31/3
 >
-> Áp dụng cho máy treo tường trong khu vực Hà Đông, một máy một hộ, đặt lịch trước 31/3. Không áp dụng cho sửa chữa và thay linh kiện.
+> Áp dụng cho máy treo tường trong khu vực Long Biên, một máy một hộ, đặt lịch trước 31/3. Không áp dụng cho sửa chữa và thay linh kiện.
 >
 > Nút: Gọi ngay. (Đặt ngày bắt đầu–kết thúc trong trình soạn để bài hiện dạng ưu đãi.)
 

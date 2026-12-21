@@ -10,7 +10,7 @@ Một tài liệu thiết kế/đặc tả đã viết xong thường được c
 2. **Fail-closed:** nếu môi trường không spawn được subagent ngữ cảnh tươi, **dừng và nói thẳng** — review trong cùng ngữ cảnh với phía soạn thảo không phải review độc lập, và không được giả vờ đã chạy. (Đây là luật upstream tự đặt và nhà giữ nguyên.)
 3. **Direct dispatch, không lớp tổng hợp trung gian.** Agent chính spawn thẳng từng reviewer và nhận báo cáo thô của chúng. Không dựng lớp subagent-spawn-subagent (đụng trần độ sâu của nhà), và riêng stage Comprehension tuyệt đối không qua bất kỳ lớp tổng hợp nào — lớp tổng hợp làm rơi phần paraphrase, là phần giá trị nhất của stage đó.
 4. **Artifact-first:** mọi báo cáo ghi ra file trong thư mục làm việc của dự án; chat chỉ nhận đường dẫn file + số đếm tóm tắt.
-5. **Cổng duyệt theo luật nhà:** sau mỗi stage và ở pha resolve, dừng lại chờ Truong quyết bằng **trả lời chữ trong chat**, mỗi lần đúng **một quyết định**; lựa chọn mặc định luôn là đi tiếp. Không chép cơ chế cổng modal/từ-khoá của upstream.
+5. **Cổng duyệt theo luật nhà:** sau mỗi stage và ở pha resolve, dừng lại chờ người dùng quyết bằng **trả lời chữ trong chat**, mỗi lần đúng **một quyết định**; lựa chọn mặc định luôn là đi tiếp. Không chép cơ chế cổng modal/từ-khoá của upstream.
 
 ## Khi nào dùng, khi nào không
 
@@ -26,7 +26,7 @@ Không dùng khi:
 ## Đầu vào và Intake
 
 - **TargetFile** (bắt buộc): đường dẫn tài liệu đích. Thiếu thì hỏi đúng một câu rồi dừng.
-- **Danh sách đọc nền** (tuỳ chọn): các file/nguồn reviewer được phép đọc để có mặt bằng hệ thống. Rút từ các link trong TargetFile: link nội bộ nằm trong workspace thì tự thêm; **link ra ngoài workspace và URL phải được Truong duyệt trước** mới đưa vào. URL nào reviewer không mở được thì lưu nội dung thô thành file cục bộ và đưa đường dẫn file; lưu không được thì bỏ URL đó ra và báo rõ đã bỏ. Danh sách rỗng là một lựa chọn hợp lệ — khi đó reviewer chỉ có tài liệu.
+- **Danh sách đọc nền** (tuỳ chọn): các file/nguồn reviewer được phép đọc để có mặt bằng hệ thống. Rút từ các link trong TargetFile: link nội bộ nằm trong workspace thì tự thêm; **link ra ngoài workspace và URL phải được người dùng duyệt trước** mới đưa vào. URL nào reviewer không mở được thì lưu nội dung thô thành file cục bộ và đưa đường dẫn file; lưu không được thì bỏ URL đó ra và báo rõ đã bỏ. Danh sách rỗng là một lựa chọn hợp lệ — khi đó reviewer chỉ có tài liệu.
 - Trình cấu hình (tài liệu đích, danh sách đọc nền, các stage sẽ chạy) trong chat và chờ xác nhận trước khi spawn reviewer nào.
 
 ## Chia ngữ nghĩa (Semantic Split) — rút gọn
@@ -34,7 +34,7 @@ Không dùng khi:
 Quét các tiêu đề của TargetFile tìm phần kế hoạch triển khai (các dạng tiêu đề như "Kế hoạch triển khai", "Implementation Plan", "Work Breakdown", "Các bước triển khai"):
 
 - Tìm thấy đúng một điểm chia ở dòng `L`: **FeatureRange** = phần đặc tả tính năng (đầu file → trước `L`), **DetailedRange** = phần kế hoạch triển khai (`L` → cuối file). Hai nửa được review bằng hai chuẩn khác nhau (xem các stage dưới).
-- Nhiều ứng viên chia hoặc không chắc: hỏi Truong đúng một câu với điểm chia đề xuất rõ ràng.
+- Nhiều ứng viên chia hoặc không chắc: hỏi người dùng đúng một câu với điểm chia đề xuất rõ ràng.
 - Không có phần kế hoạch triển khai: DetailedRange = không có; stage Implementation Readiness không chạy.
 
 ## Các stage
@@ -57,9 +57,9 @@ Hai persona lõi chạy trên FeatureRange + danh sách đọc nền:
 
 - `references/persona-design-critic.md` chấm theo `references/chuan-dac-ta-tinh-nang.md` (thiết kế, giả định, rủi ro kiến trúc).
 - `references/persona-structural.md` chấm theo cùng chuẩn đặc tả (cấu trúc tài liệu, hệ tiêu đề, tính truy vết).
-- Persona style (văn phong, độ rõ câu chữ) là tuỳ chọn, chỉ bật khi Truong yêu cầu.
+- Persona style (văn phong, độ rõ câu chữ) là tuỳ chọn, chỉ bật khi người dùng yêu cầu.
 
-Vòng lặp tuân **nguyên bộ** mục "Điều kiện dừng cho vòng lặp review theo finding" trong skill `loop-design-check` — finding có ID ổn định + severity, phân biệt settled/fixed, hội tụ = 2 vòng sạch liên tiếp, trần 5 vòng, luật reviewer hỏng ≠ 0 finding, neo lại phạm vi trước mỗi vòng. Skill này không tự định nghĩa lại các luật đó. Báo cáo mỗi vòng nối vào `critic_report.md`. Sau stage này có cổng duyệt: đi tiếp / resolve ngay / Truong tự sửa rồi chạy lại (mỗi stage tối đa **1 lần re-audit**).
+Vòng lặp tuân **nguyên bộ** mục "Điều kiện dừng cho vòng lặp review theo finding" trong skill `loop-design-check` — finding có ID ổn định + severity, phân biệt settled/fixed, hội tụ = 2 vòng sạch liên tiếp, trần 5 vòng, luật reviewer hỏng ≠ 0 finding, neo lại phạm vi trước mỗi vòng. Skill này không tự định nghĩa lại các luật đó. Báo cáo mỗi vòng nối vào `critic_report.md`. Sau stage này có cổng duyệt: đi tiếp / resolve ngay / người dùng tự sửa rồi chạy lại (mỗi stage tối đa **1 lần re-audit**).
 
 ### Stage 3 (có điều kiện) — Implementation Readiness
 
@@ -67,12 +67,12 @@ Chỉ chạy khi tài liệu có DetailedRange. Reviewer chấm DetailedRange th
 
 ## Pha Resolve — phân loại finding trước khi sửa
 
-Chạy sau Stage 2 và/hoặc Stage 3 khi Truong chọn resolve. Agent chính — phía giữ ngữ cảnh soạn thảo — phân loại **mỗi** finding vào đúng một nhóm:
+Chạy sau Stage 2 và/hoặc Stage 3 khi người dùng chọn resolve. Agent chính — phía giữ ngữ cảnh soạn thảo — phân loại **mỗi** finding vào đúng một nhóm:
 
 | Nhóm | Nghĩa | Điều kiện |
 |---|---|---|
 | **CONTEST** | Phê bình sai | Bắt buộc trích **bằng chứng reviewer đọc được**: file + symbol, hoặc một quyết định đã ghi ngay trong tài liệu. "Cố ý làm vậy" không phải bằng chứng; không trích được thì không được contest. |
-| **ESCALATE** | Phê bình sai nhưng bằng chứng nằm **ngoài mọi file reviewer có thể đọc** (quy ước miệng, quyết định ngoài tài liệu) | Không tự sửa, không tự bác — đưa lên Truong kèm nói rõ bằng chứng nằm ở đâu. |
+| **ESCALATE** | Phê bình sai nhưng bằng chứng nằm **ngoài mọi file reviewer có thể đọc** (quy ước miệng, quyết định ngoài tài liệu) | Không tự sửa, không tự bác — đưa lên người dùng kèm nói rõ bằng chứng nằm ở đâu. |
 | **PROPOSE FIX** | Phê bình đúng | Đề xuất đoạn thay thế chính xác (vị trí + nội dung thay). |
 | **DECLINE** | Finding mức Nit | Ghi lại, không sửa. Nit nào sửa rẻ và đáng thì dùng PROPOSE FIX. |
 
@@ -83,7 +83,7 @@ Kỷ luật chống tự bào chữa (giữ cứng):
 - **Không tự đổi severity:** thấy một Blocker thực ra chỉ là Nit thì contest kèm lý do, không tự hạ nhãn.
 - **Không thêm ngữ cảnh chỉ để làm vừa lòng reviewer:** chỉ thêm khi người đọc người thật của tài liệu cần nó; nếu chỉ một subagent không-ngữ-cảnh mới cần thì đó là dấu hiệu của ESCALATE, không phải PROPOSE FIX.
 
-Báo cáo resolve ghi ra `spec_review_resolve_report.md` theo mẫu: mỗi finding gồm phạm vi (dòng/mục, có link), mô tả, rationale của reviewer, phân loại + justification, và proposed edit (nếu có). Sau đó là cổng duyệt của Truong — các đường đi: nhận xét thẳng lên file báo cáo / duyệt toàn bộ PROPOSE FIX một lượt / đi tiếp không sửa / duyệt từng item một. Khi duyệt từng item: **trong lúc duyệt không gọi công cụ sửa file** — ghi quyết định đủ các item rồi mới áp một lượt. Áp sửa xong: đọc lại tài liệu kiểm tính mạch lạc, đánh dấu `Status: resolved` trên báo cáo, và bàn giao số đếm theo từng nhóm (đã sửa / contested / escalated / declined / còn mở).
+Báo cáo resolve ghi ra `spec_review_resolve_report.md` theo mẫu: mỗi finding gồm phạm vi (dòng/mục, có link), mô tả, rationale của reviewer, phân loại + justification, và proposed edit (nếu có). Sau đó là cổng duyệt của người dùng — các đường đi: nhận xét thẳng lên file báo cáo / duyệt toàn bộ PROPOSE FIX một lượt / đi tiếp không sửa / duyệt từng item một. Khi duyệt từng item: **trong lúc duyệt không gọi công cụ sửa file** — ghi quyết định đủ các item rồi mới áp một lượt. Áp sửa xong: đọc lại tài liệu kiểm tính mạch lạc, đánh dấu `Status: resolved` trên báo cáo, và bàn giao số đếm theo từng nhóm (đã sửa / contested / escalated / declined / còn mở).
 
 ## Đầu ra của một lượt chạy
 

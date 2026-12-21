@@ -42,9 +42,9 @@ Trang đích cho một công cụ tạo móc treo tai nghe tuỳ kích thước;
 
 **Cái gì đã đổi:** tiêu đề lặp lại đúng ý định tìm kiếm đã đưa người đọc tới (khớp lời hứa với nguồn traffic); cơ chế được kể thành các bước nhìn thấy được thay vì "công nghệ AI tiên tiến"; trang thú nhận phạm vi hẹp của nó ("chỉ làm đúng một việc") — giới hạn trung thực làm phần còn lại đáng tin hơn. Claim bị cổng chặn: "hàng đầu" và "mọi mẫu in" (không nguồn, và sai sự kiện — công cụ chỉ làm một loại mẫu) — cắt; một dòng nháp "đảm bảo in phát nào ăn phát đó" vào "To make this true" (điều kiện: có bộ thông số in đã kiểm chứng cho các dòng máy phổ biến và một đợt đo tỉ lệ in hỏng thật).
 
-## 3. Shop dịch vụ tại địa phương: vệ sinh – sửa điều hoà tại nhà, Hà Đông (mẫu hư cấu)
+## 3. Shop dịch vụ tại địa phương: vệ sinh – sửa điều hoà tại nhà, Long Biên (mẫu hư cấu)
 
-Nguồn traffic: một quảng cáo Facebook viết "Vệ sinh điều hoà tại nhà Hà Đông — báo giá trước khi làm". Người đọc mở trang trên điện thoại.
+Nguồn traffic: một quảng cáo Facebook viết "Vệ sinh điều hoà tại nhà Long Biên — báo giá trước khi làm". Người đọc mở trang trên điện thoại.
 
 **Bản chung chung**
 
@@ -52,7 +52,7 @@ Nguồn traffic: một quảng cáo Facebook viết "Vệ sinh điều hoà tạ
 
 **Bản viết lại**
 
-> Vệ sinh điều hoà tại nhà ở Hà Đông. Báo giá trọn gói trước khi thợ bắt đầu.
+> Vệ sinh điều hoà tại nhà ở Long Biên. Báo giá trọn gói trước khi thợ bắt đầu.
 >
 > Nhắn Zalo ảnh tem máy và tình trạng, shop báo giá trong 15 phút giờ làm việc — giá đó là giá bạn trả, vệ sinh xong mới thanh toán. Thợ đến trong khung giờ bạn chọn, có tin nhắn báo trước 30 phút.
 >

@@ -5,10 +5,17 @@
 Skill này rà soát bảo mật **mã nguồn của một ứng dụng** (web app, SaaS, hệ có AI/agent)
 bằng một bộ rule — mỗi rule là một luật rà soát viết dạng văn bản cho một loại lỗ hổng — để model đọc code và lý luận theo luồng dữ liệu, thay vì khớp chuỗi.
 
-Đầu ra là một báo cáo gồm hai loại mục tách bạch:
+Đầu ra là một báo cáo gồm các loại mục tách bạch:
 
 - **Finding** — phát hiện lỗi có đường khai thác cụ thể: kẻ tấn công đi từ đâu, tới đâu, lấy được gì.
+  Finding mà sự thật quyết định nằm ngoài repo (cấu hình triển khai, dịch vụ phía sau) vẫn là finding, đánh dấu **có điều kiện**
+  kèm dòng "Đứng vững nếu: …" (phuong-phap §3.7).
+- **Primitive** — điểm yếu thật nhưng chưa khai thác được một mình, cần thêm một lỗi hoặc điều kiện nữa mới gây hại.
+  Báo cáo riêng kèm "cần thêm gì / cho được gì", không chôn vào hardening note (phuong-phap §3.5); hai primitive nối được
+  thành một đường tấn công thì báo cáo **chuỗi** như một finding (§3.6).
 - **Hardening note** — gợi ý phòng thủ cho chỗ chưa phải lỗi.
+- Khi có checker độc lập (bước 6): thêm mục **Sự thật chờ chủ repo** và mục **Bị bác** — finding bị checker bác vẫn liệt kê
+  một dòng kèm lý do và bằng chứng, không xoá lặng lẽ.
 
 Skill chỉ báo cáo và đề xuất hướng sửa — **không tự sửa code**.
 
@@ -45,7 +52,7 @@ và điều kiện tạo finding, không phải một dòng checklist.
 Skill này làm việc bằng cách **đọc code của dự án được quét, kể cả file `.env` và các secret ghi cứng trong code** — đó là cách rule về secret ghi cứng hoạt động.
 Hệ quả phải hiểu rõ: secret của dự án đó sẽ đi vào ngữ cảnh của model đang rà. Vì vậy:
 
-1. **Chỉ quét repo của chính Truong, hoặc repo đã qua cổng tiếp nhận của nhà** (quét từ xa → quarantine → phân tích tĩnh).
+1. **Chỉ quét repo của chính người dùng, hoặc repo đã qua cổng tiếp nhận của nhà** (quét từ xa → quarantine → phân tích tĩnh).
    Không dùng skill này quét một repo lạ vừa tải về — repo lạ đi đường rà tĩnh trong quarantine trước.
 2. **Repo chứa credential production thật** (khoá thanh toán đang chạy, khoá máy chủ thật): cân nhắc riêng trước khi quét — quét trên bản copy đã rút credential,
    hoặc chấp nhận tường minh việc secret đó vào ngữ cảnh model. Không tự ý quét rồi mới báo.
@@ -78,7 +85,10 @@ Chỉ tạo finding khi nêu được **đường khai thác cụ thể**: dữ 
 (điểm nguy hiểm: câu truy vấn SQL, đầu ra HTML, lệnh hệ điều hành, lời gọi ra ngoài…) mà không có lớp làm sạch phù hợp,
 hoặc một cấu hình sai khai thác được ngay. Hệ quả bắt buộc:
 
-- Lý luận kết luận "an toàn / không khai thác được" → **không** tạo finding; nếu đáng nhắc thì ghi hardening note.
+- Lý luận kết luận "an toàn / không khai thác được" → **không** tạo finding. Nhưng phân loại cho đúng ngả trước khi hạ:
+  điểm yếu thật mà cần thêm một lỗi nữa mới khai thác được → **primitive** (mục riêng, không phải hardening note);
+  kiểm soát thiếu nằm trong repo mà sự thật quyết định nằm ngoài repo → **finding có điều kiện**;
+  chỉ khi code đã an toàn và đây là gợi ý phòng thủ thêm → hardening note. Chi tiết: phuong-phap §3.5–3.7.
 - Hàm kiểm tra/sanitizer **viết sai** (so tiền tố thiếu dấu phân cách, kiểm tên miền bằng "kết thúc bằng", lấy thuật toán từ chính token…) thì **vẫn là finding**
   dù hiện có yếu tố khác đang chặn — lỗi nằm trong code, yếu tố chặn nằm ngoài tầm kiểm soát. Ghi finding, hạ mức nếu cần, nêu điều kiện để vượt qua.
 - Lỗi có đường khai thác mà không rule nào khớp → finding với mã mở **OTHER-CWE-\<n\>** (CWE là danh mục chuẩn quốc tế các loại điểm yếu phần mềm),
@@ -94,6 +104,11 @@ Bộ rule nằm ở references, nạp theo nhu cầu khi soát:
   lộ dữ liệu quá mức, toàn vẹn trạng thái/tiền, dữ liệu nhạy trong log, vòng đời phiên, tiêu hao tài nguyên. Đây là phần khác biệt nhất của bộ rule —
   soát kỹ khi hệ có agent, MCP, hoặc nhiều tenant.
 - `references/rule-typescript.md`, `references/rule-python.md` — bản chuyên sâu theo ngôn ngữ, đè lên rule generic cùng số khi code thuộc ngôn ngữ đó.
+- `references/lop-tan-cong-chon-loc.md` — checklist năm lớp ngoài vùng web/SaaS/AI: an toàn bộ nhớ/binary (app native Rust/Tauri/FFI),
+  chuỗi cung ứng/phát hành, cloud/triển khai ở mức tự host, cách ly/vòng đời dữ liệu, cạn tài nguyên.
+  Chỉ nạp lớp khớp repo đang rà; lớp bỏ qua ghi vào mục độ phủ.
+- `references/baseline-audit-tang-dan.md` + `scripts/baseline.py` — baseline hash file + finding đã biết để lần rà sau
+  chỉ đọc phần đã đổi và không báo lại lỗi cũ. Baseline là sổ sách, không thay phán quyết của reviewer.
 
 Bản đồ rule theo nhóm (mức ghi ở đây là **trần** — finding cụ thể có thể thấp hơn tuỳ ngữ cảnh, không bao giờ cao hơn):
 
@@ -152,12 +167,32 @@ rule bị bỏ qua vì không liên quan phải ghi vào mục độ phủ, khô
   - Bắt buộc thêm **một lượt liên khu** riêng cho các họ lỗi chỉ lộ khi nhìn xuyên khu: cô lập tenant, phân quyền lệch đường, dữ liệu nhạy trong log.
   - Mỗi agent phụ trả findings trung gian theo đúng định dạng (rule ID + vị trí + đường khai thác), agent chính gom, khử trùng lặp, và dựng báo cáo cuối.
 
-**Bước 5 — Soát theo rule.** Với mỗi mẫu khả nghi:
+**Bước 5 — Soát hai lượt theo rule.** Mỗi khu code được soát **hai lượt**, vì hai lượt tìm hai loại lỗi khác nhau:
 
-- đọc cả hàm và ngữ cảnh quanh nó;
-- trace nguồn dữ liệu về L1–L4;
-- kiểm lớp làm sạch trên đường đi;
-- rồi mới kết luận theo kỷ luật ở mục Phương pháp.
+- **Lượt 1 — code đang có.** Với mỗi mẫu khả nghi: đọc cả hàm và ngữ cảnh quanh nó, trace nguồn dữ liệu về L1–L4,
+  kiểm lớp làm sạch trên đường đi, rồi mới kết luận theo kỷ luật ở mục Phương pháp. Lượt này bắt lỗi nằm trong code đã viết:
+  tiêm nhiễm, xử lý tệp/tài nguyên, crypto/bí mật, lộ dữ liệu.
+- **Lượt 2 — kiểm soát vắng mặt.** Một kiểm soát bị thiếu thì không có dòng code nào trông sai cả — chỉ tìm thấy khi chủ động hỏi.
+  Với mỗi điểm vào (entry point: route, handler, tool agent, job nền) và mỗi thao tác quan trọng (đổi trạng thái, trả dữ liệu,
+  tiêu tài nguyên, quyết định tin cậy), hỏi lần lượt: xác thực đâu, phân quyền đâu, lọc tenant đâu, chống CSRF/replay đâu,
+  giới hạn đầu vào/tốc độ/số lần thử đâu, kiểm trạng thái đã kết thúc/hết hạn đâu — và kiểm soát đó có **lệch** so với các
+  điểm vào ngang hàng không. Lượt này bắt lỗi vắng mặt và lệch đường (rule 12, 25, 26, 28, 30, 31 và file luật dự án).
+
+Cả hai lượt áp dụng như nhau khi soát trực tiếp trong phiên chính lẫn khi chia agent phụ — agent phụ nhận khu nào thì soát đủ hai lượt khu đó.
+
+**Ba pass tuỳ chọn theo rủi ro** — không bắt buộc mọi lần rà; bật khi điều kiện của nó xuất hiện, và ghi vào mục độ phủ
+là đã chạy hay đã bỏ qua vì sao:
+
+- **Entry-point outlier** (điểm vào lạc loài) — bật khi repo có nhiều điểm vào ngang hàng (route/handler/tool cùng một họ).
+  Xếp các điểm vào ngang hàng thành nhóm, lập bảng kiểm soát từng điểm (xác thực, phân quyền, lọc tenant, giới hạn đầu vào),
+  rồi tìm điểm **thiếu kiểm soát mà cả nhóm đều có**. Lỗi vắng mặt đơn lẻ khó thấy khi đọc từng handler; đặt cạnh hàng ngang
+  thì nó tự lộ. Đây là dạng hệ thống hoá của rule 26 (phân quyền lệch đường).
+- **Variant search** (tìm biến thể) — bật ngay khi có một finding từ MEDIUM trở lên. Cùng nguyên nhân gốc hiếm khi chỉ ở một chỗ:
+  lấy mẫu lỗi vừa tìm được (hàm dùng sai, kiểm tra thiếu, sink không làm sạch) quét toàn repo tìm anh em của nó, mỗi biến thể
+  là một finding riêng hoặc một dòng "đã kiểm, không có biến thể" trong báo cáo.
+- **History lens** (nhìn qua lịch sử) — bật khi repo có lịch sử vá bảo mật (commit/PR sửa lỗ hổng cũ). Đọc bản vá cũ để hiểu
+  nguyên nhân gốc, rồi hỏi: nguyên nhân đó còn sống ở đâu nữa không, bản vá có vá một đường trong khi đường song song còn hở
+  không. Lịch sử vá là bản đồ chỉ chỗ code từng yếu — rẻ hơn soát mù.
 
 Mẫu tìm kiếm trong từng file rule chỉ là **gợi ý để tìm ứng viên**, không phải lệnh chạy nguyên văn và không phải bằng chứng.
 
@@ -174,15 +209,49 @@ Mỗi finding, dù ở báo cáo cuối hay ở đầu ra trung gian của agent
 - `issue_summary` — một dòng: kẻ tấn công làm gì và lấy được gì (không chép giá trị secret vào đây);
 - `fix_summary` — một dòng hướng sửa.
 
+**Checker độc lập cho finding mức cao.** Finding **CRITICAL/HIGH bắt buộc** qua một checker — một agent tươi riêng,
+không phải agent đã tìm ra finding tự kiểm lại mình. Gom tối đa **10 finding cho một checker** để vừa trần điều phối của nhà;
+MEDIUM/LOW qua checker khi còn suất, không bắt buộc. Checker chỉ đọc code và làm đúng trình tự:
+
+1. Viết năm sự thật trước khi phán, mỗi sự thật một câu ngắn: **ai kiểm soát đầu vào** và hệ tin họ tới đâu;
+   **trước đó họ đã làm được gì** bằng đường thiết kế cho sẵn (kể cả quyền qua cấu hình/CI/plugin mà họ kiểm soát);
+   **lỗi này cho thêm gì** so với cái đã có (ghi "không thêm gì" nếu đúng vậy); **bán kính** chạm dữ liệu của ai
+   (tenant khác / người dùng khác cùng tenant / chỉ của chính kẻ tấn công / không ai); **điều kiện tiên quyết** là gì.
+2. Rồi mới đi tìm sự thật bác bỏ: kiểm soát thực ra có tồn tại ở chỗ khác, đường đi không tới được sink,
+   phía kiểm soát đầu vào vốn đã được tin cho kết quả đó, hành vi là chủ đích đã ghi thành văn bản.
+3. Phán một trong năm: **confirmed** (khai thác được ngay, mọi bước đọc được trong code) · **primitive**
+   (điểm yếu thật, cần thêm lỗi khác — ghi "cần thêm / cho được") · **refuted** (kiểm soát chặn được hoặc tiền đề sai —
+   dẫn file:dòng) · **not-security** (hành vi thật nhưng không có hệ quả bảo mật) · **unclear** (bước quyết định nằm ở code
+   không đọc được — nêu tên bước đó). Finding có điều kiện thì checker phán thêm sự thật ngoài repo có khả thi không.
+4. Chấm lại mức theo "cho thêm gì + bán kính + điều kiện tiên quyết", kể cả khi khác mức người tìm đã ghi.
+
+Checker **không tự sửa, không xoá finding** — chỉ xác nhận hoặc bác kèm bằng chứng file:dòng; agent chính giữ nguyên finding gốc
+và ghi verdict của checker cạnh nó. Một `refuted` sai sẽ giấu mất một lỗi thật, nên finding bị bác vẫn vào báo cáo ở mục riêng
+(một dòng + lý do) để người đọc tự kiểm tra chính checker. `unclear` ở lại danh sách finding, đánh dấu rõ, không chuyển sang
+mục sự thật chờ chủ repo. Primitive rời danh sách chính sang mục Primitive; khi có từ hai primitive trở lên, chạy lượt nối chuỗi
+theo phuong-phap §3.6 trước khi chốt báo cáo.
+
 **Bước 7 — Báo cáo.** Theo mẫu rút gọn ở `references/phuong-phap.md`:
 
 - Đầu báo cáo ghi phạm vi, số file, ngôn ngữ, chế độ, file luật dự án (nếu có).
 - Kết luận FAIL/WARN/PASS.
 - Finding CRITICAL trình bày đầy đủ (mô tả, vì sao nguy hiểm, kịch bản khai thác, hướng sửa); HIGH trình bày vừa; MEDIUM/LOW dạng bảng gọn.
+  Finding có điều kiện đánh dấu rõ kèm dòng "Đứng vững nếu: …"; chuỗi tấn công trình bày như một finding với các mắt xích theo thứ tự.
+- **Primitive** tách mục riêng dạng bảng: vị trí, cần thêm gì, cho được gì. Primitive không tính vào kết luận FAIL/WARN/PASS —
+  nhưng chuỗi nối được từ primitive thì là finding và tính như thường.
+- **Sự thật chờ chủ repo** (khi có): câu hỏi chỉ chủ repo trả lời được, gồm sự thật ngoài repo của từng finding có điều kiện.
+- **Bị bác / không phải lỗi bảo mật** (khi có checker): mỗi finding một dòng kèm lý do và bằng chứng — để người đọc kiểm tra chính checker.
 - Hardening note tách riêng, tối đa vài dòng.
 - **Mục độ phủ là bắt buộc** — số file đọc kỹ / chỉ grep qua / bỏ qua, rule nào không nạp và vì sao — để người đọc biết phần nào chưa được soát kỹ.
 - Kèm tóm tắt dạng JSON rút gọn ở cuối để đối chiếu số đếm (tổng finding theo mức phải khớp thân báo cáo).
 - Báo cáo lưu thành file trong thư mục báo cáo của dự án (ví dụ `security-reports/`), không để lẫn vào code.
+
+**Bước 8 — Ghi baseline cho lần rà sau (khi rà toàn repo hoặc khoảng commit lớn).**
+Chạy `scripts/baseline.py create` trên phạm vi vừa rà, kèm danh sách finding của báo cáo này, lưu baseline cạnh báo cáo
+(ngoài cây được rà). Lần rà sau chạy `check` để chỉ đọc kỹ phần đã đổi và không báo lại lỗi cũ — chi tiết và giới hạn
+ở `references/baseline-audit-tang-dan.md`. Rà một diff/branch mà đã có baseline thì lỗi đã biết diff không chạm tới
+không chặn cổng rà; lỗi diff giới thiệu hoặc lỗi cũ diff làm nặng thêm vẫn báo như thường. Baseline là sổ sách:
+file không đổi không có nghĩa là an toàn, và định kỳ vẫn cần rà toàn repo mới.
 
 ## Tra CVE cho thư viện (tuỳ chọn — mặc định TẮT)
 
@@ -227,3 +296,11 @@ Muốn kết luận CVE thì phải tra cứu thật theo mục này; chưa tra 
 - **Nhầm đối tượng sang cấu hình hệ agent** — file chỉ dẫn/skill/connector của chính Muse thuộc `security-scan`; skill này chỉ rà mã nguồn ứng dụng.
   Ngược lại, đừng mang checklist nông của `ai-code-debt` ra thay bộ rule ở đây khi việc là rà bảo mật thuần.
 - **Đề xuất dùng cơ chế tự sửa/tự chạy test của bản gốc cho tiện** — bản thích nghi không có hai cơ chế đó; sửa code là việc của quy trình riêng có người duyệt.
+- **Hạ primitive xuống hardening note cho gọn báo cáo** — điểm yếu cần thêm một lỗi nữa mới khai thác được chính là "bước hai của kẻ tấn công";
+  nó có mục riêng kèm "cần thêm / cho được", và từ hai primitive trở lên là phải thử nối chuỗi trước khi chốt.
+- **Checker tự sửa hoặc xoá finding** — checker chỉ xác nhận/bác kèm bằng chứng file:dòng; finding bị bác vẫn nằm trong báo cáo ở mục riêng,
+  vì một lần bác sai sẽ giấu mất lỗi thật. Tự kiểm finding của chính mình cũng không tính là checker — phải là agent tươi riêng.
+- **Soát một lượt rồi thôi** — lượt code-đang-có không nhìn thấy kiểm soát vắng mặt; thiếu lượt 2 là bỏ sót đúng họ lỗi quyền/trạng thái đắt nhất.
+- **Tin baseline như một phán quyết** — baseline chỉ nói file nào đã đổi và lỗi nào đã biết; file không đổi vẫn có thể chứa lỗi
+  lần rà đầu sót, và finding đã biết bị thay đổi làm nặng thêm vẫn phải báo lại. Audit tăng dần tiết kiệm công đọc,
+  không tiết kiệm trách nhiệm kết luận.

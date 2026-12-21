@@ -2,13 +2,13 @@
 
 **Ngôn ngữ:** [English](README.md) · Tiếng Việt
 
-Một thư viện tuyển chọn gồm **75 skill** cho các công cụ lập trình và agent AI — Claude Code, Google Antigravity và Codex — đóng gói dưới dạng Agent Skill tự chứa (định dạng mở `SKILL.md`): mỗi skill là một thư mục mà agent nạp khi cần, gồm quy trình ra quyết định, tài liệu tham chiếu theo lĩnh vực, biểu mẫu và — ở những chỗ phù hợp — các bài kiểm tra hành vi (evals).
+Một thư viện tuyển chọn gồm **76 skill** cho các công cụ lập trình và agent AI — Claude Code, Google Antigravity và Codex — đóng gói dưới dạng Agent Skill tự chứa (định dạng mở `SKILL.md`): mỗi skill là một thư mục mà agent nạp khi cần, gồm quy trình ra quyết định, tài liệu tham chiếu theo lĩnh vực, biểu mẫu và — ở những chỗ phù hợp — các bài kiểm tra hành vi (evals).
 
 Skill được chia thành sáu nhóm:
 
 | Nhóm | Số skill | Nội dung |
 |---|---:|---|
-| software-engineering | 14 | Chuẩn kiến trúc và kỷ luật ra quyết định cho coding agent, review mã, thiết kế codebase, TDD, dọn nợ kỹ thuật, đảo ngược mã nguồn |
+| software-engineering | 15 | Chuẩn kiến trúc và kỷ luật ra quyết định cho coding agent, review mã, thiết kế codebase, TDD, dọn nợ kỹ thuật, đảo ngược mã nguồn |
 | quality-verification | 8 | Săn lỗi, chẩn đoán bug, kiểm chứng tuyên bố, kiểm chứng theo thuộc tính, chấm hai người độc lập |
 | security-governance | 10 | Quét bảo mật và review bảo mật mã, gia cố agent, rà soát phụ thuộc, quản trị skill |
 | video-media | 13 | Đạo diễn video AI, làm phim bằng code, tự động hoá quảng cáo sản phẩm, giọng nói và phát âm tiếng Việt, pipeline media |
