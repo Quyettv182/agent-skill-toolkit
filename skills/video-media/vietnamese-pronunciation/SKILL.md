@@ -1,3 +1,7 @@
+---
+name: "vietnamese-pronunciation"
+description: "Chuẩn hoá cách đọc trước khi gửi lời tiếng Việt sang bất kỳ engine TTS nào: đổi từ tiếng Anh, tên riêng và chữ viết tắt sang cách người Việt thật sự đọc theo từ điển ba lớp (dựng sẵn khoảng 200 mục, AI sinh theo dự án, người dùng ghi đè), đọc số/ngày/giờ thành chữ theo quy tắc tiếng Việt, rồi gộp mốc thời gian của bản đã phiên âm về đúng từng từ của lời gốc để phụ đề và timeline vẫn dùng chữ gốc. Dùng bất cứ khi nào một pipeline của nhà sắp đọc lời tiếng Việt có lẫn từ tiếng Anh, tên riêng, chữ viết tắt hoặc số — giọng Kokoro của code-filmmaking, Piper của editor nhà, hay giọng đám mây — trừ giọng tự đọc đúng tiếng Anh (khi đó chỉ áp từ điển người dùng và phần đọc số)"
+---
 # Phát âm tiếng Việt cho TTS (lớp phiên âm trước khi đọc)
 
 > **Credits:** lớp phát âm tiếng Việt trong app stickman-video-studio của duykhanhit (`app/backend/tts/pronounce.py` + `app/backend/core/pronounce_ai.py`), repo duykhanhit/stickman-video-studio, bản ghim commit `ed3e172f` · MIT (Copyright (c) 2026 Duy Khánh)

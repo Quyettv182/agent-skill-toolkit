@@ -1,3 +1,7 @@
+---
+name: "screenwriting"
+description: "Viết và sửa kịch bản có cốt truyện cho video — phim ngắn tập, phim ngắn, series và video kể chuyện. Chắt lọc từ ba bộ biên kịch thắng vòng đấu mù của danh mục short-drama — danh sách cấm chống văn mùi AI và kỷ luật tự kiểm trước khi giao của Shanyin, thiết kế kỳ vọng khán giả và điểm treo cuối tập có gieo có trả của Emma, cùng bài kiểm tra giá trị cảnh của McKee qua bộ thư viện jtydhr88. Gồm luật chỉ viết thứ máy quay quay được, đơn vị kịch tính là mục tiêu cộng trở ngại, lời thoại là hành động mang nghĩa ngầm, kỷ luật khoá phần cốt truyện đã chốt không tự ý đổi và không bịa dữ kiện, cùng bộ tự kiểm đầy đủ trước khi giao bản sạch."
+---
 # Viết kịch bản — nghề viết cho video có cốt truyện
 
 > **Credits:** Chắt lọc từ 3 bộ MIT — Shanyin-ai/shanyin-screenwriting-master · adoria111/emma-screenwriting-skills

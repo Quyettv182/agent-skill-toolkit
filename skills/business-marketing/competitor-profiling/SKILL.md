@@ -1,3 +1,7 @@
+---
+name: "competitor-profiling"
+description: "Xây và duy trì hồ sơ đối thủ có kỷ luật bằng chứng: phân loại đối thủ 3 tầng (trực tiếp, thay thế, kề phân khúc giá), mẫu hồ sơ thống nhất để so sánh được giữa các đối thủ, kỷ luật tách ba lớp Quan sát – Suy luận – Hàm ý trong từng nhận định, cấm gán động cơ cho đối thủ, lưu ảnh chụp dữ liệu gốc theo ngày và chu kỳ cập nhật định kỳ. Dùng khi cần biết đối thủ đang bán gì, giá bao nhiêu, mạnh ở đâu, khi phân tích một đối thủ cụ thể của doanh nghiệp mình, khi tìm khoảng trống thị trường chưa ai chiếm, hoặc khi một kết luận về đối thủ sắp được dùng công khai và cần kiểm tra có công bằng, có căn cứ không"
+---
 # Hồ sơ đối thủ
 
 > **Credits:** coreyhaines31/marketingskills — skill `competitor-profiling` + minhnv0807/ai-business-skills — skill `08-nghien-cuu-doi-thu` · MIT
@@ -193,7 +197,7 @@ Các dòng LOCAL (rating, tổng review, nhịp, lời hứa quảng cáo) cũng
 - Số liệu sàn hiển thị (lượt bán, follower) là con số sàn chọn cho xem, có độ trễ và làm tròn — dùng để so sánh tương đối giữa các đối thủ tại cùng thời điểm, không dùng như số tuyệt đối.
 - Hồ sơ chỉ đúng tại ngày chụp. Mọi trích dẫn ra ngoài (đề xuất chiến lược, tài liệu) phải kèm ngày của hồ sơ; hồ sơ quá một chu kỳ cập nhật thì coi là cũ và phải rà lại trước khi dùng cho quyết định lớn.
 - Quảng cáo quan sát được chỉ là phần công khai: không thấy được nhắm mục tiêu, ngân sách thật, tỉ lệ chuyển đổi của đối thủ. Mọi suy luận từ quảng cáo đều ở mức Suy luận, không lên mức Quan sát.
-- Phân tích đối thủ không tự nó là chiến lược: hồ sơ tốt cho ra khoảng trống và câu hỏi; quyết định chiếm khoảng trống nào thuộc về `go_to_market` và `product-marketing`.
+- Phân tích đối thủ không tự nó là chiến lược: hồ sơ tốt cho ra khoảng trống và câu hỏi; quyết định chiếm khoảng trống nào thuộc về `go-to-market` và `product-marketing`.
 - AD RECON kế thừa giới hạn của quảng cáo công khai: độ bền 90+ ngày là suy luận làm việc về hiệu quả, không phải số đo; không thấy quảng cáo không có nghĩa là họ không chạy (có thể chạy ở bề mặt mình không tra được) — ghi đúng lớp như mọi nhận định khác.
 - Kết quả map pack trong chế độ LOCAL phụ thuộc vị trí và thời điểm tìm: hồ sơ phải ghi đã tìm từ đâu, khi nào; so sánh giữa hai kỳ chỉ có nghĩa khi điều kiện tìm gần như nhau.
 

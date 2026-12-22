@@ -1,3 +1,7 @@
+---
+name: "mcp-dependency-review"
+description: "Rà soát tĩnh các cấu hình MCP để tìm tham chiếu gói và ảnh chứa không được ghim phiên bản chính xác, khiến mã chạy thật có thể khác mã đã duyệt; chỉ đọc cấu hình như văn bản, tuyệt đối không chạy thử bất kỳ máy chủ MCP nào trong lúc rà"
+---
 # Rà cấu hình MCP: tìm tham chiếu gói trôi
 
 > **Credits:** affaan-m/everything-claude-code — skill `mcp-dependency-review` · MIT

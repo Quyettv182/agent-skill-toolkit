@@ -1,3 +1,7 @@
+---
+name: "ai-code-debt"
+description: "Quét, phân loại và sửa các lỗi và nợ kỹ thuật điển hình trong code do AI sinh ra trước khi dùng thật, dùng bộ khung và template đã kiểm chứng đóng gói trong skill."
+---
 # Gỡ nợ kỹ thuật cho code do AI sinh
 
 > **Credits:** Tự xây 2026-11-02 · Bộ khung gỡ nợ (PLAYBOOK, CHECKLIST, 7 template, test) đóng gói trong `framework/` của skill

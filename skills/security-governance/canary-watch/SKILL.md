@@ -1,3 +1,7 @@
+---
+name: "canary-watch"
+description: "Theo dõi một địa chỉ web sau khi phát hành, gộp bản mới hoặc nâng cấp phụ thuộc; kiểm tra trạng thái HTTP, lỗi console, tài nguyên tĩnh, phần tử nội dung cốt lõi và hiệu năng so với mốc nền đã đo trước, theo ba chế độ kiểm nhanh, trực liên tục và so sánh hai môi trường"
+---
 # Theo dõi trang sau phát hành
 
 > **Credits:** affaan-m/everything-claude-code — skill `canary-watch` · MIT

@@ -1,3 +1,7 @@
+---
+name: "creative"
+description: "Sản xuất tài sản quảng cáo bằng nghề làm quảng cáo đã kiểm chứng từ quảng cáo thật đang chạy: thư viện 21 định dạng quảng cáo và 12 mẫu mở đầu video, ngữ pháp quay 8 lớp cho video sinh bằng AI, vòng kiểm tra chất lượng chống 'văn AI' (ảnh/video trông giả, rẻ tiền) sau mỗi lần sinh, khoá phong cách xuyên suốt chiến dịch, kỷ luật phân tầng chi phí sản xuất (tự quay điện thoại / AI sinh / thuê ngoài) và danh mục tài sản (manifest) truy vết được về đúng ô test. Dùng khi cần làm, sửa, lên kế hoạch hoặc sản xuất hàng loạt ảnh/video quảng cáo cho một sản phẩm hay chiến dịch, chọn định dạng và câu mở đầu cho quảng cáo, hoặc biến một quảng cáo thắng thành các biến thể mới"
+---
 # Sản xuất quảng cáo (creative)
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `creative` (chỉ phần craft: thư viện định dạng, mẫu mở đầu, ngữ pháp quay, QA) · MIT

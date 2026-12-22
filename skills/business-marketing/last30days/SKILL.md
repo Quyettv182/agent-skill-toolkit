@@ -1,3 +1,7 @@
+---
+name: "last30days"
+description: "Đo xung nhịp cộng đồng về một chủ đề trong đúng 30 ngày qua bằng bằng chứng công khai: phân tích ý định và né bẫy từ khoá trước khi tìm, phân giải đúng thực thể, lập kế hoạch truy vấn rồi quạt nguồn bằng social.search, browser.search, browser.deep_research và Hyperbrowser (chỉ nguồn không cần đăng nhập), chấm bằng chứng theo tín hiệu tương tác đọc được và tự khai phần không đọc được, khử trùng và gom cụm theo câu chuyện, tổng hợp có trích dẫn kèm mục khai phần thiếu; kèm chế độ so sánh đối xứng nhiều thực thể, chế độ gợi ý chấm theo chất lượng tín hiệu thay vì số lần nhắc, và hai chế độ tín hiệu của đối thủ là tuyển dụng và bằng sáng chế đọc từ nguồn công khai. Dùng khi cần biết cộng đồng đang nói gì về một sản phẩm, công nghệ, thương hiệu hay đối thủ trong tháng qua, khi cần so sánh nhanh hai ba lựa chọn theo tiếng nói cộng đồng gần đây, hoặc khi muốn đọc ý đồ chiến lược của một công ty qua tin tuyển dụng và hồ sơ sáng chế mới công bố"
+---
 # Xung nhịp 30 ngày
 
 > **Credits:** mvanhorn/last30days-skill (chỉ tầng phương pháp luận trong `skills/last30days/references/` + luật đầu ra của SKILL.md gốc; engine, tầng cookie/credential, hook và hosted bị cắt toàn bộ) · MIT
@@ -53,7 +57,7 @@ Không dùng khi:
   chủ đề, không nhất thiết là người mua hàng.
 - Cần biến bằng chứng thành quyết định ra mắt, chọn thị trường hay thông
   điệp: skill này là lớp bằng chứng đầu vào; quyết định thuộc về
-  `go_to_market` (và `product-marketing`).
+  `go-to-market` (và `product-marketing`).
 - Cần mổ nội dung của các creator đầu ngách trên một nền tảng để sản xuất
   nội dung theo: đó là chế độ pipeline creator trong `content-atomizer`
   (cửa sổ 90 ngày, đầu ra là kịch bản) — không phải báo cáo xung nhịp.

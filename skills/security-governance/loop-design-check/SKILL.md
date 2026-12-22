@@ -1,3 +1,7 @@
+---
+name: "loop-design-check"
+description: "Thiết kế một vòng lặp agent tự chạy cho đúng ngay từ đầu và rà một vòng lặp sẵn có theo năm kiểu hỏng điển hình; trọng tâm là mục tiêu mà máy phán định được, điều kiện biên chống gian lận thước đo, và giữ khâu phán quyết cuối cùng ở con người"
+---
 # Rà và thiết kế vòng lặp agent
 
 > **Credits:** affaan-m/everything-claude-code — skill `loop-design-check` · MIT

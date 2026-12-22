@@ -1,3 +1,7 @@
+---
+name: "prove-it"
+description: "Kỷ luật chốt mọi tuyên bố hoàn thành: trước khi nói xong, sửa xong, chạy được hay đạt, phải nêu tuyên bố thành một câu kiểm được, chạy kiểm chứng nhỏ nhất có thể chứng minh tuyên bố sai — luôn sau lần sửa cuối cùng — trình bằng chứng thật, khai đúng phạm vi đã kiểm (nếu là kiểm chứng hình thức thì nêu mức exhaustive, bounded hay sampled) và nói rõ phần chưa kiểm chứng được cùng thứ sẽ quyết định nó. Dùng trước mọi báo cáo hoàn thành, trước khi commit hay mở PR, và bất cứ khi nào sắp khẳng định một kết quả mà chưa có bằng chứng chạy thật sau lần sửa cuối cùng"
+---
 # Prove it — chứng minh trước khi nói xong
 
 > **Credits:** skill `prove-it` (standalone, v0.2.0) của DeadInternetStudios trong repo DeadInternetStudios/100x-engineer-skill, bản ghim v0.1.2 commit `66fed571` · MIT

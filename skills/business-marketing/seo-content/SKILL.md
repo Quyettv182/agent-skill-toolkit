@@ -1,3 +1,7 @@
+---
+name: "seo-content"
+description: "Thực thi nội dung SEO ở cấp một bài và một cụm chủ đề: nhận brief/từ khoá (thường từ chiến lược hub của growth-hub), lập bản đồ chủ đề và bản đồ phủ câu hỏi kèm hợp đồng lời hứa, đọc thực tế trang kết quả và bề mặt trả lời AI, rồi viết bài thắng cả hai bảng — có hạng trên Google và được các hệ AI trích dẫn — với kỷ luật bằng chứng (số liệu phải có nguồn, trải nghiệm phải là thật) và khâu soi dấu hiệu văn AI tiếng Việt. Dùng khi cần viết bài SEO từ một brief hoặc từ khoá, lập kế hoạch chủ đề cho blog/hub, hoặc làm mới một bài đã đăng đang mất hạng/mất trích dẫn"
+---
 # Thực thi SEO — từ brief đến bài thắng hai bảng
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `keyword-research` + skill `seo-content` · MIT

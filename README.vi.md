@@ -19,20 +19,53 @@ Skill được chia thành sáu nhóm:
 
 ## Cài đặt
 
-Script cài đặt là script sao chép thuần (không dùng mạng, không tải-và-chạy). Clone repo này, rồi chọn agent đích và phạm vi:
+Bộ cài chạy offline với Python 3.10 trở lên và thư viện chuẩn. Trên macOS,
+Linux hoặc Git Bash, chạy `./install.sh`. Trên Windows PowerShell, chạy
+`py -3 .\install.py` với cùng tham số.
 
 ```bash
-./install.sh                              # mọi skill, cho Claude Code + Antigravity + Codex (toàn cục)
-./install.sh claude                       # Claude Code     -> ~/.claude/skills
-./install.sh antigravity                  # Antigravity     -> ~/.gemini/config/skills (+ thư mục IDE cũ)
-./install.sh codex                        # Codex           -> ~/.codex/skills
-./install.sh codex --category design-ui   # chỉ một nhóm
-./install.sh claude --skill <name>        # chỉ một skill
-./install.sh --project /path/to/repo claude   # cài theo dự án
-./install.sh codex --category design-ui --dry-run   # chỉ in kế hoạch, không ghi gì
+./install.sh --list
+./install.sh codex --category design-ui --dry-run
+./install.sh claude --skill tdd --diff
+./install.sh all --project "./Dự án mẫu" --dest "codex=.custom/skills" --dry-run
 ```
 
-Khởi động lại agent (hoặc mở cuộc trò chuyện mới) sau khi cài. Skill tự kích hoạt khi có việc khớp, hoặc gọi trực tiếp theo tên.
+Chọn `claude`, `antigravity` (hoặc `agy`), `codex` hoặc `all` (mặc định).
+Có thể kết hợp `--category` và `--skill`.
+
+| Agent | Cài cho người dùng | Cài với `--project PATH` |
+|---|---|---|
+| Claude Code | `~/.claude/skills` | `PATH/.claude/skills` |
+| Antigravity | `~/.gemini/config/skills` và `~/.gemini/antigravity/skills` cho IDE cũ | `PATH/.agents/skills` |
+| Codex | `~/.agents/skills` | `PATH/.agents/skills` |
+
+`--legacy-codex-path` chọn đích Codex cũ `.codex/skills` hoặc
+`$CODEX_HOME/skills` nếu đã đặt biến này khi cài cho người dùng. Dùng
+`--dest AGENT=PATH` để chọn đích riêng cho từng agent. Đường dẫn tương đối
+tính từ `--project`, hoặc từ thư mục đang chạy lệnh khi cài cho người dùng.
+Đường dẫn nguồn luôn tính tương đối theo checkout.
+
+Skill cài đặt có tiền tố mặc định `q-toolkit-`. Dùng `--no-prefix` để giữ
+tên trong thư viện hoặc `--prefix demo-` để chọn tiền tố khác. Trường
+`name` trong skill đã cài khớp tên thư mục. Skill đã đổi tên thành
+`go-to-market` vẫn nhận tham số cũ `--skill go_to_market`.
+
+`--dry-run` liệt kê thay đổi theo tệp. `--diff` bật chế độ xem trước và
+hiển thị khác biệt của tệp UTF-8 tối đa 256 KiB. Bộ cài bỏ qua bản trùng
+khớp và dừng khi gặp xung đột. Dùng `--force` sau khi duyệt kế hoạch để sao
+lưu và thay thế các thư mục xung đột.
+
+Mỗi lượt cài có thay đổi in đường dẫn `receipt.json`. Giữ biên nhận cùng
+các thư mục giao dịch nằm cạnh những vị trí đã cài.
+
+```bash
+./install.sh --rollback "/duong-dan/receipt.json" --dry-run
+./install.sh --rollback "/duong-dan/receipt.json"
+```
+
+Rollback khôi phục bản cài trước đó và kiểm tra các chỉnh sửa cục bộ trước
+khi ghi vào thư mục skill. Khởi động lại agent hoặc mở phiên mới để nạp
+thay đổi.
 
 ## Bằng chứng chất lượng
 

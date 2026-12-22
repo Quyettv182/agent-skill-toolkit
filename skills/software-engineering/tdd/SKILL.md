@@ -1,3 +1,7 @@
+---
+name: "tdd"
+description: "Phát triển tính năng hoặc sửa bug theo TDD đúng cách: test kiểm hành vi qua giao diện công khai chứ không kiểm chi tiết triển khai, và đi theo lát cắt dọc từng viên đạn rạch (một test, một phần triển khai) thay vì viết hết test rồi mới viết hết code. Dùng khi người dùng muốn làm test-first, nhắc red-green-refactor, hoặc khi giao việc code cần tiêu chí nghiệm thu bằng test."
+---
 # Phát triển theo test (TDD lát cắt dọc)
 
 > **Credits:** Thích nghi từ skill `tdd` của Matt Pocock (MIT) trong kho VAS (huytran1120/vie-agentic-skills)

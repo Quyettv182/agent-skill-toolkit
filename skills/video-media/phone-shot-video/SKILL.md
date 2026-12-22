@@ -1,3 +1,7 @@
+---
+name: "phone-shot-video"
+description: "Làm cho video AI sinh trông như chính nhân vật tự quay bằng smartphone: khoá góc nhìn người thứ nhất tự cầm điện thoại ở khoảng cách cánh tay trong toàn clip (cấm camera bên thứ ba, chân máy, cú máy điện ảnh), cộng lỗi cố ý có kiểm soát (controlled imperfection gồm rung tay nhẹ, lệch khung nhỏ, autofocus săn nét, phơi sáng trôi, méo ống kính camera trước; cấm beauty filter và color grading điện ảnh), chỉ dùng âm thanh diegetic thuộc thế giới trong cảnh và cấm nhạc nền, nhịp GRWM (get-ready-with-me) 30 giây với các biến câu mở đầu, câu kết và locale cùng luật thoại một ngôn ngữ thuần, khối danh tính bằng ảnh tham chiếu (identity reference block) phân biệt rõ ảnh danh tính với ảnh khung mở cảnh, và checklist QC nghịch thường là chỉ quay lại khi take trông quá hoàn hảo. Dùng bất cứ khi nào cần video AI sinh kiểu tự quay bằng điện thoại, shot on a phone, selfie POV, vlog selfie, GRWM, nội dung UGC-style trông như người dùng tự quay, hoặc cần shot list cho một buổi quay điện thoại thật theo cùng nhịp; luôn kèm..."
+---
 # Phone-Shot Video — video AI sinh trông như tự quay bằng điện thoại
 
 > **Credits:** nanbada/muse-creative-skills (skill phone-shot-video) · MIT

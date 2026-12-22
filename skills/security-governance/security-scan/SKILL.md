@@ -1,3 +1,7 @@
+---
+name: "security-scan"
+description: "Rà soát bảo mật toàn bộ bề mặt cấu hình agent của chính người dùng như file chỉ dẫn, bộ skill tự chế, connector, hook và lịch chạy nền, tìm secret bị ghi cứng, chỉ dẫn tự chạy nguy hiểm, quyền quá rộng và mẫu tiêm nhiễm; làm bằng đọc và grep theo danh sách kiểm, không cài thêm công cụ ngoài"
+---
 # Quét an toàn cấu hình agent của chính mình
 
 > **Credits:** affaan-m/everything-claude-code — skill `security-scan` · MIT

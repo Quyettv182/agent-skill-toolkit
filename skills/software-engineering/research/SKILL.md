@@ -1,3 +1,7 @@
+---
+name: "research"
+description: "Điều tra một câu hỏi dựa trên nguồn gốc bậc một (tài liệu chính thức, source code, spec, API của chính chủ) thay vì bài viết kể lại, lần ngược mọi khẳng định về nguồn sở hữu nó, rồi ghi kết quả thành một file Markdown có trích dẫn nguồn cho từng khẳng định. Dùng khi người dùng thả một link/bài post và muốn biết 'nó nói gì, có đúng không, có ý nghĩa gì với tôi', hoặc khi một quyết định phụ thuộc vào sự thật cần kiểm chứng."
+---
 # Nghiên cứu từ nguồn gốc
 
 > **Credits:** Thích nghi từ skill `research` của Matt Pocock (MIT) trong kho VAS (huytran1120/vie-agentic-skills)

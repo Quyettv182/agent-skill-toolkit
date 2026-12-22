@@ -1,3 +1,7 @@
+---
+name: "rules-distill"
+description: "Quét toàn bộ bộ skill để rút các nguyên tắc xuyên suốt xuất hiện ở từ hai skill trở lên và chắt thành luật nhà, dưới dạng thêm vào, sửa lại, mở mục mới trong AGENTS.md hoặc các văn bản luật đứng; mọi ứng viên đều qua người dùng duyệt từng mục trước khi áp"
+---
 # Chắt nguyên tắc lặp lại từ skill thành luật nhà
 
 > **Credits:** affaan-m/everything-claude-code — skill `rules-distill` · MIT

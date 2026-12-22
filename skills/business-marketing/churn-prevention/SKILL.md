@@ -1,3 +1,7 @@
+---
+name: "churn-prevention"
+description: "Xây hệ thống giữ chân khách hàng chạy liên tục cho doanh nghiệp nhỏ Việt Nam: phân nhánh theo mô hình kinh doanh, bảng tín hiệu sắp mất khách đo bằng dữ liệu thật có (đơn hàng, tin nhắn, Zalo OA), mốc can thiệp trước khi mất, khảo sát lý do rời đi và bảng map lý do sang ưu đãi, chuỗi kéo lại hai kênh, kỷ luật ưu đãi và quy tắc đo trung thực. Dùng khi khách không quay lại, tỉ lệ mua lại thấp, muốn kéo khách cũ về, hoặc muốn thiết kế luồng giữ khách trước các dịp mua lặp lại như sinh nhật, kỷ niệm, lễ tết"
+---
 # Giữ chân khách hàng — hệ thống, không phải chiến dịch
 
 > **Credits:** minhnv0807/ai-business-skills — skill `69-giu-chan-khach-hang` + coreyhaines31/marketingskills — skill `churn-prevention` (hạt nhân khảo sát lý do rời) · MIT

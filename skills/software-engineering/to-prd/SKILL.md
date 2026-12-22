@@ -1,3 +1,7 @@
+---
+name: "to-prd"
+description: "Tổng hợp chính đoạn hội thoại đang diễn ra thành một PRD hoàn chỉnh theo mẫu chuẩn (vấn đề, giải pháp, user stories, quyết định triển khai, quyết định kiểm thử, ngoài phạm vi) và lưu thành file trong workspace dự án hoặc gói tài liệu của goal, không phỏng vấn lại người dùng. Dùng khi người dùng nói 'viết PRD', 'tổng hợp thành tài liệu yêu cầu' sau một hồi thảo luận."
+---
 # Chuyển đoạn hội thoại thành PRD
 
 > **Credits:** Thích nghi từ skill `to-prd` của Matt Pocock (MIT) trong kho VAS (huytran1120/vie-agentic-skills)

@@ -1,3 +1,7 @@
+---
+name: "domain-modeling"
+description: "Xây và giữ ngôn ngữ chung của một dự án: duy trì GLOSSARY — sổ thuật ngữ cập nhật tại chỗ ngay khi một thuật ngữ được chốt trong hội thoại — và mở ADR, bản ghi quyết định kiến trúc, chỉ khi quyết định đủ ba tiêu chí khó đảo ngược, gây ngạc nhiên nếu thiếu ngữ cảnh, và là kết quả của một đánh đổi thật. Dùng khi thảo luận thuật ngữ của dự án, khi một quyết định kiến trúc vừa được chốt, khi viết hoặc sửa sổ thuật ngữ, hoặc khi chạy skill grilling ở chế độ lưu vết"
+---
 # Mô hình miền: sổ thuật ngữ và bản ghi quyết định (domain-modeling)
 
 > **Credits:** mattpocock/skills — `domain-modeling` · MIT

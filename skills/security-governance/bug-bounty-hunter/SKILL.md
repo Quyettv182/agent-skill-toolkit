@@ -1,3 +1,7 @@
+---
+name: "bug-bounty-hunter"
+description: "Săn lỗ hổng bảo mật trên các chương trình bug bounty/disclosure công khai (HackerOne, Bugcrowd, Intigriti, YesWeHack) theo hiến chương bảo mật song nhiệm của nhà: cổng xác nhận engagement tường minh trước mọi phiên (loại engagement, bằng chứng phạm vi trích nguyên văn, danh sách tài sản được phép, duyệt của người dùng cho chương trình mới), khung phiên săn theo lớp lỗ hổng web/API, kỷ luật phạm vi mặc định cấm và cấm thắng khi chồng lấn, cổng xác thực 7 câu hỏi giết finding yếu trước khi viết báo cáo, kiểm chứng độc lập bằng PoC tái hiện được với nguyên tắc chỉ dùng request đọc khi kiểm chứng, kỷ luật vệ sinh bằng chứng và che thông tin nhạy cảm, mẫu báo cáo theo nền tảng kèm phân loại Bugcrowd VRT, và cổng nộp cứng không có chế độ nới — agent chỉ soạn nháp, người dùng duyệt mới nộp. Kèm thư viện tra cứu theo lớp lỗ hổng (IDOR, SSRF, XSS, SQLi, OAuth, GraphQL, race condition, logic nghiệp vụ…) chưng cất từ báo cáo bounty đã công khai. Dùng khi bắt đầu hoặc vận hành một phiên săn bounty, khi cần xác thực..."
+---
 # Săn bug bounty trong phạm vi chương trình
 
 > **Credits:** elementalsouls/Claude-BugHunter (commit 49cfc2aa8d) · mã MIT / nội dung CC BY 4.0

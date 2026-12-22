@@ -1,3 +1,7 @@
+---
+name: "regex-vs-llm-structured-text"
+description: "Khung quyết định và đường ống lai để bóc dữ liệu từ văn bản có cấu trúc lặp như nhãn hàng, hoá đơn, biểu mẫu, đề thi; luật khớp mẫu xử lý phần lớn trường hợp một cách rẻ và xác định, bộ chấm độ tin cậy chỉ đẩy phần ít còn lại lên model"
+---
 # Bóc dữ liệu có cấu trúc: luật cứng trước, model sau
 
 > **Credits:** affaan-m/everything-claude-code — skill `regex-vs-llm-structured-text` · MIT

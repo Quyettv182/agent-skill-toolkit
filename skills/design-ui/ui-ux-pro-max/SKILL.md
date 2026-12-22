@@ -1,3 +1,7 @@
+---
+name: "ui-ux-pro-max"
+description: "Trí tuệ thiết kế UI/UX để dựng trang web, landing page và giao diện sản phẩm trông chuyên nghiệp, có cá tính, tránh vẻ \"AI làm\": tra cứu cơ sở dữ liệu 80 phong cách UI, 74 cặp font, 194 hồ sơ sản phẩm kèm luật suy luận, 130 luật UX và mẫu cấu trúc landing theo loại sản phẩm/ngành; quy trình chọn hướng thiết kế tổng thể, tra bổ sung theo domain, và checklist chống-nhìn-AI trước khi giao. Dùng khi thiết kế mới, sửa hoặc rà soát giao diện web/app và cần quyết định về phong cách, chữ, bố cục, tương tác. Màu sắc chi tiết uỷ cho skill color-design."
+---
 # Thiết kế UI/UX chuyên nghiệp — trí tuệ thiết kế chống "nhìn AI"
 
 > **Credits:** Chắt lọc từ nextlevelbuilder/ui-ux-pro-max-skill (MIT)

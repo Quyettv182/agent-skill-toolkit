@@ -1,3 +1,7 @@
+---
+name: "agent-self-evaluation"
+description: "Sau một việc không nhỏ, agent dừng lại tự chấm đầu ra của chính mình theo năm trục chính xác, đầy đủ, rõ ràng, làm được ngay và gọn, với bằng chứng cụ thể cho mọi điểm dưới mức tối đa, rồi sửa ngay lỗi rẻ hoặc nêu rõ phần cần làm lại"
+---
 # Agent tự chấm đầu ra theo năm trục
 
 > **Credits:** affaan-m/everything-claude-code — skill `agent-self-evaluation` · MIT

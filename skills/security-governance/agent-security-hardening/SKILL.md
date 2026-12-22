@@ -1,3 +1,7 @@
+---
+name: "agent-security-hardening"
+description: "Làm cứng các biên mà một khung agent biến dữ liệu không tin cậy thành hành động trên file, mạng, bộ nhớ và công cụ; gồm lập bản đồ biên tin cậy, kiểm hợp lệ định danh và đường dẫn ngay tại điểm hành động, chứa truy cập file trong workspace, bảo vệ dữ liệu tạm và credential, và cổng kiểm chứng sáu hành vi trước khi gọi là đã làm cứng"
+---
 # Làm cứng bảo mật cho khung agent
 
 > **Credits:** affaan-m/everything-claude-code — skill `agent-security-hardening` · MIT

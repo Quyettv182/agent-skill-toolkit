@@ -1,3 +1,7 @@
+---
+name: "influencer-marketing"
+description: "Thiết kế chương trình hợp tác với KOC/creator bên ngoài ở cấp chương trình cho sản phẩm vật lý bán trên sàn Việt Nam: chọn vai trò trong phễu, tìm và thẩm định creator, neo giá theo chi phí trên mỗi kết quả đạt chuẩn, chọn mô hình trả phí, điều khoản quyền dùng lại nội dung cho quảng cáo, chấm điểm và quyết định hợp tác lại; kèm thiết kế chương trình khách giới thiệu khách với cơ cấu thưởng đặt cạnh giá trị vòng đời khách và cơ chế lan truyền gắn vào sản phẩm. Dùng khi muốn tìm KOC bán hàng, xây chương trình affiliate trên TikTok Shop/Shopee, hoặc muốn khách cũ tự mang khách mới tới"
+---
 # KOC, creator bên ngoài & chương trình giới thiệu — thiết kế ở cấp chương trình
 
 > **Credits:** coreyhaines31/marketingskills — skill `influencer-marketing` + skill `referrals` + minhnv0807/ai-business-skills — skill `75-hop-tac-koc-affiliate` · MIT

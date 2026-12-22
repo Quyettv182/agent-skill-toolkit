@@ -1,3 +1,7 @@
+---
+name: "pricing"
+description: "Đặt giá và sửa giá cho sản phẩm, dịch vụ và gói số: định giá theo giá trị cảm nhận thay vì cộng chi phí, chọn một trục phân tầng gói, dùng neo giá, gói mồi và combo, nghiên cứu mức giá khách sẵn sàng trả, và tăng giá có kiểm soát mà không làm mất khách tốt. Dùng khi cần định giá sản phẩm mới, khách chê đắt, đối thủ rẻ hơn nhiều, muốn chia gói, hoặc cân nhắc tăng hay giảm giá"
+---
 # Chiến lược giá
 
 > **Credits:** minhnv0807/ai-business-skills — skill `17-pricing-strategy` + coreyhaines31/marketingskills — skill `pricing` · MIT

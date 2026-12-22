@@ -1,3 +1,7 @@
+---
+name: "santa-method"
+description: "Kiểm chứng một đầu ra quan trọng bằng hai người chấm độc lập dùng chung một thang chấm, cả hai cùng đạt mới cho qua, không đạt thì sửa rồi chấm lại bằng người chấm mới, tối đa ba vòng rồi đưa lên người dùng quyết"
+---
 # Kiểm chứng đối kháng hai người chấm
 
 > **Credits:** affaan-m/everything-claude-code — skill `santa-method` · MIT

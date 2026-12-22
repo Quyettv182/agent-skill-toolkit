@@ -1,3 +1,7 @@
+---
+name: "direct-response-copy"
+description: "Viết copy bán hàng chuyển đổi — trang bán, trang đích, bài đăng bán hàng, quảng cáo, email, tiêu đề, nút kêu gọi hành động — bằng chính ngôn ngữ nguyên văn của khách, khớp với lời hứa của nguồn traffic đưa khách đến, và qua cổng kiểm chứng lời hứa (claim gate) thực thi ngay tại điểm viết: mọi câu chữ sắp đăng chỉ dùng sự kiện đã truy được về nguồn, ý mạnh chưa đủ sự kiện thì vào danh sách 'To make this true' thay vì lách cổng. Kèm ngữ pháp khối 8 việc của một trang bán, vòng chấm 7 chiều theo neo hiệu chuẩn và viết lại phần yếu, và chế độ chấm điểm một bản copy có sẵn. Dùng khi cần viết hoặc sửa copy để bán, chấm một bản copy, hoặc khi quảng cáo có người bấm mà không ra đơn/liên hệ"
+---
 # Copy bán hàng (direct-response)
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `direct-response-copy` · MIT

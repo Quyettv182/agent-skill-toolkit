@@ -1,3 +1,7 @@
+---
+name: "marketing-plan"
+description: "Lập kế hoạch marketing tổng thể cho một kỳ (quý, 6 tháng, 12 tháng): mục tiêu, phân khúc, kênh, ngân sách theo giai đoạn vòng đời, KPI ba kịch bản, ma trận rủi ro và lộ trình, theo khung SAVE kết hợp AARRR và rubric chấm hiện trạng 17 mục. Dùng khi người dùng nói lập kế hoạch marketing, marketing plan, chiến lược marketing cho kỳ tới, kế hoạch quý/năm, hoặc khi cần sắp xếp nhiều đầu việc marketing vào một ngân sách và đội ngũ cố định"
+---
 # Kế hoạch marketing theo kỳ
 
 > **Credits:** minhnv0807/ai-business-skills — skill `00-ke-hoach-mkt` · coreyhaines31/marketingskills — skill `marketing-plan`
