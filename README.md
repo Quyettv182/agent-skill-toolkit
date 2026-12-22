@@ -19,20 +19,52 @@ Skills are organised in six categories:
 
 ## Install
 
-The installer is a plain copy script (no network, no download-and-execute). Clone this repository, then pick a target agent and a scope:
+The offline installer uses Python 3.10 or later and the standard library.
+Use `./install.sh` on macOS, Linux or Git Bash. From Windows PowerShell,
+use `py -3 .\install.py` with the same options.
 
 ```bash
-./install.sh                              # all skills, for Claude Code + Antigravity + Codex (global)
-./install.sh claude                       # Claude Code     -> ~/.claude/skills
-./install.sh antigravity                  # Antigravity     -> ~/.gemini/config/skills (+ legacy IDE dir)
-./install.sh codex                        # Codex           -> ~/.codex/skills
-./install.sh codex --category design-ui   # one category only
-./install.sh claude --skill <name>        # a single skill
-./install.sh --project /path/to/repo claude   # per-project install
-./install.sh codex --category design-ui --dry-run   # print the plan, write nothing
+./install.sh --list
+./install.sh codex --category design-ui --dry-run
+./install.sh claude --skill tdd --diff
+./install.sh all --project "./Example Project" --dest "codex=.custom/skills" --dry-run
 ```
 
-Restart the agent (or open a new conversation) after installing. Skills activate automatically when a task matches, or can be invoked by name.
+Agents are `claude`, `antigravity` (alias `agy`), `codex`, and `all`
+(the default). You can combine `--category` and `--skill`.
+
+| Agent | User installation | With `--project PATH` |
+|---|---|---|
+| Claude Code | `~/.claude/skills` | `PATH/.claude/skills` |
+| Antigravity | `~/.gemini/config/skills` and the legacy IDE location `~/.gemini/antigravity/skills` | `PATH/.agents/skills` |
+| Codex | `~/.agents/skills` | `PATH/.agents/skills` |
+
+`--legacy-codex-path` selects the older `.codex/skills` location or
+`$CODEX_HOME/skills` for user installs when set. Override a selected agent's
+location with `--dest AGENT=PATH`. Relative overrides are resolved from
+`--project`, or from the current working directory for a user install.
+Source paths are always relative to the checkout.
+
+Installed names start with `q-toolkit-`. Use `--no-prefix` for catalog names
+or `--prefix demo-` for a different prefix. Each installed document's `name`
+matches its directory. The renamed `go-to-market` skill also accepts the older
+`--skill go_to_market` selector.
+
+`--dry-run` lists file changes. `--diff` implies dry-run and shows UTF-8 text
+changes for files up to 256 KiB. Existing identical skills are skipped.
+Conflicts stop the installation. After reviewing the plan, use `--force` to
+back up and replace conflicting directories.
+
+Each installation with changes prints a `receipt.json` path. Keep the receipt
+with the transaction directories alongside the installation locations.
+
+```bash
+./install.sh --rollback "/path/to/receipt.json" --dry-run
+./install.sh --rollback "/path/to/receipt.json"
+```
+
+Rollback restores the previous install and checks for local edits before
+changing skill files. Restart the agent or open a new session to load changes.
 
 ## Quality evidence
 

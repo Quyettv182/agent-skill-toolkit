@@ -1,3 +1,7 @@
+---
+name: "free-model-rotation"
+description: "Giữ các tuyến model miễn phí (free tier) khoẻ bằng một bảng thứ tự dùng ghim cứng (vai trò → lựa chọn 1/2/3 kèm trần ngân sách và cặp làm được/không làm được), 4 luật thay đổi đo bằng số (hỏng 2 tuần liên tiếp thì giáng, khai tử thì loại ngay, model mới phải qua catalog → smoke → bench 2 tuần mới thăng), bench vi mô 3 task cố định chấm khách quan hằng tuần, và khảo sát nguồn chính thống hằng tháng để nạp pool ứng viên; kèm checklist nhận model mới với cổng cứng kiểm điều khoản cho phép mục đích dùng. Dùng khi cần chọn tuyến free cho một việc, khi một tuyến free hay lỗi/hết quota hoặc bị khai tử, khi cân nhắc nhận một model miễn phí mới, hoặc khi lập/rà bảng thứ tự dùng model. Không lo giao việc theo dự án — tầng đó thuộc coding-agent-orchestrator."
+---
 # Free Model Rotation: giữ các tuyến model miễn phí khoẻ bằng thứ tự ghim và luật thay đổi đo được
 
 > **Credits:** tadshino/free-model-rotation-skill-for-ai-agents · MIT

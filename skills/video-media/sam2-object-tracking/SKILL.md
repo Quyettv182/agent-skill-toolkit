@@ -1,3 +1,7 @@
+---
+name: "sam2-object-tracking"
+description: "Sinh mask (mặt nạ — lớp đánh dấu vùng vật thể trong khung hình) bám theo vật thể qua video bằng SAM 2 bản ghim của Meta: chấm điểm/kéo khung ở một keyframe rồi để mô hình lan mask ra toàn đoạn clip, xuất dãy PNG mask theo từng vật thể kèm manifest truy vết. Dùng cho rotoscoping tự động (tách chủ thể khỏi nền theo từng khung hình) trong editor video như editor của nhà và pipeline phim vẽ bằng code. Chỉ là kỷ luật vận hành + script keo của nhà quanh thư viện ghim — chạy thật chỉ trong lượt thử cô lập được duyệt riêng."
+---
 # SAM 2 — sinh mask bám vật thể cho video
 
 > **Credits:** facebookresearch/sam2 (Apache-2.0)

@@ -1,3 +1,7 @@
+---
+name: "ffmpeg-skill"
+description: "Cắt, ghép, đổi khung hình (9:16, 16:9), gắn phụ đề, cân loudness và xuất bản video/audio bằng bộ script FFmpeg cục bộ đi kèm skill, theo quy trình kỷ luật: probe trước khi dựng, ưu tiên không nén lại, dựng thử bằng dry-run, kiểm đầu ra bằng số đo thật và nhìn frame trước khi báo xong. Dùng khi người dùng muốn sửa/ghép/xuất một file video hoặc audio, hoặc lắp ráp pipeline video (ví dụ ghép clip Flow với tiếng TTS thành video hoàn chỉnh)."
+---
 # Dựng video và audio bằng FFmpeg
 
 > **Credits:** Thích nghi từ `ffmpeg-skill` của kajisho5 (MIT) trong kho VAS, mang theo nguyên bộ 42 script

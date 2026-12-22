@@ -1,3 +1,7 @@
+---
+name: "handoff"
+description: "Nén đoạn hội thoại hiện tại thành một tài liệu bàn giao để một phiên làm việc hoặc một đoạn chat khác tiếp quản trơn tru: trạng thái đã kiểm chứng, việc còn dở, đường dẫn artifact, ranh giới được phép và bước tiếp theo cụ thể. Dùng khi người dùng muốn tách chủ đề sang đoạn chat phụ, chuyển việc giữa các phiên, hoặc nói 'bàn giao', 'handoff', 'tóm tắt để chat khác làm tiếp'."
+---
 # Bàn giao phiên làm việc (handoff)
 
 > **Credits:** Thích nghi từ skill `handoff` của Matt Pocock (MIT) trong kho VAS (huytran1120/vie-agentic-skills)

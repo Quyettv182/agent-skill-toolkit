@@ -1,3 +1,7 @@
+---
+name: "budget-planning"
+description: "Tính ngược từ mục tiêu doanh thu ra ngân sách quảng cáo rồi chia tiền đi đâu cho có kỷ luật: bộ công thức kinh tế đơn vị (CPL tối đa, ROAS hòa vốn, tỉ lệ LTV:CAC), bảng tính 3 kịch bản, phân bổ ngân sách theo bucket, kênh và giai đoạn với 10–15% dự phòng, và quy tắc tăng/cắt ngân sách bằng văn bản kèm ngưỡng DỪNG cho từng bước phễu. Dùng khi cần biết phải chi bao nhiêu để đạt mục tiêu doanh thu, CPL tối đa chịu được là bao nhiêu, ngân sách kỳ này chia kênh nào bao nhiêu, hay khi nào phải cắt một kênh đang đốt tiền"
+---
 # Kinh tế quảng cáo & ngân sách
 
 > **Credits:** minhnv0807/ai-business-skills — skill `10-tinh-kpi-nguoc` + `61-budget-planning` · MIT

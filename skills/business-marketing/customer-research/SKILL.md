@@ -1,3 +1,7 @@
+---
+name: "customer-research"
+description: "Tìm ra khách hàng thật sự nghĩ gì bằng bằng chứng, không bằng tưởng tượng: phân biệt người mua và người dùng (cấu trúc cốt lõi của ngành quà tặng, nơi người trả tiền khác người nhận), khung JTBD 3 tầng, quy trình đào ngôn ngữ nguyên văn của khách từ đánh giá và bình luận trên Shopee, TikTok, Facebook, thang độ tin cậy cho từng insight và phép kiểm chứng đúng–căng thẳng–dùng được. Dùng khi cần hiểu khách để định vị, viết nội dung, chọn tệp quảng cáo, hay khi sản phẩm chưa có đánh giá của chính mình và phải mổ đối thủ để suy ra khách"
+---
 # Insight khách hàng
 
 > **Credits:** minhnv0807/ai-business-skills — skill `09-insight-khach-hang` + coreyhaines31/marketingskills — skill `customer-research` · MIT
@@ -162,7 +166,7 @@ Câu bị nghi giả thì **gắn cờ "nghi seeding" kèm lý do ngay trong b�
 
 - Insight không có trích dẫn nguyên văn và nguồn cụ thể thì không được trình bày như kết luận — tối đa là giả thuyết chờ kiểm chứng.
 - Dữ liệu đào từ internet có thể bị "gieo": đánh giá thuê, bình luận seeding của đối thủ. Thấy mẫu bất thường (nhiều tài khoản nói giống hệt nhau) thì ghi nhận và hạ độ tin cậy, đừng nuốt trọn — dấu hiệu nhận diện cụ thể và cách gắn cờ nằm ở bộ lọc review giả trong mục 10.
-- Nghiên cứu này cho biết khách nghĩ gì và nói bằng từ gì; nó không đo được quy mô thị trường hay giá — đó là việc của `go_to_market` và `pricing`.
+- Nghiên cứu này cho biết khách nghĩ gì và nói bằng từ gì; nó không đo được quy mô thị trường hay giá — đó là việc của `go-to-market` và `pricing`.
 - Kết quả nghiên cứu mục theo thời gian: gắn ngày cho mọi báo cáo, và coi insight quá 12 tháng là cần rà lại trước khi dùng cho quyết định lớn.
 
 ## Điểm agent hay đoán sai

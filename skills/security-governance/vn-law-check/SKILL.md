@@ -1,3 +1,7 @@
+---
+name: "vn-law-check"
+description: "Rà soát sơ bộ tuân thủ pháp luật Việt Nam cho website, SaaS và sản phẩm số theo bộ checklist có căn cứ văn bản luật (bảo vệ dữ liệu cá nhân, thương mại điện tử, an ninh mạng, bảo vệ người tiêu dùng, quảng cáo, giao dịch điện tử, minh bạch AI), kèm soạn bản nháp chính sách bảo mật và sửa cách xin đồng ý; đầu ra chỉ là rà soát sơ bộ để biết việc cần sửa, không phải tư vấn pháp lý và không kết luận đã tuân thủ hay vi phạm"
+---
 # Rà soát tuân thủ pháp luật Việt Nam cho sản phẩm số
 
 > **Credits:** mhfed/vn-law-check (biến thể canonical) · MIT

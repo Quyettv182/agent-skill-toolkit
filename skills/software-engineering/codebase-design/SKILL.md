@@ -1,3 +1,7 @@
+---
+name: "codebase-design"
+description: "Lớp từ vựng và chuẩn thiết kế hình dạng module trong codebase: module sâu (bề mặt gọi đơn giản, phức tạp giấu bên trong), seam (điểm nối thay thế được), adapter, đòn bẩy và tính khu trú, kèm các phép kiểm được như phép thử xoá và 'một adapter là seam giả định, hai adapter mới là seam thật'. Dùng khi thiết kế giao diện của một module, quyết định seam đặt ở đâu, làm một cụm code nông thành sâu, thiết kế seam cho một hub công cụ (hợp đồng generator, khâu kiểm tra hai tầng), hoặc khi review và khảo sát kiến trúc cần một chuẩn thiết kế chung để tranh luận."
+---
 # codebase-design — Từ vựng thiết kế module sâu
 
 > **Credits:** mattpocock/skills — codebase-design · MIT

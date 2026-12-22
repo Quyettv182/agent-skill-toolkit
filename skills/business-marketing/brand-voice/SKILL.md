@@ -1,3 +1,7 @@
+---
+name: "brand-voice"
+description: "Dựng và duy trì hồ sơ giọng thương hiệu có bằng chứng kiểm chứng được: sáu chiều giọng, mỗi khẳng định về giọng đều trích được một exhibit (mẫu trích nguyên văn từ nội dung thật của thương hiệu) và phải qua bài kiểm dán-sang-đối-thủ. Gồm vòng kiểm giọng 3 vòng (viết thử, đối chiếu, sửa), chế độ dựng giọng nhanh từ 4 câu hỏi khi chưa có tư liệu, và kiểm tra trôi giọng cho nội dung đã đăng. Kèm danh sách dấu hiệu văn AI tiếng Việt xây mới dùng chung cho các skill nội dung. Dùng khi bắt đầu một dự án nội dung, khi bản thảo nghe chung chung hoặc 'như AI viết', khi nội dung phải đúng giọng một người/thương hiệu cụ thể, hoặc khi cần rà nội dung gần đây có còn đúng giọng không"
+---
 # Giọng thương hiệu
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `brand-voice` · MIT

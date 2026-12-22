@@ -1,3 +1,7 @@
+---
+name: "spec-review"
+description: "Audit một tài liệu thiết kế/đặc tả/README kỹ thuật đã viết xong bằng các reviewer subagent ngữ cảnh tươi (chỉ nhận tài liệu và danh sách đọc nền đã duyệt, không nhận lịch sử soạn thảo): stage Comprehension bắt buộc (reviewer đọc tài liệu trần và paraphrase lại để lộ chỗ hiểu lệch lặng lẽ), stage Critic theo vòng lặp finding có kỷ luật dừng, stage Implementation Readiness khi tài liệu có phần kế hoạch triển khai, và pha resolve phân loại từng finding thành CONTEST (bắt buộc trích bằng chứng reviewer đọc được) / ESCALATE / PROPOSE FIX / DECLINE trước khi người dùng duyệt sửa. Dùng khi một đặc tả cần audit trước khi triển khai hoặc trước khi giao tuyến điều phối. Không dùng cho đặc tả đang viết dở (đi grilling), đầu ra không phải tài liệu thiết kế (đi santa-method), code/diff (đi defect-discovery), hay đối chiếu tài liệu với code (đi drift-report)"
+---
 # Review đặc tả thiết kế bằng reviewer ngữ cảnh tươi (spec-review)
 
 > **Credits:** google/elephant-goldfish-model — các skill `egm-review`, `egm-review-loop`, `egm-resolve` (Google) · Apache-2.0

@@ -1,3 +1,7 @@
+---
+name: "site-audit"
+description: "Audit kiến trúc và kỹ thuật của một website đúng như các crawler (chương trình tự động của Google và các hệ AI) nhìn thấy nó: cấu trúc URL, robots.txt, sitemap, canonical, liên kết nội bộ, độ sâu trang, trang mồ côi, trang trùng lặp và mỏng, crawler AI bị chặn ở robots.txt hay ở CDN, tốc độ tải trang ở mức chẩn đoán, và dữ liệu cấu trúc/thực thể doanh nghiệp. Chỉ chẩn đoán, không tự sửa: đầu ra là danh sách 5–10 vấn đề xếp theo tác động kinh doanh kèm hướng sửa đề xuất và khai báo độ phủ trung thực (đã kiểm được gì, chưa kiểm được gì). Dùng khi trang không xuất hiện trên Google, khi cần kiểm tra crawler AI có vào được site không, rà soát kỹ thuật SEO trước/sau khi sửa site, hoặc kiểm tra lại sau đợt sửa xem vấn đề nào đã hết"
+---
 # Audit kỹ thuật site cho SEO — chẩn đoán như crawler nhìn thấy
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `site-audit` · MIT

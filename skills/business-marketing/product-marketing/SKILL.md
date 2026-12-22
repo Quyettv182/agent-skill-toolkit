@@ -1,3 +1,7 @@
+---
+name: "product-marketing"
+description: "Tạo và duy trì file bối cảnh nền của một sản phẩm — sản phẩm, khách hàng, định vị, đối thủ, bằng chứng, KPI — mà mọi skill marketing khác đọc trước khi làm việc, kèm phương pháp định vị Promise/Proof/Path và ma trận khác biệt. Dùng khi bắt đầu làm marketing cho một sản phẩm mới, khi AI chưa hiểu sản phẩm, khi cần chốt hoặc rà lại định vị, thông điệp cốt lõi, hoặc khi các đầu ra marketing bắt đầu lệch nhau vì thiếu một nguồn sự thật chung"
+---
 # Nền tảng định vị: file bối cảnh sản phẩm & định vị
 
 > **Credits:** coreyhaines31/marketingskills — skill `product-marketing` · minhnv0807/ai-business-skills — skill `product-marketing-context` và `58-positioning`

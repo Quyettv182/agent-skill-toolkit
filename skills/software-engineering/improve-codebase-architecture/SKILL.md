@@ -1,3 +1,7 @@
+---
+name: "improve-codebase-architecture"
+description: "Khảo sát kiến trúc định kỳ cho một codebase đang sống: tìm vùng nóng từ lịch sử commit (nơi sửa nhiều và sửa gần đây), đi thực địa ghi điểm ma sát, áp phép thử xoá, rồi trình các ứng viên tái cấu trúc thành một báo cáo có xếp hạng kèm lý do và rủi ro. Chỉ chạy khi người dùng gọi đích danh. Skill chỉ khảo sát và đề xuất, không tự tái cấu trúc; ứng viên được chọn phải qua vòng grilling để chốt trước khi làm. Dùng khi người dùng muốn rà soát kiến trúc một repo, hỏi 'codebase này nên tái cấu trúc chỗ nào', hoặc muốn một vòng khảo sát định kỳ cho các codebase đang sống của mình."
+---
 # improve-codebase-architecture — Khảo sát kiến trúc định kỳ
 
 > **Credits:** mattpocock/skills — improve-codebase-architecture · MIT

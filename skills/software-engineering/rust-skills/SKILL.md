@@ -1,6 +1,6 @@
 ---
-name: rust-skills
-description: Chẩn đoán, sửa, refactor và triển khai ứng dụng Rust — ownership/lifetime, error handling, async/concurrency, unsafe/FFI, hiệu năng, anti-pattern, quy ước clippy/rustfmt, Cargo/workspace/release. Dùng khi sửa app Rust đang có, gặp lỗi borrow checker, thiết kế crate mới hoặc đóng gói bản release.
+name: "rust-skills"
+description: "Chẩn đoán, sửa, refactor và triển khai ứng dụng Rust — ownership/lifetime, error handling, async/concurrency, unsafe/FFI, hiệu năng, anti-pattern, quy ước clippy/rustfmt, Cargo/workspace/release. Dùng khi sửa app Rust đang có, gặp lỗi borrow checker, thiết kế crate mới hoặc đóng gói bản release."
 ---
 
 # Rust Skills — sửa và triển khai ứng dụng Rust

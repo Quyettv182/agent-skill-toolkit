@@ -1,3 +1,7 @@
+---
+name: "video-ui-design"
+description: "Thiết kế giao diện cho ứng dụng tạo video bằng AI (gen video): màn hình nhập prompt và chọn phong cách, hàng đợi job tạo video, tiến độ render theo thời gian thực, xem trước và so sánh kết quả, timeline/storyboard, thư viện video đã tạo, đồng hồ credit và chi phí. Dựa trên các mẫu giao diện sản phẩm AI của AffectUI (46 item free MIT, phần Pro chỉ làm tài liệu tham chiếu), component hoạt hình của Rare UI và beUI cho bề mặt landing, và ExpoKit nếu app làm bằng Expo/React Native. Dùng khi người dùng muốn dựng hoặc thiết kế UI cho app tạo video AI, dashboard theo dõi job/agent, hoặc trang giới thiệu cho sản phẩm video AI. Không dùng cho website scrapbook (thuộc skill scrapbook-web-design), việc sản xuất phim bằng code (thuộc skill code-filmmaking) hay cắt ghép file video (thuộc skill ffmpeg-skill)."
+---
 # Làm giao diện app gen video AI
 
 > **Credits:** Chắt lọc từ phân tích 7 thư viện UI (AffectUI — chỉ phần free MIT; Rare UI, beUI, ExpoKit làm tham chiếu thiết kế) · Tạo 2026-11-09, bổ sung đặc tả scene 2026-11-16

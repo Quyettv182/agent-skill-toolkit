@@ -1,3 +1,7 @@
+---
+name: "code-review"
+description: "Review thay đổi code theo hai trục độc lập chạy song song bằng subagent: trục Chuẩn (code có đúng chuẩn mực đã ghi của repo và có mùi code Fowler không) và trục Spec (code có làm đúng phiếu việc/spec gốc không). Dùng khi người dùng muốn review một branch, một PR hoặc thay đổi từ một điểm cố định. Cũng chứa kỷ luật phía nhận code review: kiểm chứng từng phản hồi trước khi làm theo, cấm đồng ý lấy lệ — dùng khi chính mình hoặc worker của mình nhận phản hồi review và phải quyết định làm theo tới đâu."
+---
 # Review hai trục: Chuẩn và Spec
 
 > **Credits:** Thích nghi từ skill `code-review` của Matt Pocock (MIT) trong kho VAS (huytran1120/vie-agentic-skills)

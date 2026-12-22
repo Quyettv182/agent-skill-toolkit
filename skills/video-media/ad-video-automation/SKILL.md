@@ -1,3 +1,7 @@
+---
+name: "ad-video-automation"
+description: "Sản xuất video quảng cáo sản phẩm 15–20 giây khung dọc 9:16 bán hàng bằng pipeline 9 bước có 2 cổng duyệt người: nghiên cứu concept, soát concept bằng vai phản biện độc lập, viết ad copy và prompt từng block bằng vai copywriter của nhà, khoá danh tính sản phẩm bằng một ảnh hero duy nhất (hero image product lock — typography trên bao bì nướng sẵn trong ảnh, mọi block video tham chiếu ảnh hero theo image-to-video), sinh nháp rẻ bằng Veo 3.1 qua Google Flow để người dùng chọn block đạt rồi mới sinh final 1080p cho block đã duyệt, phủ overlay chữ/đồ hoạ bằng code và ghép hoàn chỉnh qua ffmpeg-skill ở −14 LUFS. Dùng khi cần làm quảng cáo sản phẩm bằng video AI sinh, video bán hàng dọc cho TikTok/Reels/Shorts, mẫu concept quảng cáo ảo cho thương hiệu (bắt buộc disclaimer mẫu concept AI), hoặc thử concept sản phẩm mới trước khi sản xuất thật; kèm luật cứng: khoá API trả phí không bao giờ được cấp hay tính tiền khi chưa có duyệt tường minh, và đầu sinh mặc định duy nhất là Veo 3.1 qua Flow bằng credit của chính..."
+---
 # Tự động hoá video quảng cáo sản phẩm (15–20 giây, dọc 9:16)
 
 > **Credits:** nanbada/muse-creative-skills (skill ad-video-automation) · MIT

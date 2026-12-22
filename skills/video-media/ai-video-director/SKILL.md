@@ -1,3 +1,7 @@
+---
+name: "ai-video-director"
+description: "Đạo diễn và sản xuất video bằng generator AI bên ngoài (mô hình sinh video như Veo qua Google Flow, Seedance, Kling, Runway, Pika): khung quy trình theo phase có cổng duyệt (phase-gate) từ ý tưởng, kịch bản tới storyboard và Creative Package, nghề viết prompt cho generator (prompt craft: ngữ pháp shot-brief 8 ô, prompt dạng JSON, negative prompt, image-to-video I2V, xử lý failure modes), ngôn ngữ camera và ánh sáng điện ảnh (cinematic direction: cỡ cảnh, góc máy, chuyển động máy, style lens), viết story và shot list, giữ nhất quán nhân vật qua nhiều cảnh (character consistency, asset registry, reference sheet), kỷ luật thoại và âm thanh, model adapters dịch prompt theo từng model, đầu sinh Flow/Veo, và QA kiểm chứng bằng frame sau khi sinh (frame verification, failure taxonomy). Dùng bất cứ khi nào cần lên kế hoạch, viết prompt, phân cảnh hay đạo diễn một video sẽ sinh bằng Veo, Flow, Seedance, Kling, Runway, Pika hay generator video AI tương tự; không dùng để render phim bằng code (việc của..."
+---
 # Đạo diễn video AI — lớp prompt/đạo diễn cho generator video bên ngoài
 
 > **Credits:** LuoJiangYong/muse-video-skill (MIT) + svenkatreddy/universal-video-skills (MIT, ghi công "Smarty") + masonmosen/muse-video-prompt-skill (MIT) — gộp 3 upstream, tên nhà tự đặt theo quyết định C1

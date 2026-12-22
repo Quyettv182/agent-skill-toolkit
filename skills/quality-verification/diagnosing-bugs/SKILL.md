@@ -1,3 +1,7 @@
+---
+name: "diagnosing-bugs"
+description: "Chẩn đoán một bug cụ thể đang sống theo vòng 6 pha có cổng cứng: dựng vòng phản hồi làm bug đỏ được một cách đáng tin, thu hẹp ca tái hiện, nêu giả thuyết bác bỏ được, đo đạc, sửa kèm test hồi quy, rồi dọn dẹp; chưa có vòng phản hồi đỏ được thì cấm sang pha sau. Dùng khi có một bug khó, lỗi chập chờn, hoặc hồi quy hiệu năng cần tìm nguyên nhân tận gốc — không dùng để quét nợ kỹ thuật nói chung, việc đó thuộc skill ai-code-debt"
+---
 # Chẩn đoán bug theo vòng có cổng (diagnosing-bugs)
 
 > **Credits:** mattpocock/skills — `diagnosing-bugs` · MIT

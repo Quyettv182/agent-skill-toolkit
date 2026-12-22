@@ -1,3 +1,7 @@
+---
+name: "offers"
+description: "Đóng gói lại thứ mình bán cho đáng mua hơn mà không phải giảm giá: chẩn đoán theo phương trình giá trị, xây ngăn xếp giá trị, quà tặng gắn với lý do khách từ chối thật, cam kết đảo ngược rủi ro và khan hiếm có thật. Dùng khi có người xem mà ít người mua, khách thấy đắt so với giá trị nhận được, hoặc cần đóng gói lại sản phẩm lõi, dịch vụ hay gói số trước khi ra mắt"
+---
 # Thiết kế gói chào hàng (offer)
 
 > **Credits:** minhnv0807/ai-business-skills — skill `31-offer-design` + coreyhaines31/marketingskills — skill `offers` · MIT

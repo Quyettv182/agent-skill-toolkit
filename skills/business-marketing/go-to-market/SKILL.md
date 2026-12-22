@@ -1,3 +1,7 @@
+---
+name: "go-to-market"
+description: "Xây kế hoạch đưa một sản phẩm, SKU hoặc dịch vụ mới ra thị trường: chọn thị trường đầu tiên bằng bảng chấm SOM 45 điểm, chốt thông điệp và kênh theo ba giai đoạn chuẩn bị – ra mắt – duy trì, đặt mốc kiểm tra và cổng quyết định làm tiếp hay dừng do một người ký duyệt. Dùng khi sắp ra mắt sản phẩm mới, vào thị trường mới, hoặc sản phẩm đã có mà chưa biết bán cho ai trước"
+---
 # Chiến lược đưa sản phẩm ra thị trường (go-to-market)
 
 > **Credits:** minhnv0807/ai-business-skills — skill `59-go-to-market` · MIT

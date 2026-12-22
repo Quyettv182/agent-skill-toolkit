@@ -1,3 +1,7 @@
+---
+name: "growth-hub"
+description: "Lập chiến lược tăng trưởng cho một hub gồm nhiều công cụ/generator miễn phí: chấm điểm chọn công cụ đáng làm bằng bảng 8 yếu tố có ngưỡng quyết rõ, và thiết kế hệ thống trang web theo mẫu (một mẫu trang nhân với một bộ dữ liệu) để hút lượt tìm kiếm tự nhiên, với thứ bậc dữ liệu độc quyền làm hào phòng thủ. Dùng khi cân nhắc làm generator/công cụ miễn phí nào cho hub, khi muốn mở rộng trang đích theo mẫu tìm kiếm, hoặc khi đánh giá một ý tưởng công cụ hút khách có đáng đầu tư không"
+---
 # Tăng trưởng cho hub — công cụ miễn phí làm kênh hút khách + trang theo mẫu
 
 > **Credits:** coreyhaines31/marketingskills — skill `free-tools` + skill `programmatic-seo` · MIT

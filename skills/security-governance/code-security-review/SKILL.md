@@ -1,3 +1,7 @@
+---
+name: "code-security-review"
+description: "Rà soát bảo mật mã nguồn ứng dụng web, SaaS và hệ có AI/MCP bằng bộ rule viết cho model lý luận theo luồng dữ liệu: dùng trước khi phát hành, khi review một PR lớn, hoặc khi build xong một module chạm tiền, quyền hay dữ liệu nhiều tenant; chỉ báo cáo và đề xuất hướng sửa, không tự sửa code"
+---
 # Rà soát bảo mật mã nguồn ứng dụng
 
 > **Credits:** tanviet12/vbsec — vbs-scan-security (biến thể canonical) · MIT

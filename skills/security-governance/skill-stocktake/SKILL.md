@@ -1,3 +1,7 @@
+---
+name: "skill-stocktake"
+description: "Kiểm kê định kỳ toàn bộ bộ skill tự chế theo hai chế độ quét nhanh phần vừa đổi và kiểm kê toàn bộ, chấm từng skill bằng agent phụ theo lô với các phán quyết giữ, cải thiện, cập nhật, gộp hoặc cho nghỉ kèm lý do tự chứa đủ để quyết định; mọi thao tác gộp và cho nghỉ đều chờ người dùng duyệt"
+---
 # Kiểm kê chất lượng bộ skill
 
 > **Credits:** affaan-m/everything-claude-code — skill `skill-stocktake` · MIT

@@ -1,3 +1,7 @@
+---
+name: "image-editing"
+description: "Retouch ảnh bằng code Python xác định (OpenCV/numpy) thay vì đẩy cho LLM tạo sinh: phân tích prompt retouch thành từng bước, phân loại bước nào thuần Python được, bước nào cần model phân đoạn local, bước nào thực chất là bịa nội dung. Preset có sẵn: cinematic emerald (grading xanh ngọc, sương mù thủ tục, tia nắng hình học, xoá phông bokeh theo độ sâu, bảo vệ tông da). Dùng khi người dùng đưa prompt chỉnh ảnh kiểu 'retouch / cinematic / fog / bokeh' hoặc muốn sửa ảnh mà phải giữ nguyên chủ thể, danh tính, bố cục."
+---
 # Chỉnh sửa ảnh bằng Python — không đẩy cho LLM tạo sinh
 
 > **Dấu nguồn:** Tự xây 2026-11-13 — pipeline Python cục bộ xác định (deterministic), không dùng mô hình tạo sinh

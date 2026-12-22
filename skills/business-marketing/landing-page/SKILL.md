@@ -1,3 +1,7 @@
+---
+name: "landing-page"
+description: "Thiết kế kiến trúc chuyển đổi cho landing page: chọn section theo loại offer và mức nhận thức của khách (giữ/cắt có lý do), kỷ luật khớp lời hứa giữa quảng cáo và màn hình đầu trang, kiểm tra 5 giây, ngân sách ma sát, quy trình teardown mổ một trang có sẵn thành kế hoạch sửa xếp theo đòn bẩy, và checklist màn hình đầu bản Việt Nam (nút Zalo/Messenger ngang hàng nút gọi, giá VND rõ). Khâu dựng trang thật trỏ sang hệ skill FE của nhà. Dùng khi cần lên kiến trúc cho một trang đích của quảng cáo/chiến dịch, khi quảng cáo có click mà không ra đơn hay liên hệ, khi cần mổ một landing page đang chạy không chuyển đổi, hoặc kiểm nhanh màn hình đầu của một trang trên điện thoại"
+---
 # Landing page — kiến trúc chuyển đổi, khớp lời hứa và teardown
 
 > **Credits:** boringmarketer/boring-marketing-skills — skill `landing-page` + `first-screen-check` (chỉ rút kiến trúc chuyển đổi, kỷ luật khớp lời hứa, teardown và checklist màn hình đầu; chuẩn build trang của bản gốc đã bỏ theo hồ sơ lọc) · MIT
