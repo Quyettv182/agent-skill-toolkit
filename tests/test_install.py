@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -41,8 +42,11 @@ class InstallerTests(unittest.TestCase):
     def run_cli(self, *args, expected=0, bash=False):
         interpreter = ["bash", "install.sh"] if bash else [sys.executable, "install.py"]
         command = [interpreter[0], str(self.checkout / interpreter[1]), *map(str, args)]
-        result = subprocess.run(command, cwd=self.base, env=self.env, capture_output=True,
-                                encoding="utf-8", check=False)
+        return self.run_command(command, cwd=self.base, env=self.env, expected=expected)
+
+    def run_command(self, command, *, cwd, env, expected=0):
+        result = subprocess.run(command, cwd=cwd, env=env, capture_output=True,
+                                encoding="utf-8", timeout=60, check=False)
         output = result.stdout + result.stderr
         self.assertEqual(result.returncode, expected, output)
         return output
@@ -111,7 +115,6 @@ class InstallerTests(unittest.TestCase):
         literal = self.skill("Writing", "literal", "# Literal\n", '|-\n  First\n  Second')
         self.codex()
         out = (self.root / "q-toolkit-long" / "SKILL.md").read_text(encoding="utf-8")
-        import json
         field = next(line for line in out.splitlines() if line.startswith("description: "))
         self.assertLessEqual(len(json.loads(field.split(": ", 1)[1])), 1024)
         self.assertTrue((long / "SKILL.md").read_text(encoding="utf-8").endswith("# Long\n"))
@@ -138,6 +141,29 @@ class InstallerTests(unittest.TestCase):
         previous = install.inventory(self.project)
         self.run_cli("--rollback", receipt, expected=1)
         self.assertEqual(install.inventory(self.project), previous)
+
+    def test_rollback_refuses_a_changed_backup_before_restoring_anything(self):
+        path = self.old_installation()
+        receipt = self.receipt(self.codex("--force"))
+        (receipt.parent / "old" / path.name / "local.txt").write_bytes(b"changed backup")
+        before = install.inventory(self.project)
+        out = self.run_cli("--rollback", receipt, expected=1)
+        self.assertIn("Installed files or backup changed", out)
+        self.assertEqual(install.inventory(self.project), before)
+
+    def test_rollback_restores_all_destinations_and_can_be_repeated(self):
+        original = self.old_installation()
+        before = install.inventory(original)
+        second = self.project / "second destination" / "q-toolkit-alpha"
+        receipt = self.receipt(self.codex("--skill", "alpha", "--force",
+                                         "--dest", "codex=.agents/skills",
+                                         "--dest", "codex=second destination"))
+        self.assertFalse((original / "local.txt").exists())
+        self.assertTrue((second / "SKILL.md").is_file())
+        self.run_cli("--rollback", receipt)
+        self.assertEqual(install.inventory(original), before)
+        self.assertFalse(second.exists())
+        self.assertIn("No changes to restore", self.run_cli("--rollback", receipt))
 
     def test_interrupted_install_is_restored(self):
         path = self.old_installation()
@@ -176,11 +202,93 @@ class InstallerTests(unittest.TestCase):
         self.codex("--no-prefix", "--skill", "beta")
         self.assertTrue((self.root / "beta").is_dir())
 
+    def test_codex_user_paths_and_skill_frontmatter(self):
+        custom_codex_home = self.base / "custom Codex home"
+        self.env["CODEX_HOME"] = str(custom_codex_home)
+        self.run_cli("codex", "--skill", "beta")
+        current = self.home / ".agents" / "skills" / "q-toolkit-beta" / "SKILL.md"
+        self.assertTrue(current.is_file())
+        self.assertFalse(custom_codex_home.exists())
+        self.assertFalse((self.home / ".codex").exists())
+
+        self.run_cli("codex", "--legacy-codex-path", "--no-prefix", "--skill", "beta")
+        custom = custom_codex_home / "skills" / "beta" / "SKILL.md"
+        del self.env["CODEX_HOME"]
+        self.run_cli("codex", "--legacy-codex-path", "--skill", "beta")
+        fallback = self.home / ".codex" / "skills" / "q-toolkit-beta" / "SKILL.md"
+
+        for document in (current, custom, fallback):
+            with self.subTest(path=document):
+                start, name, description, end, body = document.read_text(encoding="utf-8").splitlines()
+                self.assertEqual((start, end, body), ("---", "---", "# Beta"))
+                self.assertEqual(name, f'name: "{document.parent.name}"')
+                self.assertEqual(description, 'description: "Beta."')
+
+    def test_unicode_paths_and_contents_survive_install_and_rollback(self):
+        project = self.base / "Dự án tiếng Việt"
+        description = "Mô tả tiếng Việt: luyện từ vựng."
+        source = self.skill("Writing", "unicode", "# Từ vựng\r\n", json.dumps(description))
+        resource = "Bài tập tiếng Việt.txt"
+        contents = "Đọc và luyện tập.\r\n".encode("utf-8")
+        (source / resource).write_bytes(contents)
+        before = install.inventory(source)
+
+        out = self.run_cli("codex", "--project", project, "--skill", "unicode", "--diff")
+        self.assertIn(f'+description: "{description}"', out)
+        self.assertFalse(project.exists())
+        receipt = self.receipt(self.run_cli("codex", "--project", project, "--skill", "unicode"))
+        target = project / ".agents" / "skills" / "q-toolkit-unicode"
+        expected = f'---\r\nname: "q-toolkit-unicode"\r\ndescription: "{description}"\r\n---\r\n# Từ vựng\r\n'
+        self.assertEqual((target / "SKILL.md").read_bytes(), expected.encode("utf-8"))
+        self.assertEqual((target / resource).read_bytes(), contents)
+        self.assertTrue(receipt.is_file())
+        self.run_cli("--rollback", receipt)
+        self.assertFalse(target.exists())
+        self.assertEqual(install.inventory(source), before)
+
     def test_lock_blocks_concurrent_install(self):
         with install.lock_roots([self.root]):
             self.assertIn("Could not lock", self.codex(expected=1))
         self.assertFalse((self.root / "q-toolkit-alpha").exists())
         self.codex()
+
+    def test_lock_blocks_concurrent_rollback_across_destinations(self):
+        second = self.project / "second destination" / "skills"
+        receipt = self.receipt(self.codex("--skill", "alpha",
+                                         "--dest", "codex=.agents/skills",
+                                         "--dest", f"codex={second}"))
+        before = install.inventory(self.project)
+        with install.lock_roots([second]):
+            out = self.run_cli("--rollback", receipt, expected=1)
+            self.assertIn("Could not lock", out)
+        self.assertEqual(install.inventory(self.project), before)
+        self.run_cli("--rollback", receipt)
+        for root in (self.root, second):
+            self.assertFalse((root / "q-toolkit-alpha").exists())
+
+    @unittest.skipUnless(os.name == "nt", "Needs native Windows PowerShell")
+    def test_powershell_entry_installs_and_rolls_back(self):
+        for shell in ("powershell.exe", "pwsh.exe"):
+            with self.subTest(shell=shell):
+                project = self.base / f"Dự án {shell}"
+                command = [shell, "-NoLogo", "-NoProfile", "-NonInteractive", "-Command"]
+                utf8 = "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); "
+                env = self.env | {"INSTALLER_TEST_PROJECT": str(project)}
+                install_cmd = r"py -3 .\install.py codex --project $env:INSTALLER_TEST_PROJECT --skill beta"
+                rollback_cmd = r"py -3 .\install.py --rollback $env:INSTALLER_TEST_RECEIPT"
+                out = self.run_command(
+                    [*command, f"{utf8}{install_cmd}; exit $LASTEXITCODE"],
+                    cwd=self.checkout, env=env,
+                )
+                receipt = self.receipt(out)
+                target = project / ".agents" / "skills" / "q-toolkit-beta"
+                self.assertTrue((target / "SKILL.md").is_file())
+                self.assertTrue(receipt.is_file())
+                self.run_command(
+                    [*command, f"{utf8}{rollback_cmd}; exit $LASTEXITCODE"],
+                    cwd=self.checkout, env=env | {"INSTALLER_TEST_RECEIPT": str(receipt)},
+                )
+                self.assertFalse(target.exists())
 
     @unittest.skipUnless(os.name == "posix", "Needs POSIX links and shell")
     def test_bash_entry_and_symlink_safety(self):
