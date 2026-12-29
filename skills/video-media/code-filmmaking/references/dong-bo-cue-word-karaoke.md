@@ -283,26 +283,27 @@ Khi một dự án bật chế độ đồng bộ này, thứ tự ở bước P
 5. Kiểm ở self-check: mở vài thời điểm có cue và đối chiếu hình bắt đầu
    xuất hiện đúng từ đang đọc; xem một đoạn có karaoke ở tốc độ thật.
 
-## Khoảng trống tích hợp phải khai thẳng: nguồn mốc từ của nhà
+## Nguồn mốc từ của nhà: công cụ sản xuất word-timing
 
 Renderer của thư viện (Canvas qua Chrome headless, render từng frame)
 áp được toàn bộ cơ chế trên về nguyên tắc — tiến độ là hàm của thời gian
-khung, karaoke vẽ lên canvas như mọi phần tử khác. Nhưng có một khoảng
-trống thật: **engine giọng hiện tại của thư viện là Kokoro cục bộ, và
-Kokoro không trả mốc từng từ.** Muốn dùng cơ chế này, dự án phải chọn một
-trong hai đường, và cả hai là *việc tích hợp của dự án*, không phải thứ
-bản thích nghi này mang sẵn:
+khung, karaoke vẽ lên canvas như mọi phần tử khác. Engine giọng của nhà
+(Kokoro, VieNeu) không trả mốc từng từ, nên lớp mốc sinh bằng **căn từ
+ASR** (đường b): công cụ sản xuất `được lưu kèm trong thư viện cá nhân —
+faster-whisper base (SYSTRAN, MIT), CPU int8, offline, model ghim hash.
+Nhận audio + file kịch bản, xuất JSON đúng hợp đồng `voice.json` ở mục
+điều kiện tiên quyết (`words: [{t, d, w, matched}]`).
 
-- **(a) Ước lượng mốc từ khoảng lặng** trên audio Kokoro đã đọc (đường 3
-  ở mục điều kiện tiên quyết): sai lệch cỡ 0,06 giây, đủ cho cue mức cảnh
-  và karaoke.
-- **(b) Căn từ bằng ASR**: thư viện đã có Whisper ở khâu kiểm giọng sau
-  khi đọc — dùng lại nó để căn mốc từng từ là khả thi nhưng chưa ai làm
-  và chưa đo sai lệch trên giọng Kokoro của nhà.
+Kỷ luật chữ-theo-kịch-bản: chữ hiển thị lấy nguyên văn kịch bản, máy chỉ
+cho số giây; từ không khớp nhận dạng được nội suy giữa hai mốc neo kề
+(`matched: false`), phủ 100%. Số đo trên audio VieNeu 30,74 giây/140 từ
+(25/12/2026): RTF 0,24 trên VM yếu, khớp trực tiếp ~74%, mốc từng chữ
+lệch so model small trung bình 29 ms, lệch đầu câu ~0,09 s so khoảng
+lặng — đủ cho cue mức cảnh và karaoke, không đủ cho lip-sync. Vận hành:
+`được lưu kèm trong thư viện cá nhân
 
-Đặc tả cơ chế ở các mục trên đứng độc lập với lựa chọn này; đừng trình
-bày cơ chế như thể đã chạy được end-to-end trên thư viện khi mốc từ chưa
-có đường sinh.
+Đường dự phòng khi không chạy được ASR: ước lượng mốc từ khoảng lặng
+(đường 3 ở mục điều kiện tiên quyết), sai lệch cỡ 0,06 giây.
 
 ## Điểm agent hay đoán sai (của riêng reference này)
 

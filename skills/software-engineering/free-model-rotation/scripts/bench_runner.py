@@ -92,13 +92,13 @@ def call_route(route, prompt):
         if kind == "agy":
             cmd = ["agy", "-p", prompt, "--model", route["model"],
                    "--print-timeout", f"{CALL_TIMEOUT_S}s"]
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=CALL_TIMEOUT_S + 30)
+            r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=CALL_TIMEOUT_S + 30)
             out, err = r.stdout, r.stderr
         elif kind == "codex":
             with tempfile.NamedTemporaryFile("r+", suffix=".txt") as f:
                 cmd = ["codex", "exec", "--sandbox", "read-only",
                        "--skip-git-repo-check", "-o", f.name, prompt]
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=CALL_TIMEOUT_S + 30)
+                r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=CALL_TIMEOUT_S + 30)
                 f.seek(0)
                 out, err = f.read(), r.stderr
         else:
