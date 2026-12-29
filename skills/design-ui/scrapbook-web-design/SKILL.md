@@ -1,7 +1,8 @@
 ---
-name: "scrapbook-web-design"
+name: scrapbook-web-design
 description: "Thiết kế và dựng website, landing page hoặc trang thương hiệu cho mảng scrapbook, journaling và paper crafts với thẩm mỹ giấy và vẽ tay (kết cấu giấy, nét mực, sticker, băng washi) dựa trên hai thư viện React MIT là Looseleaf (123 component + 61 block gồm Checkout, Pricing, Notes) và Sketchbook UI. Dùng khi người dùng muốn làm website kênh bán riêng cho shop scrapbook, trang giới thiệu sản phẩm giấy, landing cho chiến dịch, hoặc bất kỳ trang web nào cần giao diện như một cuốn sổ tay vẽ tay. Không dùng cho giao diện app AI/video (thuộc skill video-ui-design) hay việc chọn màu thuần tuý (thuộc skill color-design)."
 ---
+
 # Làm website scrapbook phong cách sổ tay vẽ tay
 
 > **Credits:** Chắt lọc từ phân tích 7 thư viện UI (chính: Looseleaf và Sketchbook UI, đều MIT — chỉ phân tích từ xa, chưa tải về) · Tạo 2026-11-09
@@ -14,6 +15,7 @@ _Chắt lọc và thích nghi cho Muse từ hai thư viện React mã nguồn m�
 - Landing page cho một bộ sưu tập, kit theo mùa, hoặc chiến dịch của mảng scrapbook.
 - Trang nội dung kiểu nhật ký/sổ tay (góc journaling, hướng dẫn, câu chuyện thương hiệu).
 - Bất kỳ trang web nào người dùng muốn có diện mạo giấy + vẽ tay thay vì giao diện phẳng phổ thông.
+- Trang landing/kể chuyện cuộn trang cần chiều sâu parallax 2.5D (lớp tiền cảnh trượt qua tiêu đề): đọc `references/parallax-25d-tach-lop-qa-tuong-phan.md` — kế hoạch ba mặt phẳng sâu, làm sạch lớp RGBA, QA tương phản theo pixel; sinh ảnh qua Flow, không transparency gốc nên phải đo lại viền alpha.
 
 ## Chọn thư viện
 
