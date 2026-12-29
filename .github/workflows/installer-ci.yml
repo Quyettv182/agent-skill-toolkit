@@ -14,6 +14,11 @@ jobs:
   installer:
     name: Installer (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    # macos-latest is the arm64 pool: jobs may never be acquired when capacity is short
+    # (observed 2026-12-23/29, job dies before checkout). Keep observing arm64 without
+    # failing CI; macos-15-intel remains the blocking macOS gate. Remove this line once
+    # the arm64 pool is stable for a few weeks (Truong approved 2026-12-29).
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
